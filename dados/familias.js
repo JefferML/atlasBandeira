@@ -1,4 +1,4 @@
-// Familias de bandeiras, usadas nas aulas e no modo Vexilologia
+// Familias de bandeiras, usadas no Guia e no modo Vexilologia
 window.FAMILIAS = [
   {
     "nome": "Pan-africana",
@@ -23,7 +23,7 @@ window.FAMILIAS = [
       "hr"
     ],
     "marca": "Branco, azul e vermelho",
-    "licao": "No século XIX, povos eslavos sob os impérios austríaco e otomano buscavam identidade comum. A bandeira russa serviu de referência, e o congresso de Praga, em 1848, consagrou as cores. Como várias ficaram parecidas, Eslováquia, Eslovênia e Sérvia se distinguem pelos brasões."
+    "licao": "No século XIX, povos eslavos sob os impérios austríaco e otomano buscavam uma identidade comum. Tendo a bandeira russa como referência, o congresso de Praga, em 1848, definiu as cores. Para decorar: Eslováquia e Eslovênia usam a ordem da Rússia, com brasão; Sérvia começa pelo vermelho; Croácia tem o branco no meio e o xadrez."
   },
   {
     "nome": "Cruz nórdica",
@@ -63,10 +63,11 @@ window.FAMILIAS = [
       "ps",
       "sd",
       "kw",
-      "ae"
+      "ae",
+      "sy"
     ],
     "marca": "Vermelho, preto, branco e verde",
-    "licao": "As cores são associadas a dinastias e períodos da história árabe e foram reunidas na bandeira da Revolta Árabe de 1916, contra o Império Otomano. Dela descendem as bandeiras da Jordânia e da Palestina, quase iguais: a jordaniana tem uma estrela de sete pontas."
+    "licao": "As cores são associadas a dinastias e períodos da história árabe e foram reunidas na bandeira da Revolta Árabe de 1916, contra o Império Otomano. Dela descendem as bandeiras da Jordânia e da Palestina, quase iguais: a jordaniana tem uma estrela de sete pontas. A Síria trocou de bandeira em 2025: a atual tem verde no topo e três estrelas vermelhas."
   },
   {
     "nome": "Crescente e estrela",
@@ -74,7 +75,8 @@ window.FAMILIAS = [
       "tr",
       "pk",
       "dz",
-      "tn"
+      "tn",
+      "my"
     ],
     "marca": "Lua crescente com estrela",
     "licao": "O símbolo é antigo na região do Mediterrâneo e ganhou força como marca do Império Otomano. Depois passou a ser lido por muitos como sinal do Islã, embora a religião não tenha símbolo oficial."
@@ -88,7 +90,7 @@ window.FAMILIAS = [
       "ro"
     ],
     "marca": "Três faixas verticais",
-    "licao": "A Revolução Francesa transformou o tricolor em sinal de ruptura e de soberania do povo. Itália, Irlanda e Romênia adotaram o formato em suas lutas nacionais do século XIX, cada uma com cores próprias."
+    "licao": "A Revolução Francesa transformou o tricolor em sinal de soberania do povo. O formato chegou à Itália em 1797, com as tropas de Napoleão, e inspirou Irlanda e Romênia em 1848. Cada país usou cores próprias."
   },
   {
     "nome": "Union Jack no cantão",
@@ -122,6 +124,17 @@ window.FAMILIAS = [
       "ni"
     ],
     "marca": "Azul, branco e azul",
-    "licao": "Vem da República Federal da América Central, formada após a independência, com inspiração atribuída à bandeira argentina. O azul evoca os dois oceanos e o branco a paz."
+    "licao": "Vem da federação que reuniu Guatemala, Honduras, El Salvador, Nicarágua e Costa Rica no século XIX, com inspiração atribuída à bandeira argentina. O azul são os dois mares e o branco, a terra e a paz. A Costa Rica acrescentou o vermelho em 1848."
+  },
+  {
+    "nome": "Listras e estrelas",
+    "paises": [
+      "us",
+      "lr",
+      "my",
+      "cl"
+    ],
+    "marca": "Influência dos Estados Unidos",
+    "licao": "A bandeira americana serviu de base para outras. A Libéria, fundada por negros livres vindos dos Estados Unidos, usa 11 listras e uma estrela. A Malásia tem 14 listras, com crescente e estrela. O Chile adotou o cantão azul com uma estrela só."
   }
 ];

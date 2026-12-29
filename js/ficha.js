@@ -1,0 +1,82 @@
+// Ficha de um país (bandeira, mapa, história) e de uma família.
+$("terra").setAttribute("d", window.MAPA.fundo);
+
+// Centro e largura do maior pedaço de terra do país, para enquadrar o mapa.
+function enquadrar(codigo) {
+  const pais = window.MAPA.paises[codigo];
+  let maior = null;
+  for (const pedaco of pais.d.split("M").slice(1)) {
+    const n = pedaco.match(/-?[\d.]+/g).map(Number);
+    const xs = n.filter((_, i) => i % 2 === 0), ys = n.filter((_, i) => i % 2 === 1);
+    const [x1, x2, y1, y2] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+    const area = (x2 - x1) * (y2 - y1);
+    if (!maior || area > maior.area) maior = { area, x: (x1 + x2) / 2, y: (y1 + y2) / 2, l: Math.max(x2 - x1, (y2 - y1) * 1.6) };
+  }
+  return maior || { x: pais.x, y: pais.y, l: 0 };
+}
+
+function mapaDoPais(codigo) {
+  const { x, y, l } = enquadrar(codigo);
+  const largura = Math.min(Math.max(l * 2.2, 120), 900), altura = largura / 1.6;
+  const alvo = l < largura / 12 ? `<circle class="alvo" cx="${x}" cy="${y}" r="${largura / 18}"/>` : "";
+  // O mundo se repete dos lados para não cortar quem fica perto da borda.
+  const terras = [-1440, 0, 1440].map((dx) => `<use href="#terra" x="${dx}"/>`).join("");
+  return svg(`<svg viewBox="${x - largura / 2} ${y - altura / 2} ${largura} ${altura}" role="img"
+    aria-label="Mapa: ${paisPor(codigo).pais}" class="mapa"><g class="terra">${terras}</g>
+    <path class="pais" d="${window.MAPA.paises[codigo].d}"/>${alvo}</svg>`, "mapa-caixa");
+}
+
+// Abas: mostra um texto por vez em vez de uma página comprida.
+function abas(itens, inicial = 0) {
+  const painel = el("div", { classe: "aba-painel", role: "tabpanel" });
+  const botoes = itens.map(([nome], i) =>
+    el("button", { classe: "aba", role: "tab", onclick: () => abrir(i) }, nome));
+  function abrir(i) {
+    botoes.forEach((b, j) => b.setAttribute("aria-selected", i === j));
+    painel.replaceChildren(...[itens[i][1]].flat());
+  }
+  abrir(Math.min(inicial, itens.length - 1));
+  return el("div", { classe: "abas" }, el("div", { classe: "aba-lista", role: "tablist" }, botoes), painel);
+}
+
+function tira(codigos) {
+  return el("div", { classe: "tira" }, codigos.map((c) =>
+    el("button", { classe: "tira-item", onclick: () => abrirPais(c) }, bandeira(c, "", ""), paisPor(c).pais)));
+}
+
+function ficha(codigo, abaInicial = 0) {
+  const pais = paisPor(codigo);
+  const h = window.HISTORIAS[codigo];
+  const familias = familiasDe(codigo);
+  const itens = h
+    ? [["História", el("p", {}, h.contexto)], ["A bandeira", el("p", {}, h.origem)], ["Símbolos", el("p", {}, h.simbolos)]]
+    : [];
+  if (familias.length) {
+    itens.push(["Família", familias.flatMap((f) =>
+      [el("h3", {}, `${f.nome}: ${f.marca.toLowerCase()}`), el("p", {}, f.licao), tira(f.paises)])]);
+  }
+  return el("article", { classe: "ficha" },
+    el("div", { classe: "ficha-visual" }, bandeira(codigo, "grande"), mapaDoPais(codigo)),
+    el("div", { classe: "ficha-texto" },
+      el("h2", {}, pais.pais),
+      el("p", { classe: "apoio" }, h ? `${pais.continente}, ${h.familia.toLowerCase()}` : pais.continente),
+      h && el("p", { classe: "sabia" }, el("strong", {}, "Você sabia? "), h.curiosidade),
+      !h && el("p", { classe: "sabia" }, "A história desta bandeira ainda não foi escrita."),
+      itens.length ? abas(itens, abaInicial === "familia" ? itens.length - 1 : abaInicial) : null));
+}
+
+function fichaFamilia(f) {
+  return el("article", { classe: "ficha-familia" },
+    el("h2", {}, f.nome), el("p", { classe: "apoio" }, f.marca), tira(f.paises), el("p", {}, f.licao));
+}
+
+function abrirJanela(conteudo) {
+  const janela = $("janela");
+  janela.replaceChildren(
+    el("button", { classe: "fechar", "aria-label": "Fechar", onclick: () => janela.close() }, svg(ICONES.errado)), conteudo);
+  if (!janela.open) janela.showModal();
+  janela.scrollTop = 0;
+}
+const abrirPais = (codigo) => abrirJanela(ficha(codigo));
+// Clicar fora da janela fecha.
+$("janela").onclick = (e) => { if (e.target === $("janela")) $("janela").close(); };

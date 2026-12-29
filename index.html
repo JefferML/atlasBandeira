@@ -4,58 +4,48 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Atlas de Bandeiras</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Nunito:wght@400;600;800&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- Contorno do mundo, desenhado uma vez e reaproveitado por todos os mapas -->
+  <svg width="0" height="0" class="so-definicao" aria-hidden="true"><defs><path id="terra"></path></defs></svg>
+
+  <header class="topo">
+    <div class="topo-linha">
+      <button class="marca" data-tela="inicio">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 29V3" class="mastro"/><path d="M7 5c6-4 10 4 18 0v13c-8 4-12-4-18 0z" class="pano"/></svg>
+        Atlas de Bandeiras
+      </button>
+      <nav id="nav-paginas" aria-label="Páginas"></nav>
+    </div>
+    <nav id="nav-modos" aria-label="Modos de jogo"></nav>
+  </header>
+
   <main>
-    <header>
-      <h1>Atlas de Bandeiras</h1>
-      <p id="placar"></p>
-    </header>
-
-    <section id="inicio">
-      <p>Escolha um modo. O primeiro erro encerra a partida.</p>
-      <div id="modos"></div>
-      <button id="abrir-aulas" class="principal secundario">Aulas de vexilologia</button>
-      <button id="abrir-curiosidades" class="principal secundario">Curiosidades</button>
-    </section>
-
-    <section id="jogo" hidden>
-      <img id="bandeira" alt="Bandeira a identificar">
-      <p id="pergunta"></p>
-      <div id="lacunas"></div>
-      <div id="opcoes"></div>
-      <form id="resposta" hidden>
-        <input id="texto" autocomplete="off" placeholder="Nome do país" aria-label="Nome do país">
-        <button class="principal">Responder</button>
-      </form>
-    </section>
-
-    <section id="fim" hidden>
-      <div id="resultado" role="status"></div>
-      <h2 id="titulo-fim"></h2>
-      <div id="comparacao"></div>
-      <svg id="mapa" role="img" aria-label="Localização no mapa">
-        <path id="mapa-fundo"></path>
-        <path id="mapa-pais"></path>
-        <circle id="mapa-ponto"></circle>
-      </svg>
-      <div id="licao"></div>
-      <button id="continuar" class="principal"></button>
-      <button id="menu" class="principal secundario">Trocar de modo</button>
-    </section>
-
-  <section id="leitura" hidden>
-      <button id="voltar" class="principal secundario">Voltar</button>
-      <div id="conteudo"></div>
-    </section>
+    <section id="inicio" class="tela"></section>
+    <section id="jogo" class="tela" hidden></section>
+    <section id="explorar" class="tela" hidden></section>
+    <section id="guia" class="tela" hidden></section>
+    <section id="curiosidades" class="tela" hidden></section>
   </main>
 
-  <script src="dados/vexilologia.js"></script>
+  <dialog id="janela" aria-label="Detalhes"></dialog>
+
   <script src="dados/paises.js"></script>
   <script src="dados/historias.js"></script>
   <script src="dados/familias.js"></script>
+  <script src="dados/vexilologia.js"></script>
   <script src="dados/mapa.js"></script>
-  <script src="app.js"></script>
+  <script src="js/util.js"></script>
+  <script src="js/desenhos.js"></script>
+  <script src="js/progresso.js"></script>
+  <script src="js/ficha.js"></script>
+  <script src="js/jogo.js"></script>
+  <script src="js/explorar.js"></script>
+  <script src="js/guia.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
