@@ -10,9 +10,9 @@ const PARECIDAS = [
 const MODOS = {
   opcoes: { nome: "Clássico", desc: "4 alternativas", peso: 1 },
   digitar: { nome: "Digitar", desc: "Escreva o nome do país", peso: 2 },
-  completar: { nome: "Completar", desc: "Preencha o nome com letras escondidas", peso: 1.5 },
+  completar: { nome: "Completar", desc: "Digite só as letras que faltam", peso: 1.5 },
   distorcida: { nome: "Distorcida", desc: "Espelhada, sem cor ou desfocada", peso: 2 },
-  vexilologia: { nome: "Vexilologia", desc: "De que família é a bandeira?", peso: 1.5 }
+  vexilologia: { nome: "Vexilologia", desc: "Famílias, termos e história", peso: 1.5 }
 };
 // Outros nomes aceitos na digitação.
 const APELIDOS = {
@@ -65,7 +65,7 @@ function mostrarPlacar() {
 }
 
 function mostrarTela(nome) {
-  for (const tela of ["inicio", "jogo", "fim"]) $(tela).hidden = tela !== nome;
+  for (const tela of ["inicio", "jogo", "fim", "leitura"]) $(tela).hidden = tela !== nome;
 }
 
 // 3 alternativas erradas: parecidas, depois mesmo continente.
@@ -88,6 +88,10 @@ function iniciar() {
   const base = window.PAISES.filter((p) => modo !== "vexilologia" || familiaDe(p.codigo));
   // Começa pelas mais fáceis e vai subindo.
   fila = [1, 2, 3].flatMap((n) => embaralhar(base.filter((p) => p.dificuldade === n)));
+  if (modo === "vexilologia") {
+    const teoria = window.PERGUNTAS.map((q) => ({ dificuldade: 2, teoria: q }));
+    fila = embaralhar([...fila, ...teoria]);
+  }
   acertos = 0;
   pontos = 0;
   proxima();
@@ -105,6 +109,10 @@ function proxima() {
   atual = fila.shift();
   if (!atual) return fimDasBandeiras();
   mostrarTela("jogo");
+  $("lacunas").replaceChildren();
+  $("texto").className = "";
+  $("bandeira").hidden = Boolean(atual.teoria);
+  if (atual.teoria) return perguntaTeorica();
   const img = $("bandeira");
   img.src = urlBandeira(atual.codigo);
   const efeitos = [["transform", "scaleX(-1)"], ["filter", "grayscale(1)"], ["filter", "blur(5px)"]];
@@ -116,11 +124,11 @@ function proxima() {
   const digita = modo === "digitar" || modo === "completar";
   $("resposta").hidden = !digita;
   $("texto").value = "";
-  // Completar: mostra a 1ª letra de cada palavra e uma a cada três.
-  $("pergunta").textContent =
-    modo === "completar"
-      ? atual.pais.split(" ").map((p) => [...p].map((c, i) => (i % 3 === 0 || c === "-" ? c : "_")).join("")).join("   ")
-      : modo === "vexilologia" ? "De que família é esta bandeira?" : "";
+  $("texto").oninput = $("texto").onfocus = $("texto").onclick = $("texto").onkeyup = null;
+  $("pergunta").textContent = modo === "vexilologia" ? "De que família é esta bandeira?" : "";
+  $("texto").placeholder = "Nome do país";
+  $("texto").maxLength = 60;
+  if (modo === "completar") montarLacunas();
 
   let botoes = [];
   if (modo === "opcoes" || modo === "distorcida") {
@@ -128,7 +136,8 @@ function proxima() {
       botao(pais.pais, () => responder(pais.codigo === atual.codigo, pais)));
   } else if (modo === "vexilologia") {
     const certa = familiaDe(atual.codigo);
-    const erradas = embaralhar(window.FAMILIAS.filter((f) => f !== certa)).slice(0, 3);
+    // Uma bandeira pode ter duas famílias: nenhuma delas entra como alternativa errada.
+    const erradas = embaralhar(window.FAMILIAS.filter((f) => !f.paises.includes(atual.codigo))).slice(0, 3);
     botoes = embaralhar([certa, ...erradas]).map((f) =>
       botao(f.nome, () => responder(f === certa, null)));
   }
@@ -136,10 +145,71 @@ function proxima() {
   if (digita) $("texto").focus();
 }
 
+function perguntaTeorica() {
+  const [pergunta, certa, erradas, explicacao] = atual.teoria;
+  $("pergunta").textContent = pergunta;
+  $("resposta").hidden = true;
+  $("opcoes").replaceChildren(
+    ...embaralhar([certa, ...erradas]).map((op) =>
+      botao(op, () => {
+        const acertou = op === certa;
+        pontuar(acertou);
+        mostrarResultado(acertou, acertou ? certa : `A resposta era: ${certa}`);
+        $("comparacao").replaceChildren();
+        $("mapa").style.display = "none";
+        $("licao").replaceChildren(...bloco("Explicação", explicacao));
+      }))
+  );
+}
+
+// Completar: caixas que se enchem enquanto a pessoa digita só o que falta.
+function montarLacunas() {
+  const letras = [...atual.pais];
+  let posicao = 0;
+  const escondidas = [];
+  letras.forEach((c, i) => {
+    if (c === " " || c === "-") { posicao = 0; return; }
+    if (posicao % 3 !== 0) escondidas.push(i);
+    posicao++;
+  });
+  const campo = $("texto");
+  campo.className = "invisivel";
+  campo.maxLength = escondidas.length;
+  campo.placeholder = "";
+  const desenhar = () => {
+    const digitado = [...campo.value.replace(/[^\p{L}]/gu, "")];
+    campo.value = digitado.join("");
+    // O campo é invisível: o cursor fica sempre no fim.
+    campo.setSelectionRange(campo.value.length, campo.value.length);
+    const palavras = [document.createElement("span")];
+    letras.forEach((c, i) => {
+      if (c === " ") return palavras.push(document.createElement("span"));
+      const caixa = document.createElement("b");
+      const vaga = escondidas.indexOf(i);
+      caixa.textContent = vaga < 0 ? c : digitado[vaga] || "";
+      if (vaga >= 0) caixa.className = vaga === digitado.length ? "vaga ativa" : "vaga";
+      palavras.at(-1).append(caixa);
+    });
+    $("lacunas").replaceChildren(...palavras);
+  };
+  campo.oninput = desenhar;
+  campo.onfocus = campo.onclick = campo.onkeyup = () => campo.setSelectionRange(campo.value.length, campo.value.length);
+  $("lacunas").onclick = () => campo.focus();
+  desenhar();
+}
+
+function textoCompletado() {
+  const digitado = [...$("texto").value];
+  return [...$("lacunas").children]
+    .map((palavra) => [...palavra.children]
+      .map((c) => (c.classList.contains("vaga") ? digitado.shift() || "_" : c.textContent)).join(""))
+    .join(" ");
+}
+
 function responderTexto(evento) {
   evento.preventDefault();
-  const dado = normalizar($("texto").value);
-  if (!dado) return;
+  if (!$("texto").value.trim()) return;
+  const dado = normalizar(modo === "completar" ? textoCompletado() : $("texto").value);
   const nomes = [atual.pais, ...(APELIDOS[atual.codigo] || [])].map(normalizar);
   const marcado = window.PAISES.find((p) => normalizar(p.pais) === dado);
   responder(nomes.includes(dado), marcado || null);
@@ -166,13 +236,42 @@ function bloco(titulo, corpo) {
 
 function licao(pais) {
   const h = window.HISTORIAS[pais.codigo];
-  const familia = familiaDe(pais.codigo);
   const blocos = h
     ? [["Contexto histórico", h.contexto], ["Origem da bandeira", h.origem], ["Símbolos", h.simbolos],
-       ["Curiosidade", h.curiosidade], ["Família", h.familia]]
+       ["Tradição", h.familia]]
     : [["Em breve", `A história de ${pais.pais} ainda não foi escrita.`]];
-  if (familia) blocos.push([`Vexilologia: ${familia.nome}`, familia.licao]);
-  return blocos.filter(([, corpo]) => corpo).flatMap(([t, c]) => bloco(t, c));
+  for (const f of window.FAMILIAS.filter((f) => f.paises.includes(pais.codigo))) {
+    blocos.push([`Vexilologia: ${f.nome}`, `${f.marca}. ${f.licao}`]);
+  }
+  const partes = blocos.filter(([, corpo]) => corpo).flatMap(([t, c]) => bloco(t, c));
+  return h ? [caixaCuriosidade(h.curiosidade), ...partes] : partes;
+}
+
+function caixaCuriosidade(texto) {
+  const caixa = document.createElement("aside");
+  caixa.append(...bloco("Você sabia?", texto));
+  return caixa;
+}
+
+function pontuar(acertou) {
+  if (!acertou) return;
+  acertos++;
+  pontos += Math.round(atual.dificuldade * 10 * MODOS[modo].peso);
+  salvarRecorde();
+}
+
+// Faixa verde ou vermelha, título e botões do cartão.
+function mostrarResultado(acertou, titulo) {
+  mostrarPlacar();
+  mostrarTela("fim");
+  $("resultado").className = acertou ? "certo" : "errado";
+  $("resultado").textContent = acertou
+    ? "✓ ACERTOU"
+    : `✗ ERROU: fim da partida com ${acertos} seguidas e ${pontos} pontos`;
+  $("titulo-fim").textContent = titulo;
+  $("continuar").textContent = acertou ? "Próxima" : "Nova partida";
+  $("continuar").onclick = acertou ? proxima : iniciar;
+  window.scrollTo(0, 0);
 }
 
 // Aproxima o mapa na região do país e marca com um círculo.
@@ -187,16 +286,8 @@ function mostrarMapa(codigo) {
 }
 
 function responder(acertou, escolhido) {
-  if (acertou) {
-    acertos++;
-    pontos += Math.round(atual.dificuldade * 10 * MODOS[modo].peso);
-    salvarRecorde();
-  }
-  mostrarPlacar();
-  mostrarTela("fim");
-  $("titulo-fim").textContent = acertou
-    ? atual.pais
-    : `Fim da partida: ${acertos} seguidas, ${pontos} pontos. Era ${atual.pais}.`;
+  pontuar(acertou);
+  mostrarResultado(acertou, atual.pais);
   const figuras = [figura(atual, "Bandeira")];
   if (!acertou && escolhido && escolhido.codigo !== atual.codigo) {
     figuras.push(figura(escolhido, "Você marcou"));
@@ -205,13 +296,52 @@ function responder(acertou, escolhido) {
   $("mapa").style.display = "block";
   mostrarMapa(atual.codigo);
   $("licao").replaceChildren(...licao(atual));
-  $("continuar").textContent = acertou ? "Próxima" : "Nova partida";
-  $("continuar").onclick = acertou ? proxima : iniciar;
-  window.scrollTo(0, 0);
+}
+
+function titulo(nivel, texto) {
+  const h = document.createElement(nivel);
+  h.textContent = texto;
+  return h;
+}
+
+function miniatura(codigo) {
+  const pais = window.PAISES.find((p) => p.codigo === codigo);
+  const img = document.createElement("img");
+  img.src = urlBandeira(codigo);
+  img.alt = img.title = pais.pais;
+  img.className = "mini";
+  return img;
+}
+
+function abrirAulas() {
+  const partes = window.AULAS.flatMap((aula) => {
+    const corpo = aula.itens
+      ? aula.itens.flatMap(([t, c]) => bloco(t, c))
+      : window.FAMILIAS.flatMap((f) => {
+          const fila = document.createElement("div");
+          fila.append(...f.paises.map(miniatura));
+          return [...bloco(`${f.nome}: ${f.marca}`, f.licao), fila];
+        });
+    return [titulo("h2", aula.titulo), ...corpo];
+  });
+  $("conteudo").replaceChildren(...partes);
+  mostrarTela("leitura");
+}
+
+function abrirCuriosidades() {
+  const cartoes = window.PAISES.filter((p) => window.HISTORIAS[p.codigo]).map((p) => {
+    const caixa = document.createElement("aside");
+    caixa.append(miniatura(p.codigo), ...bloco(p.pais, window.HISTORIAS[p.codigo].curiosidade));
+    return caixa;
+  });
+  $("conteudo").replaceChildren(titulo("h2", `Curiosidades (${cartoes.length})`), ...cartoes);
+  mostrarTela("leitura");
 }
 
 function fimDasBandeiras() {
   mostrarTela("fim");
+  $("resultado").className = "";
+  $("resultado").textContent = "";
   $("titulo-fim").textContent = `Você completou o modo ${MODOS[modo].nome}.`;
   $("comparacao").replaceChildren();
   $("licao").replaceChildren();
@@ -230,5 +360,8 @@ $("modos").replaceChildren(
   })
 );
 $("resposta").onsubmit = responderTexto;
+$("abrir-aulas").onclick = abrirAulas;
+$("abrir-curiosidades").onclick = abrirCuriosidades;
+$("voltar").onclick = () => mostrarTela("inicio");
 $("menu").onclick = () => { acertos = 0; pontos = 0; mostrarPlacar(); mostrarTela("inicio"); };
 mostrarPlacar();

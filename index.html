@@ -16,11 +16,14 @@
     <section id="inicio">
       <p>Escolha um modo. O primeiro erro encerra a partida.</p>
       <div id="modos"></div>
+      <button id="abrir-aulas" class="principal secundario">Aulas de vexilologia</button>
+      <button id="abrir-curiosidades" class="principal secundario">Curiosidades</button>
     </section>
 
     <section id="jogo" hidden>
       <img id="bandeira" alt="Bandeira a identificar">
       <p id="pergunta"></p>
+      <div id="lacunas"></div>
       <div id="opcoes"></div>
       <form id="resposta" hidden>
         <input id="texto" autocomplete="off" placeholder="Nome do país" aria-label="Nome do país">
@@ -29,6 +32,7 @@
     </section>
 
     <section id="fim" hidden>
+      <div id="resultado" role="status"></div>
       <h2 id="titulo-fim"></h2>
       <div id="comparacao"></div>
       <svg id="mapa" role="img" aria-label="Localização no mapa">
@@ -40,8 +44,14 @@
       <button id="continuar" class="principal"></button>
       <button id="menu" class="principal secundario">Trocar de modo</button>
     </section>
+
+  <section id="leitura" hidden>
+      <button id="voltar" class="principal secundario">Voltar</button>
+      <div id="conteudo"></div>
+    </section>
   </main>
 
+  <script src="dados/vexilologia.js"></script>
   <script src="dados/paises.js"></script>
   <script src="dados/historias.js"></script>
   <script src="dados/familias.js"></script>

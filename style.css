@@ -25,3 +25,20 @@ input { width: 100%; font: inherit; padding: 14px; border-radius: 8px; border: 1
 #mapa-ponto { fill: none; stroke: #ff6b5e; stroke-width: 1.5; }
 .secundario { background: #1f242c; color: #eceae4; }
 [hidden] { display: none !important; }
+#resultado { border-radius: 8px; font-weight: 700; text-align: center; margin-top: 8px; }
+#resultado.certo, #resultado.errado { padding: 18px; font-size: 1.3rem; animation: surgir .35s ease-out; }
+#resultado.certo { background: #1f7a45; color: #fff; }
+#resultado.errado { background: #a32f2f; color: #fff; animation-name: tremer; }
+@keyframes surgir { from { transform: scale(.8); opacity: 0; } }
+@keyframes tremer { 25% { transform: translateX(-10px); } 75% { transform: translateX(10px); } }
+#lacunas { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; margin-bottom: 12px; cursor: text; }
+#lacunas span { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+#lacunas b { width: 34px; height: 46px; display: grid; place-items: center; font-size: 1.6rem; text-transform: uppercase; }
+#lacunas b.vaga { border-bottom: 3px solid #a9a59a; color: #e0b354; }
+#lacunas b.ativa { border-color: #e0b354; background: #2a313b; }
+input.invisivel { position: absolute; opacity: 0; height: 1px; width: 1px; padding: 0; }
+aside { border: 1px solid #e0b354; border-radius: 8px; padding: 0 14px 14px; margin-top: 16px; line-height: 1.55; }
+aside p { margin: 0; }
+.mini { display: inline-block; height: 32px; margin: 8px 8px 0 0; }
+aside .mini { margin-top: 14px; }
+h2 { font-size: 1.15rem; }
