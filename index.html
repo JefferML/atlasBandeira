@@ -14,25 +14,38 @@
     </header>
 
     <section id="inicio">
-      <p>Acerte o máximo que conseguir. O primeiro erro encerra a partida.</p>
-      <button id="comecar" class="principal">Iniciar partida</button>
+      <p>Escolha um modo. O primeiro erro encerra a partida.</p>
+      <div id="modos"></div>
     </section>
 
     <section id="jogo" hidden>
       <img id="bandeira" alt="Bandeira a identificar">
+      <p id="pergunta"></p>
       <div id="opcoes"></div>
+      <form id="resposta" hidden>
+        <input id="texto" autocomplete="off" placeholder="Nome do país" aria-label="Nome do país">
+        <button class="principal">Responder</button>
+      </form>
     </section>
 
     <section id="fim" hidden>
       <h2 id="titulo-fim"></h2>
       <div id="comparacao"></div>
+      <svg id="mapa" role="img" aria-label="Localização no mapa">
+        <path id="mapa-fundo"></path>
+        <path id="mapa-pais"></path>
+        <circle id="mapa-ponto"></circle>
+      </svg>
       <div id="licao"></div>
-      <button id="denovo" class="principal">Nova partida</button>
+      <button id="continuar" class="principal"></button>
+      <button id="menu" class="principal secundario">Trocar de modo</button>
     </section>
   </main>
 
   <script src="dados/paises.js"></script>
   <script src="dados/historias.js"></script>
+  <script src="dados/familias.js"></script>
+  <script src="dados/mapa.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
