@@ -77,7 +77,7 @@ function perguntar(ficha: string, pergunta: PerguntaServida, acertos: number, po
       el("span", {}, pais(codigo).nome),
     ),
   );
-  const enunciado = el("h2", { tabindex: -1 }, t.jogo.deQuePais);
+  const enunciado = el("h2", { tabindex: -1 }, t.jogo.deOnde);
   palco().replaceChildren(
     el(
       "div",

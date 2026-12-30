@@ -47,7 +47,7 @@ async function conferir(page: Page, onde: string, dentroDe = "body") {
 // De dia e de noite: cada tema tem as próprias cores, e o contraste precisa valer nos dois.
 for (const colorScheme of ["light", "dark"] as const) {
   test.describe(colorScheme === "light" ? "tema claro" : "tema escuro", () => {
-    test.use({ colorScheme, contextOptions: { reducedMotion: "reduce" } });
+    test.use({ colorScheme });
     test("todas as telas passam", async ({ page }) => {
       test.setTimeout(90_000);
       await page.goto("/");
@@ -72,7 +72,7 @@ for (const colorScheme of ["light", "dark"] as const) {
     test("a ficha e a lista de busca aberta passam", async ({ page }) => {
       test.setTimeout(60_000);
       await page.goto("/");
-      await page.getByRole("combobox", { name: "Buscar país no mapa" }).pressSequentially("bra");
+      await page.getByRole("combobox", { name: "Buscar país ou território no mapa" }).pressSequentially("bra");
       await conferir(page, "busca aberta", ".atlas-barra");
       await page.keyboard.press("Enter");
       await expect(page.locator("#janela").getByRole("heading", { name: "Brasil" })).toBeVisible();

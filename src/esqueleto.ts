@@ -22,9 +22,9 @@ function pagina(idioma: "pt" | "en"): string {
     (id) =>
       `<span class="item-modo"${id === "revisao" ? ' data-revisao=""' : ""}><span class="modo-icone">${ICONES[id]}</span><span>${t.modos[id][0]}<small>${t.modos[id][1]}</small></span></span>`,
   ).join("");
-  const progresso = REGIOES.map(
-    (id) => `<span class="continente"><span>${t.continentes[id]}</span><span class="trilho"></span></span>`,
-  ).join("");
+  const progresso = [...REGIOES.map((id) => t.continentes[id]), t.territorios]
+    .map((nome) => `<span class="continente"><span>${nome}</span><span class="trilho"></span></span>`)
+    .join("");
   const filtros = [t.mapa.mundo, ...REGIOES.map((id) => t.continentes[id])]
     .map((nome, i) => `<span class="filtro"${i ? "" : ' aria-pressed="true"'}>${nome}</span>`)
     .join("");

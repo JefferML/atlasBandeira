@@ -38,7 +38,9 @@ function enderecar(lugar: string) {
   document.title = lugar === "inicio" || !nome ? t.titulo : `${Array.isArray(nome) ? nome[0] : nome} | ${t.titulo}`;
 }
 
-/** O traço embaixo da página aberta corre até a nova. Em uma partida, nenhuma página está aberta e ele some. */
+const recuo = (aba: HTMLElement) => Number.parseFloat(getComputedStyle(aba).paddingLeft);
+
+/** A linha embaixo da página aberta desliza até a nova. Em uma partida, nenhuma página está aberta e ela some. */
 export function moverRota() {
   const barra = porId("nav-paginas");
   const aberta = barra.querySelector<HTMLElement>('[aria-current="page"]');
@@ -46,8 +48,14 @@ export function moverRota() {
   if (!rota) return;
   rota.classList.toggle("sumida", !aberta);
   if (!aberta) return;
-  rota.style.setProperty("--x", `${aberta.offsetLeft}px`);
-  rota.style.setProperty("--l", `${aberta.offsetWidth}px`);
+  // Do tamanho do nome, e não do botão. No celular o botão é estreito, e a linha ocupa dois terços dele.
+  const margem = aberta.offsetWidth * (matchMedia("(max-width: 960px)").matches ? 0.18 : 0) || recuo(aberta);
+  const esquerda = aberta.offsetLeft + margem;
+  const direita = barra.clientWidth - aberta.offsetLeft - aberta.offsetWidth + margem;
+  // A ponta que vai na frente anda mais rápido: é o que faz a linha esticar.
+  rota.classList.toggle("volta", esquerda < Number.parseFloat(rota.style.getPropertyValue("--x") || "0"));
+  rota.style.setProperty("--x", `${esquerda}px`);
+  rota.style.setProperty("--r", `${direita}px`);
 }
 
 /** "lugar" muda só na partida local, em que uma tela serve a vários modos. */

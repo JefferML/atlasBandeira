@@ -2,10 +2,10 @@
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import type { Page } from "@playwright/test";
-import { CODIGOS, expect, nomeDe, test } from "./apoio";
+import { expect, nomeDe, PAISES, test } from "./apoio";
 
 const resumo = (bytes: Buffer) => createHash("sha256").update(bytes).digest("hex");
-const PELA_IMAGEM = new Map(CODIGOS.map((c) => [resumo(readFileSync(`public/bandeiras/${c}.webp`)), c]));
+const PELA_IMAGEM = new Map(PAISES.map((c) => [resumo(readFileSync(`public/bandeiras/${c}.webp`)), c]));
 
 async function bandeiraDaVez(page: Page) {
   const src = (await page.locator("#valendo .moldura img").getAttribute("src")) ?? "";

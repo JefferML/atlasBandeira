@@ -25,7 +25,6 @@ const MODOS = [
   "montar",
   "vexilologia",
 ];
-test.use({ contextOptions: { reducedMotion: "reduce" } });
 
 const problemas = (page: Page) =>
   page.evaluate(() => {

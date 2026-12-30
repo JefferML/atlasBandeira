@@ -68,7 +68,7 @@ test("no Comparar, o campo vira lista de escolha, e repetir o país troca os doi
   const [a, b] = [page.locator("#lado-a"), page.locator("#lado-b")];
   await expect(a).toHaveValue("Chade");
   await a.click();
-  await expect(page.locator("#lado-a-lista [role=option]")).toHaveCount(196);
+  await expect(page.locator("#lado-a-lista [role=option]")).toHaveCount(196 + 58);
   await expect(page.locator("#lado-a-lista [aria-selected=true]")).toHaveText("Chade");
   await a.fill("xyz");
   await page.locator("#comparar h1").click(); // sair sem escolher não deixa o campo quebrado

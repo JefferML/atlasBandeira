@@ -1,8 +1,8 @@
 {
   "name": "atlas-de-bandeiras",
-  "version": "13.0.0",
+  "version": "14.0.0",
   "private": true,
-  "description": "Quiz e atlas das 196 bandeiras do mundo",
+  "description": "Quiz e atlas das bandeiras de 196 países e 58 territórios",
   "license": "MIT",
   "author": "Jefferson Melo Lima",
   "type": "module",

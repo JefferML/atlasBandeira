@@ -1,4 +1,4 @@
-import { codigoDe, expect, nomeDe, sobraDeLargura, test } from "./apoio";
+import { bandeiraNaTela, codigoDe, expect, nomeDe, sobraDeLargura, test } from "./apoio";
 
 test("ranking cheio: cabe na largura, mesmo com apelido comprido", async ({ page }) => {
   const linhas = [
@@ -23,7 +23,7 @@ test("troca para inglês e lembra da escolha", async ({ page }) => {
   expect(await page.locator("html").getAttribute("lang")).toBe("en");
   await page.reload();
   await expect(page.locator("#nav-paginas button").first()).toHaveText("Map");
-  await page.getByRole("combobox", { name: "Find a country on the map" }).fill("germany");
+  await page.getByRole("combobox", { name: "Find a country or territory on the map" }).fill("germany");
   await page.keyboard.press("Enter");
   await expect(page.locator("#janela h2")).toHaveText("Germany");
   await expect(page.locator("#janela")).toContainText("Berlin");
@@ -31,7 +31,7 @@ test("troca para inglês e lembra da escolha", async ({ page }) => {
 
 test("comparar: duplas, escolha livre, cortina e teste", async ({ page }) => {
   await page.goto("/#/comparar");
-  await expect(page.locator(".dupla")).toHaveCount(24);
+  await expect(page.locator(".dupla")).toHaveCount(36);
   await page.locator("#todas-duplas").click();
   await page.locator(".dupla", { hasText: "Noruega e Islândia" }).click();
   await expect(page.locator(".sabia")).toContainText("cruz vermelha");
@@ -43,7 +43,7 @@ test("comparar: duplas, escolha livre, cortina e teste", async ({ page }) => {
   await page.locator("#lado-b").press("Enter");
   await expect(page.locator(".sabia")).toHaveCount(0);
   await expect(page.locator(".comparativo")).toContainText("Tóquio");
-  const certa = (await page.locator(".teste-dupla > img").getAttribute("src"))?.slice(11, 13) ?? "";
+  const certa = bandeiraNaTela(await page.locator(".teste-dupla > img").getAttribute("src"));
   await page
     .locator(".teste-dupla")
     .getByRole("button", { name: nomeDe(certa), exact: true })
@@ -258,7 +258,7 @@ test("a régua e a coordenada do mapa batem com o ponto do cursor", async ({ pag
 test("o cartão do link traz imagem, título e texto", async ({ page, request }) => {
   await page.goto("/");
   const meta = (nome: string) => page.locator(`meta[property="og:${nome}"]`).getAttribute("content");
-  expect(await meta("title")).toContain("196 bandeiras");
+  expect(await meta("title")).toContain("196 países");
   expect(await meta("image")).toMatch(/^(https:\/\/[^/]+)?\/previa\.png$/);
   const imagem = await request.get("/previa.png");
   expect(imagem.headers()["content-type"]).toBe("image/png");

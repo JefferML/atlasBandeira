@@ -1,13 +1,18 @@
 // Campo para achar um país, com lista própria. A lista pronta do navegador muda de cara em cada sistema,
 // ocupa a tela inteira e não aceita estilo. Segue o padrão "combobox" da W3C, para teclado e leitor de tela.
-import { EM_ORDEM, pais, TEXTOS } from "../base/dados";
+import { EM_ORDEM, ehTerritorio, pais, TEXTOS } from "../base/dados";
 import { el, noToque } from "../base/dom";
 import { t } from "../base/idioma";
 import { normalizar } from "../base/texto";
 import { procurar, trecho } from "../regras/busca";
 import { bandeira } from "./bandeira";
 
-const ITENS = EM_ORDEM.map(({ codigo, nome }) => ({ codigo, nome, apelidos: TEXTOS.paises[codigo]?.apelidos }));
+const TODOS_OS_ITENS = EM_ORDEM.map(({ codigo, nome }) => ({
+  codigo,
+  nome,
+  apelidos: TEXTOS.paises[codigo]?.apelidos,
+}));
+const SO_PAISES = TODOS_OS_ITENS.filter(({ codigo }) => !ehTerritorio(codigo));
 
 interface Opcoes {
   id: string;
@@ -18,12 +23,27 @@ interface Opcoes {
   valor?: string;
   /** Na bandeira do dia fica desligado: a bandeira ao lado do nome entregaria a resposta. */
   comBandeira?: boolean;
+  /** A bandeira do dia sorteia só entre os países: território na lista seria palpite perdido. */
+  soPaises?: boolean;
+  /** Quem procura por café ou chá no mapa encontra o bule (servidor/bule.ts). */
+  comBule?: boolean;
   /** Dentro de um formulário, o Enter sem item marcado envia o que está escrito. */
   noFormulario?: boolean;
   aoEscolher?: (codigo: string) => void;
 }
 
-export function buscaDePais({ id, rotulo, dica, valor, comBandeira, noFormulario, aoEscolher }: Opcoes) {
+export function buscaDePais({
+  id,
+  rotulo,
+  dica,
+  valor,
+  comBandeira,
+  soPaises,
+  comBule,
+  noFormulario,
+  aoEscolher,
+}: Opcoes) {
+  const itensDaBusca = soPaises ? SO_PAISES : TODOS_OS_ITENS;
   const lista = el("ul", { classe: "busca-lista", id: `${id}-lista`, role: "listbox", "aria-label": rotulo });
   const vazia = el("p", { classe: "busca-vazia" }, t.busca.nenhum);
   const caixa = el("div", { classe: "busca-caixa", hidden: true }, lista, vazia);
@@ -71,7 +91,7 @@ export function buscaDePais({ id, rotulo, dica, valor, comBandeira, noFormulario
   }
 
   function abrir(texto: string) {
-    const achados = procurar(texto, ITENS);
+    const achados = procurar(texto, itensDaBusca);
     lista.replaceChildren(
       ...achados.map(({ codigo, nome }) => {
         const [antes, meio, depois] = trecho(nome, texto);
@@ -84,6 +104,10 @@ export function buscaDePais({ id, rotulo, dica, valor, comBandeira, noFormulario
       }),
     );
     lista.hidden = !achados.length;
+    const bebida = achados.length ? undefined : pedidoAoBule(texto);
+    vazia.replaceChildren(
+      bebida ? el("a", { href: `/${bebida}` }, bebida === "cha" ? t.busca.cha : t.busca.cafe) : t.busca.nenhum,
+    );
     vazia.hidden = Boolean(achados.length);
     caixa.hidden = false;
     lista.scrollTop = 0;
@@ -94,6 +118,14 @@ export function buscaDePais({ id, rotulo, dica, valor, comBandeira, noFormulario
     campo.setAttribute("aria-expanded", "true");
     campo.removeAttribute("aria-activedescendant");
   }
+
+  // Um segredo para quem procura bebida no lugar de país. Responde com o endereço do bule, ou nada.
+  const pedidoAoBule = (texto: string) =>
+    comBule
+      ? { cafe: "cafe", coffee: "cafe", 418: "cafe", bule: "cafe", teapot: "cafe", cha: "cha", tea: "cha" }[
+          normalizar(texto)
+        ]
+      : undefined;
 
   function escolher(codigo: string) {
     if (valor) valor = codigo;
@@ -107,7 +139,7 @@ export function buscaDePais({ id, rotulo, dica, valor, comBandeira, noFormulario
     if (!valor || aberta()) return;
     campo.select();
     abrir("");
-    marcar(ITENS.findIndex(({ codigo }) => codigo === valor));
+    marcar(itensDaBusca.findIndex(({ codigo }) => codigo === valor));
   };
 
   campo.onclick = abrirCompleta;
@@ -140,10 +172,12 @@ export function buscaDePais({ id, rotulo, dica, valor, comBandeira, noFormulario
         escolher(item.dataset.codigo ?? "");
       } else if (!noFormulario && campo.value.trim()) {
         e.preventDefault();
-        const achados = procurar(campo.value, ITENS);
+        const achados = procurar(campo.value, itensDaBusca);
         const exato = achados.find(({ nome }) => normalizar(nome) === normalizar(campo.value));
         const [primeiro] = exato ? [exato] : achados;
+        const bebida = pedidoAoBule(campo.value);
         if (primeiro) escolher(primeiro.codigo);
+        else if (bebida) location.assign(`/${bebida}`);
       }
     }
   };

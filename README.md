@@ -4,13 +4,13 @@
 
 # Atlas de Bandeiras
 
-**Toda bandeira conta uma história. Este atlas explica as 196, pedaço por pedaço.**
+**Toda bandeira conta uma história. Este atlas explica cada uma, pedaço por pedaço.**
 
 ### [Abrir o atlas](https://atlas-de-bandeiras.jefferml.workers.dev)
 
 ![O atlas em uso: tocar nas partes da bandeira do Brasil, abrir o céu, jogar a bandeira do dia, montar a da África do Sul e comparar Noruega e Islândia](docs/atlas.gif)
 
-196 países &nbsp;|&nbsp; 736 partes de bandeira explicadas &nbsp;|&nbsp; 1.192 curiosidades &nbsp;|&nbsp; 12 modos de jogo &nbsp;|&nbsp; português e inglês
+196 países &nbsp;|&nbsp; 58 territórios &nbsp;|&nbsp; 969 partes de bandeira explicadas &nbsp;|&nbsp; 1.543 curiosidades &nbsp;|&nbsp; 12 modos de jogo &nbsp;|&nbsp; português e inglês
 
 [![Conferir](https://github.com/JefferML/atlasBandeira/actions/workflows/conferir.yml/badge.svg)](https://github.com/JefferML/atlasBandeira/actions/workflows/conferir.yml)
 
@@ -18,7 +18,7 @@
 
 ## Por que existe
 
-Quiz de bandeira costuma ensinar a decorar. Este quer que você entenda: por que o Cruzeiro do Sul fica no centro da nossa, por que o disco de Palau é a lua e não o sol, por que a Tailândia escolheu um desenho que nunca fica de cabeça para baixo.
+Quiz de bandeira costuma ensinar a decorar. Este quer que você entenda: por que o Cruzeiro do Sul fica no centro da nossa, por que o disco de Palau é a lua e não o sol, por que a Tailândia escolheu um desenho que nunca fica de cabeça para baixo e por que Macau, que é uma cidade, tem bandeira e placa de rua em português.
 
 ## O que tem
 
@@ -27,11 +27,15 @@ Quiz de bandeira costuma ensinar a decorar. Este quer que você entenda: por que
 | ![Bandeira da Coreia do Sul com o sinal do céu aceso](docs/ficha.png)           | **Bandeira por partes.** A bandeira abre limpa. Toque numa cor, estrela ou brasão: só ela acende, o resto clareia e o texto explica. Ao lado ficam a história, as curiosidades, o mapa e as fontes. |
 | ![Bandeira do dia coberta em parte e a lista de países filtrada](docs/diaria.png)    | **Bandeira do dia.** A mesma para o mundo inteiro. Cada erro mostra mais um pedaço e diz a distância e a direção do país certo.                                                                     |
 | ![Bandeira da África do Sul pela metade, com as peças ao lado](docs/montar.png) | **Monte a bandeira.** Cada cor e cada figura no seu lugar, com duas peças que sobram.                                                                                                               |
-| ![Noruega e Islândia lado a lado, com as outras duplas em cima](docs/comparar.png)  | **Comparar.** 24 duplas que confundem, uma cortina para passar de uma à outra e a dica para nunca mais trocar.                                                                                      |
-| ![Modo Onde fica, com o mapa sem nomes](docs/onde.png)                          | **Jogos no mapa.** Ache o país pedido, ou diga o nome e a bandeira do que está em verde.                                                                                                            |
+| ![Noruega e Islândia lado a lado, com as outras duplas em cima](docs/comparar.png)  | **Comparar.** 36 duplas que confundem, uma cortina para passar de uma à outra e a dica para nunca mais trocar.                                                                                      |
+| ![Modo Onde fica, com o mapa sem nomes](docs/onde.png)                          | **Jogos no mapa.** Ache o lugar pedido, ou diga o nome e a bandeira do que está em verde.                                                                                                            |
 | ![Globo do Brasil com a estrela do Pará escolhida](docs/ceu.png)                | **O céu do Brasil.** As 27 estrelas são clicáveis e mostram o estado e a constelação.                                                                                                               |
 
 ![O mesmo mapa-múndi dividido ao meio: carta náutica clara de um lado, painel escuro do outro](docs/temas.png)
+
+**Do Brasil à ilha de Páscoa.** Além dos 196 países, entram 58 territórios e nações que têm bandeira: Groenlândia, Hong Kong, Macau, Escócia, Kosovo, Porto Rico, Malvinas, Tristão da Cunha, Terras Austrais Francesas. Cada um tem a mesma ficha de um país, e ela diz a situação do lugar sem tomar partido. Dá para jogar só com países, só com territórios ou com tudo, com um recorde para cada escolha.
+
+**Tem vida.** A marca bate as asas e voa se você clicar nela. De vez em quando um bando cruza o mapa e foge do mouse. A bandeira da ficha vai ao vento num botão, e a cada marca boa no jogo chovem bandeiras. Quem prefere menos movimento no aparelho não vê nada disso. E há um segredo: procure por `café` no mapa.
 
 **Feito para parecer uma mesa de navegação.** De dia, uma carta náutica; à noite, o painel de um navio. A régua em volta do mapa marca latitude e longitude de verdade e muda de escala quando se aproxima. O magenta dos botões é a cor que as cartas náuticas usam para rotas e avisos. A letra dos títulos, B612, foi desenhada para painel de avião. A marca é uma bandeira que virou andorinha: o corte em V na ponta de uma bandeira se chama mesmo rabo de andorinha, e a ave, símbolo dos marinheiros, troca de continente todo ano.
 
@@ -62,22 +66,24 @@ npm run dev
 | Digitar           | escrever o nome                                                           | x2         |
 | Completar         | digitar só as letras que faltam                                           | x1,5       |
 | Distorcida        | reconhecer a bandeira espelhada, sem cor, desfocada ou com cores trocadas | x2         |
-| Onde fica         | clicar no país, num mapa sem nomes                                        | x2         |
-| Que país é        | escrever o nome do país em verde e depois achar a bandeira                | x3         |
+| Onde fica         | clicar no lugar, num mapa sem nomes                                       | x2         |
+| Que lugar é       | escrever o nome do lugar em verde e depois achar a bandeira               | x3         |
 | Qual parte é esta | dizer o que a parte acesa significa                                       | x2         |
 | Monte a bandeira  | encaixar as peças; vale errar duas vezes                                  | x2         |
 | Vexilologia       | famílias, termos e história                                               | x1,5       |
 | Revisão           | o que você errou, na hora certa de rever                                  | não pontua |
 
+Nos modos do Clássico à Vexilologia, escolha no alto da tela: **Países**, **Territórios** ou **Tudo**. A bandeira do dia e o ranking ficam só com os 196 países, para a disputa ser igual para todo mundo.
+
 Cada acerto vale 10, 20 ou 30 pontos, conforme a dificuldade, vezes o peso. O primeiro erro encerra a partida.
 
 **Revisão espaçada:** a bandeira que você errou volta em 1, 3, 7, 16 e 35 dias. Cada acerto afasta a próxima vez, e um erro recomeça a conta.
 
-**Pelo teclado:** `1` a `4` respondem, as setas trocam de aba, e no mapa as setas movem, `+` e `-` aproximam e `Enter` escolhe o país da mira.
+**Pelo teclado:** `1` a `4` respondem, as setas trocam de aba, e no mapa as setas movem, `+` e `-` aproximam e `Enter` escolhe o lugar da mira.
 
 ## Como funciona por dentro
 
-[TypeScript](https://www.typescriptlang.org) no código, [Vite](https://vite.dev) para montar o site e [Cloudflare Workers](https://developers.cloudflare.com/workers/) com banco D1 no ranking. No navegador não entra nenhuma biblioteca. O código do país (`br`, `jp`) é a chave de tudo:
+[TypeScript](https://www.typescriptlang.org) no código, [Vite](https://vite.dev) para montar o site e [Cloudflare Workers](https://developers.cloudflare.com/workers/) com banco D1 no ranking. No navegador não entra nenhuma biblioteca. O código do lugar (`br`, `jp`, `gl`) é a chave de tudo:
 
 ```mermaid
 flowchart LR
@@ -94,20 +100,20 @@ flowchart LR
 | Pasta         | O que tem                                                                                        |
 | ------------- | ------------------------------------------------------------------------------------------------ |
 | `src/regras/` | as contas do jogo, sem tela: pontos, alternativas, revisão, bandeira do dia, distância, montagem |
-| `src/pecas/`  | o que aparece em mais de um lugar: ficha, mapa, busca de país, bandeira por partes, céu              |
+| `src/pecas/`  | o que aparece em mais de um lugar: ficha, mapa, busca, bandeira por partes, céu, andorinhas, vento |
 | `src/jogo/`   | os modos e o andamento da partida                                                                |
 | `src/telas/`  | uma tela por arquivo                                                                             |
 | `src/base/`   | funções pequenas: criar elementos, salvar no navegador, idioma, chamar o servidor                |
 | `src/idioma/` | os textos dos botões e avisos, em `pt.ts` e `en.ts`                                              |
 | `src/dados/`  | população, contornos, mapa e fontes; os textos ficam em `pt/` e `en/`                            |
-| `servidor/`   | o ranking: partida, placar, apelido e proteções                                                  |
+| `servidor/`   | o ranking: partida, placar, apelido e proteções; e o bule                                        |
 | `migracoes/`  | as tabelas do banco                                                                              |
 | `src/esqueleto.ts` | a página pré-desenhada, que aparece antes de o programa chegar                              |
-| `public/`     | as 196 bandeiras, o ícone, a imagem de prévia e os cabeçalhos de segurança                       |
-| `desenhos/`   | as bandeiras redesenhadas aqui: Coreia do Norte, Honduras, Quirguistão, Síria e Sudão do Sul     |
+| `public/`     | as 254 bandeiras, o ícone, a imagem de prévia, o bule e os cabeçalhos de segurança               |
+| `desenhos/`   | as bandeiras desenhadas ou montadas aqui, como as de Coreia do Norte, Síria, Bonaire e Martinica |
 | `testes/`     | regras e dados (`unidade`), ranking (`servidor`) e o site inteiro (`navegador`)                  |
 
-**Para corrigir um texto:** procure o código do país em `src/dados/pt/historias.json` ou `partes.json` e mude também em `en/`. A página atualiza sozinha.
+**Para corrigir um texto:** procure o código do lugar em `src/dados/pt/historias.json` ou `partes.json` e mude também em `en/`. A página atualiza sozinha.
 
 **Para mudar uma cor:** todas estão no começo de `src/estilo.css`, em pares: `light-dark(de dia, à noite)`.
 
@@ -135,8 +141,8 @@ flowchart LR
 
 | Comando                   | O que confere                                                                                                      | Quando rodar                        |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------ | ----------------------------------- |
-| `npm run conferir`        | estilo, tipos, regras, textos dos 196 países nos dois idiomas e o ranking, com tentativas de trapaça               | antes de cada commit; leva segundos |
-| `npm run teste:navegador` | abre o site e joga: todos os modos, as 736 partes, teclado, acessibilidade e o desenho das telas em cinco larguras | depois de mexer em tela             |
+| `npm run conferir`        | estilo, tipos, regras, textos dos 254 lugares nos dois idiomas e o ranking, com tentativas de trapaça               | antes de cada commit; leva segundos |
+| `npm run teste:navegador` | abre o site e joga: todos os modos, as 969 partes, teclado, acessibilidade e o desenho das telas em cinco larguras | depois de mexer em tela             |
 | `npm run conferir:tudo`   | os dois acima                                                                                                      | o GitHub faz isso a cada envio      |
 | `npm run conferir:site`   | o site publicado: proteções, ranking e prévia do link                                                              | depois de publicar                  |
 

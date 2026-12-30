@@ -1,5 +1,35 @@
 # Histórico de versões
 
+## Versão 14
+
+**Lugares novos**
+
+- 58 territórios e nações com bandeira própria, com tudo o que os países têm: partes, história, símbolos, curiosidades, mapa, números e fontes. Entre eles Groenlândia, Hong Kong, Macau, Escócia, Kosovo, Gibraltar, Malvinas, Tristão da Cunha, ilha de Páscoa e Terras Austrais Francesas.
+- A ficha diz a situação de cada um e a que país é ligado, e a do país lista os territórios dele.
+- Nos jogos, dá para escolher Países, Territórios ou Tudo. Cada escolha tem o próprio recorde. A bandeira do dia e o ranking continuam com os 196 países.
+- 12 duplas novas no Comparar e duas famílias de bandeiras: a do canto britânico com cruzes de santos e a do Reino dos Países Baixos.
+
+**Textos**
+
+- 727 curiosidades dos países reescritas ou aumentadas, de 21 mil para 37 mil palavras: a que era uma linha virou uma história. Nenhuma tem menos de 15 palavras, e um teste garante isso.
+- Aspas de verdade no lugar das retas.
+
+**Visual**
+
+- Cabeçalho solto da borda, translúcido e arredondado. A página aberta é marcada por uma onda que desliza de uma à outra, no lugar do traço rosa.
+- A marca bate as asas, e um clique a faz voar pela tela.
+- Um bando de andorinhas cruza o mapa de vez em quando e foge do mouse.
+- A bandeira da ficha vai ao vento, num botão.
+- Chuva de bandeiras ao chegar a 10, 25, 50 seguidas ou completar um modo.
+- Os cartões de Curiosidades usam a largura toda para o texto.
+- Quem pede menos movimento no aparelho não vê nenhuma dessas animações.
+- Um segredo. Dica: o servidor não serve café.
+
+**Correções**
+
+- A Groenlândia aparecia apagada e sem contorno, porque era desenhada como fundo, sem dados. O mesmo valia para os outros territórios e para a Somalilândia e o norte de Chipre, agora desenhados com o país.
+- O mapa abre mais cedo: as histórias e as curiosidades, três quartos do texto, chegam depois dele.
+
 ## Versão 13
 
 **Países**

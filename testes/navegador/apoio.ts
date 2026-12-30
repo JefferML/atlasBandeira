@@ -1,9 +1,12 @@
 import { test as base, expect, type Page } from "@playwright/test";
 import paisesBase from "../../src/dados/paises.json" with { type: "json" };
 import nomesPt from "../../src/dados/pt/paises.json" with { type: "json" };
+import territoriosBase from "../../src/dados/territorios.json" with { type: "json" };
 
 const NOMES = nomesPt as Record<string, { nome: string }>;
-export const CODIGOS = paisesBase.map((p) => p.codigo);
+export const PAISES = paisesBase.map((p) => p.codigo);
+export const TERRITORIOS = territoriosBase.map((p) => p.codigo);
+export const CODIGOS = [...PAISES, ...TERRITORIOS];
 export const nomeDe = (codigo: string) => NOMES[codigo]?.nome ?? "";
 export const codigoDe = (nome: string) => CODIGOS.find((c) => nomeDe(c) === nome) ?? "";
 
@@ -27,8 +30,8 @@ export const test = base.extend<{ vigia: string[] }>({
 });
 export { expect };
 
-/** Código do país da bandeira que está na pergunta. */
-export const bandeiraNaTela = (src: string | null) => src?.match(/bandeiras\/(\w\w)\.webp/)?.[1] ?? "";
+/** Código da bandeira que está na pergunta. */
+export const bandeiraNaTela = (src: string | null) => src?.match(/bandeiras\/([\w-]+)\.webp/)?.[1] ?? "";
 
 /**
  * Quanto o conteúdo passa da largura da tela. Compara com o tamanho pedido ao navegador, e não com innerWidth:

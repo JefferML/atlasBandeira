@@ -1,5 +1,7 @@
 // Regras do jogo local. Cada modo tem um multiplicador de pontos e um recorde próprio.
-import { FAMILIAS, familiasDe, PAISES, pais, RECORTES, TEXTOS } from "../base/dados";
+
+import { ler, salvar } from "../base/armazem";
+import { ehTerritorio, FAMILIAS, familiasDe, GRUPOS, pais, RECORTES, TEXTOS } from "../base/dados";
 import { el, porId, svg } from "../base/dom";
 import { t } from "../base/idioma";
 import { atualizarLateral, mostrarTela, naTela } from "../base/navegacao";
@@ -7,6 +9,7 @@ import { Progresso } from "../base/progresso";
 import { embaralhar, sortear } from "../base/sorteio";
 import { parteAcesa } from "../pecas/anatomia";
 import { bandeira, urlBandeira } from "../pecas/bandeira";
+import { choverBandeiras, ehMarco } from "../pecas/chuva";
 import { ICONES } from "../pecas/desenhos";
 import { ficha } from "../pecas/ficha";
 import { perguntar } from "../pecas/janela";
@@ -15,8 +18,8 @@ import { alternativas } from "../regras/alternativas";
 import { daParaMontar } from "../regras/montagem";
 import { pontosDaBandeira } from "../regras/pontuacao";
 import { type PerguntaDeParte, perguntaDeParte } from "../regras/significado";
-import type { Pais, Pergunta } from "../tipos";
-import { contaNoMapa, type Modo, nomeDoModo, PESOS } from "./modos";
+import type { Grupo, Pais, Pergunta } from "../tipos";
+import { chaveDoRecorde, contaNoMapa, type Modo, nomeDoModo, PESOS } from "./modos";
 import { montarBandeira } from "./montar";
 import { type AoResponder, botoesDeOpcao, campoDeTexto, lacunas } from "./respostas";
 
@@ -35,8 +38,13 @@ const EFEITOS = [
   ["coresTrocadas", "filter", "hue-rotate(150deg)"],
 ] as const;
 
+const NOMES_DOS_GRUPOS = Object.keys(GRUPOS) as Grupo[];
+const salvo = ler<string>("atlas-grupo", "paises");
+
 export const partida = {
   modo: "opcoes" as Modo,
+  /** Com que bandeiras se joga. Cada grupo tem os próprios recordes. */
+  grupo: NOMES_DOS_GRUPOS.find((g) => g === salvo) ?? "paises",
   fila: [] as Rodada[],
   atual: null as Rodada | null,
   acertos: 0,
@@ -51,7 +59,7 @@ function montarFila(modo: Modo): Rodada[] {
   const deUmPais = (p: Pais): Rodada => ({ pais: p, dificuldade: p.dificuldade });
   if (modo === "revisao") return embaralhar(Progresso.pendentes().map((c) => deUmPais(pais(c))));
   // Começa pelas mais fáceis e vai subindo.
-  const paises = [1, 2, 3].flatMap((n) => embaralhar(PAISES.filter((p) => p.dificuldade === n)));
+  const paises = [1, 2, 3].flatMap((n) => embaralhar(GRUPOS[partida.grupo].filter((p) => p.dificuldade === n)));
   if (modo === "montar") return paises.filter((p) => daParaMontar(RECORTES[p.codigo] ?? [])).map(deUmPais);
   if (modo === "parte") {
     return paises.flatMap((p) => {
@@ -82,19 +90,26 @@ function iniciar(modo: Modo) {
   proxima();
 }
 
+// Só vale perguntar quando há algo a perder.
+const podeLargar = async (texto: string, sim: string): Promise<boolean> =>
+  !partida.ativa ||
+  partida.modo === "revisao" ||
+  partida.acertos < 3 ||
+  perguntar({ titulo: t.jogo.seguidasAgora(partida.acertos), texto, nao: t.jogo.continuarPartida, sim });
+
 export async function jogar(modo: Modo) {
   if (partida.ativa && partida.modo === modo) return mostrarTela("jogo", partida.modo);
-  // Só vale perguntar quando há algo a perder.
-  if (partida.ativa && partida.modo !== "revisao" && partida.acertos >= 3) {
-    const sair = await perguntar({
-      titulo: t.jogo.seguidasAgora(partida.acertos),
-      texto: t.jogo.trocarModo(nomeDoModo(modo), nomeDoModo(partida.modo)),
-      nao: t.jogo.continuarPartida,
-      sim: t.jogo.trocarDeModo,
-    });
-    if (!sair) return mostrarTela("jogo", partida.modo);
-  }
+  const larga = await podeLargar(t.jogo.trocarModo(nomeDoModo(modo), nomeDoModo(partida.modo)), t.jogo.trocarDeModo);
+  if (!larga) return mostrarTela("jogo", partida.modo);
   iniciar(modo);
+}
+
+async function trocarGrupo(grupo: Grupo) {
+  if (grupo === partida.grupo) return;
+  if (!(await podeLargar(t.jogo.trocarGrupo(t.jogo.grupos[grupo]), t.jogo.trocarBandeiras))) return;
+  partida.grupo = grupo;
+  salvar("atlas-grupo", grupo);
+  iniciar(partida.modo);
 }
 
 function placar() {
@@ -107,13 +122,34 @@ function placar() {
       : [
           dado(t.jogo.seguidas, partida.acertos),
           dado(t.jogo.pontos, partida.pontos),
-          dado(t.jogo.recorde, Progresso.recorde(partida.modo).pontos),
+          dado(t.jogo.recorde, Progresso.recorde(chaveDoRecorde(partida.modo, partida.grupo)).pontos),
         ],
   );
 }
 
+// Países, territórios ou tudo. A revisão não tem escolha: nela cai o que a pessoa errou.
+const escolhaDoGrupo = () =>
+  partida.modo !== "revisao" &&
+  el(
+    "div",
+    { classe: "grupos", role: "group", "aria-label": t.jogo.quaisBandeiras },
+    NOMES_DOS_GRUPOS.map((grupo) =>
+      el(
+        "button",
+        { classe: "grupo", "aria-pressed": String(grupo === partida.grupo), onclick: () => trocarGrupo(grupo) },
+        t.jogo.grupos[grupo],
+      ),
+    ),
+  );
+
 const topo = () =>
-  el("div", { classe: "jogo-topo" }, el("h1", { classe: "titulo-modo" }, nomeDoModo(partida.modo)), placar());
+  el(
+    "div",
+    { classe: "jogo-topo" },
+    el("h1", { classe: "titulo-modo" }, nomeDoModo(partida.modo)),
+    escolhaDoGrupo(),
+    placar(),
+  );
 const enunciado = (texto: string) => el("h2", { id: "pergunta" }, texto);
 const rodada = (palco: Node[], pergunta: string, resposta: HTMLElement, classe = "") => {
   const caixa = el("div", { classe: "resposta" }, enunciado(pergunta), resposta);
@@ -135,6 +171,12 @@ function proxima() {
   }
   const seguinte = partida.fila[0]?.pais;
   if (seguinte) new Image().src = urlBandeira(seguinte.codigo); // adianta a próxima imagem
+}
+
+// De onde saem as alternativas erradas. Na revisão, território concorre com território e país com país.
+function concorrentes(p: Pais): Pais[] {
+  if (partida.modo !== "revisao") return GRUPOS[partida.grupo];
+  return ehTerritorio(p.codigo) ? GRUPOS.territorios : GRUPOS.paises;
 }
 
 function desenharPergunta(atual: Rodada): HTMLElement {
@@ -180,10 +222,10 @@ function desenharPergunta(atual: Rodada): HTMLElement {
     const opcoes = embaralhar([certa, ...erradas]).map((f) => ({ texto: f?.nome, certa: f === certa }));
     return rodada([daBandeira()], t.jogo.qualFamilia, botoesDeOpcao(opcoes, responder));
   }
-  if (modo === "digitar") return rodada([daBandeira()], t.jogo.deQuePais, campoDeTexto(p, responder));
+  if (modo === "digitar") return rodada([daBandeira()], t.jogo.deOnde, campoDeTexto(p, responder));
   if (modo === "completar") return rodada([daBandeira()], t.jogo.digiteLetras, lacunas(p, responder));
 
-  const opcoes = alternativas(p, PAISES, Math.random, modo !== "distorcida").map((q) => ({
+  const opcoes = alternativas(p, concorrentes(p), Math.random, modo !== "distorcida").map((q) => ({
     texto: q.nome,
     certa: q === p,
     pais: q,
@@ -195,10 +237,11 @@ function desenharPergunta(atual: Rodada): HTMLElement {
     img.style[prop] = valor;
     palco.push(el("p", { classe: "apoio" }, t.efeitos[nome]));
   }
-  return rodada(palco, t.jogo.deQuePais, botoesDeOpcao(opcoes, responder));
+  return rodada(palco, t.jogo.deOnde, botoesDeOpcao(opcoes, responder));
 }
 
 function prepararMapa(p: Pais) {
+  MapaDoJogo.soEstes(GRUPOS[partida.grupo].map((q) => q.codigo));
   MapaDoJogo.limpar();
   if (partida.modo !== "apontado") return;
   MapaDoJogo.marcar(p.codigo, "certo");
@@ -225,7 +268,7 @@ function nomeEBandeira(p: Pais): HTMLElement {
     if (!certo) return responder(false, escolhido);
     porId("pergunta").textContent = t.jogo.eABandeira(p.nome);
     const opcoes = botoesDeOpcao(
-      alternativas(p, PAISES).map((q) => ({ imagem: q.codigo, certa: q === p, pais: q })),
+      alternativas(p, concorrentes(p)).map((q) => ({ imagem: q.codigo, certa: q === p, pais: q })),
       responder,
     );
     opcoes.classList.add("so-bandeiras");
@@ -242,8 +285,10 @@ function responder(acertou: boolean, escolhido?: Pais) {
   partida.travada = true;
   if (acertou) {
     partida.acertos++;
+    if (modo !== "revisao" && ehMarco(partida.acertos)) choverBandeiras(GRUPOS[partida.grupo].map((p) => p.codigo));
     partida.pontos += pontosDaBandeira(atual.dificuldade, PESOS[modo]);
-    if (modo !== "revisao") Progresso.salvarRecorde(modo, partida.pontos, partida.acertos);
+    if (modo !== "revisao")
+      Progresso.salvarRecorde(chaveDoRecorde(modo, partida.grupo), partida.pontos, partida.acertos);
   } else if (modo === "revisao") {
     partida.fila.push(atual); // na revisão a bandeira errada volta no fim
   }
@@ -336,6 +381,7 @@ function fimDaFila() {
   partida.ativa = false;
   atualizarLateral();
   if (partida.modo === "revisao") return porId("jogo").replaceChildren(agendaVazia());
+  choverBandeiras(GRUPOS[partida.grupo].map((p) => p.codigo));
   porId("jogo").replaceChildren(
     el(
       "div",

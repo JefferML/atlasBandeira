@@ -3,8 +3,12 @@
   "name": "atlas-de-bandeiras",
   "main": "servidor/index.ts",
   "compatibility_date": "2026-12-01",
-  // O site é servido direto dos arquivos. Só o que começa com /api/ passa pelo código do servidor.
-  "assets": { "binding": "ASSETS", "run_worker_first": ["/api/*"], "not_found_handling": "none" },
+  // O site é servido direto dos arquivos. Pelo código do servidor passam só o ranking (/api/) e os pedidos ao bule.
+  "assets": {
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/cafe", "/coffee", "/cha", "/tea"],
+    "not_found_handling": "none"
+  },
   "d1_databases": [
     {
       "binding": "DB",

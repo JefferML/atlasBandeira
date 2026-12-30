@@ -1,10 +1,11 @@
-// Confere os dados inteiros: um país que falte em um arquivo quebraria a ficha dele.
+// Confere os dados inteiros: um país ou território que falte em um arquivo quebraria a ficha dele.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { normalizar } from "../../src/base/texto";
 import ceu from "../../src/dados/ceu.json";
 import duplas from "../../src/dados/duplas.json";
-import en from "../../src/dados/en";
+import enCurtos from "../../src/dados/en";
+import enLongos from "../../src/dados/en/longos";
 import familias from "../../src/dados/familias.json";
 import fontes from "../../src/dados/fontes.json";
 import geografia from "../../src/dados/geografia.json";
@@ -12,25 +13,41 @@ import guia from "../../src/dados/guia.json";
 import mapa from "../../src/dados/mapa.json";
 import paises from "../../src/dados/paises.json";
 import proporcoes from "../../src/dados/proporcoes.json";
-import pt from "../../src/dados/pt";
+import ptCurtos from "../../src/dados/pt";
+import ptLongos from "../../src/dados/pt/longos";
 import recortes from "../../src/dados/recortes.json";
+import territorios from "../../src/dados/territorios.json";
 import { area } from "../../src/regras/area";
 import type { Recorte } from "../../src/tipos";
 
-const CODIGOS = paises.map((p) => p.codigo).sort();
+const pt = { ...ptCurtos, ...ptLongos };
+const en = { ...enCurtos, ...enLongos };
+const PAISES = paises.map((p) => p.codigo);
+const TERRITORIOS = territorios.map((t) => t.codigo);
+const CODIGOS = [...PAISES, ...TERRITORIOS].sort();
 const chaves = (o: object) => Object.keys(o).sort();
 const R = recortes as unknown as Record<string, Recorte[]>;
 
 describe("dados comuns", () => {
-  it("tem 196 países sem repetir", () => expect(new Set(CODIGOS).size).toBe(196));
+  it("tem 196 países e 58 territórios, sem repetir", () => {
+    expect([PAISES.length, TERRITORIOS.length]).toEqual([196, 58]);
+    expect(new Set(CODIGOS).size).toBe(196 + 58);
+  });
+  it("cada território diz a que país é ligado, e só Kosovo e o Saara Ocidental não têm um", () => {
+    const soltos = territorios.filter((t) => !t.de).map((t) => t.codigo);
+    expect(soltos.sort()).toEqual(["eh", "xk"]);
+    expect(territorios.filter((t) => t.de && !PAISES.includes(t.de))).toEqual([]);
+    const continentes = new Set(paises.map((p) => p.continente));
+    for (const t of territorios) expect(continentes, t.codigo).toContain(t.continente);
+  });
   it.each(Object.entries({ geografia, recortes, proporcoes, fontes, contornos: mapa.paises }))(
-    "%s tem todos os países",
+    "%s tem todos os países e territórios",
     (_, tabela) => {
       expect(chaves(tabela)).toEqual(CODIGOS);
     },
   );
-  it("cada país tem a imagem da bandeira, e não sobra nenhuma", () => {
-    expect(readdirSync("public/bandeiras").sort()).toEqual(CODIGOS.map((c) => `${c}.webp`));
+  it("cada um tem a imagem da bandeira, e não sobra nenhuma", () => {
+    expect(readdirSync("public/bandeiras").sort()).toEqual(CODIGOS.map((c) => `${c}.webp`).sort());
   });
   it("a fronteira aparece nos dois lados", () => {
     const g = geografia as Record<string, { vizinhos: string[] }>;
@@ -50,7 +67,7 @@ describe("dados comuns", () => {
       }
     }
   });
-  it("famílias, duplas e guia só citam países que existem", () => {
+  it("famílias, duplas e guia só citam bandeiras que existem", () => {
     const citados = [
       ...familias.flatMap((f) => f.paises),
       ...duplas.flat(),
@@ -94,7 +111,7 @@ describe.each([
   ["português", pt],
   ["inglês", en],
 ])("textos em %s", (_, x) => {
-  it("todos os países têm nome, capital, história e partes", () => {
+  it("todos têm nome, capital, história e partes, e os territórios dizem a situação deles", () => {
     expect(chaves(x.paises)).toEqual(CODIGOS);
     expect(chaves(x.historias)).toEqual(CODIGOS);
     expect(chaves(x.partes)).toEqual(CODIGOS);
@@ -112,9 +129,10 @@ describe.each([
       ];
       for (const texto of textos) expect(texto?.trim(), c).toBeTruthy();
       expect(x.partes[c]?.length, c).toBe(R[c]?.length);
+      expect(Boolean(x.paises[c]?.situacao), `situação: ${c}`).toBe(TERRITORIOS.includes(c));
     }
   });
-  it("nenhum país fica raso: pelo menos cinco curiosidades, sem título repetido, e nada de explicação solta", () => {
+  it("nenhum fica raso: pelo menos cinco curiosidades, sem título repetido, e nada de explicação solta", () => {
     const palavras = (texto = "") => texto.split(/\s+/).length;
     for (const c of CODIGOS) {
       const h = x.historias[c];
@@ -128,17 +146,22 @@ describe.each([
         h?.curiosidade,
         ...(h?.detalhes ?? []).map(([, texto]) => texto),
       ];
-      expect(palavras(tudo.join(" ")), `tamanho: ${c}`).toBeGreaterThan(130);
+      expect(palavras(tudo.join(" ")), `tamanho: ${c}`).toBeGreaterThan(180);
+      // Curiosidade não é etiqueta: cada uma conta uma história, e não só um nome ou um número.
+      for (const [titulo, texto] of [["a principal", h?.curiosidade], ...(h?.detalhes ?? [])])
+        expect(palavras(texto), `${c}, ${titulo}`).toBeGreaterThanOrEqual(15);
       expect(palavras(h?.simbolos), `símbolos: ${c}`).toBeGreaterThanOrEqual(10);
       for (const [parte, texto] of x.partes[c] ?? [])
         expect(palavras(texto), `${c}, ${parte}`).toBeGreaterThanOrEqual(3);
     }
   });
-  it("não há dois países que se confundam ao digitar", () => {
+  it("não há dois nomes que se confundam ao digitar", () => {
     const nomes = CODIGOS.flatMap((c) =>
       [x.paises[c]?.nome ?? "", ...(x.paises[c]?.apelidos ?? [])].map((n) => normalizar(n)),
     );
-    expect(nomes.filter((n, i) => nomes.indexOf(n) !== i)).toEqual([]);
+    // Muita gente chama o Reino Unido de Inglaterra, e a Inglaterra também tem a bandeira dela.
+    const doisSentidos = [x.paises["gb-eng"]?.nome.toLowerCase()];
+    expect(nomes.filter((n, i) => nomes.indexOf(n) !== i)).toEqual(doisSentidos);
   });
   it("famílias, duplas, guia, céu e perguntas estão completos", () => {
     expect(chaves(x.familias)).toEqual(familias.map((f) => f.id).sort());

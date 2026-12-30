@@ -156,9 +156,10 @@ export function desenharDiaria() {
 
   const recado = el("p", { classe: "recado", role: "alert" });
   const { raiz: busca, campo } = buscaDePais({
+    soPaises: true,
     id: "palpite",
-    rotulo: t.jogo.nomeDoPais,
-    dica: t.jogo.nomeDoPais,
+    rotulo: t.jogo.nomeDoLugar,
+    dica: t.jogo.nomeDoLugar,
     noFormulario: true,
   });
   const forma = el("form", { classe: "palpitar" }, busca, el("button", { classe: "botao" }, t.diaria.palpitar));

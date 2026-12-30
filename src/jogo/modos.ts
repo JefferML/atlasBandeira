@@ -1,4 +1,5 @@
 import { t } from "../base/idioma";
+import type { Grupo } from "../tipos";
 
 // Os modos que rodam no navegador, com o multiplicador de pontos de cada um.
 export const PESOS = {
@@ -14,6 +15,9 @@ export const PESOS = {
   revisao: 0,
 } as const;
 export type Modo = keyof typeof PESOS;
+
+/** O nome do modo sozinho guarda o recorde dos países, como sempre foi: quem já tinha recorde não perde. */
+export const chaveDoRecorde = (modo: string, grupo: Grupo): string => (grupo === "paises" ? modo : `${modo}-${grupo}`);
 
 export const nomeDoModo = (modo: Modo) => t.modos[modo][0];
 /** Saber a família ou o significado não é o mesmo que reconhecer o país: esses modos não pintam o mapa. */

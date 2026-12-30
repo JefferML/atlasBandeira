@@ -8,7 +8,11 @@ export interface Pais {
   dificuldade: 1 | 2 | 3;
   /** No idioma escolhido */
   nome: string;
+  /** Só nos territórios: o país a que estão ligados. Kosovo e Saara Ocidental não têm. */
+  de?: string;
 }
+/** Com quais bandeiras se joga: só os 196 países, só os territórios ou tudo junto. */
+export type Grupo = "paises" | "territorios" | "tudo";
 
 export interface Geografia {
   populacao: number;
@@ -51,10 +55,14 @@ export interface Estrela {
   tamanho: number;
 }
 
-export interface Textos {
-  paises: Record<string, { nome: string; capital: string; outros?: string[]; apelidos?: string[] }>;
+/** Os que pesam mais e chegam depois do mapa */
+export interface TextosLongos {
   historias: Record<string, Historia>;
   partes: Record<string, Par[]>;
+}
+
+export interface Textos extends TextosLongos {
+  paises: Record<string, { nome: string; capital: string; situacao?: string; apelidos?: string[] }>;
   familias: Record<string, { nome: string; marca: string; licao: string }>;
   perguntas: Pergunta[];
   guia: { partes: Par[]; desenhos: Par[]; principios: Par[] };

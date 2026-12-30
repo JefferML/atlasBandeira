@@ -30,6 +30,9 @@ try {
   const arquivo = await pedir(programa ?? "/sem-programa");
   conferir("o programa baixa", arquivo.status === 200, arquivo.status);
 
+  const cafe = await pedir("/cafe");
+  conferir("o bule recusa café", cafe.status === 418, cafe.status);
+
   const imagem = html.match(/property="og:image" content="([^"]*)"/)?.[1] ?? "";
   conferir(
     'a prévia do link usa este endereço ("homepage" no package.json)',

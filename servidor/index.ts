@@ -1,5 +1,6 @@
-// Servidor do ranking (Cloudflare Workers). O resto do site são arquivos e nem passa por aqui.
+// Servidor do ranking e do bule (Cloudflare Workers). O resto do site são arquivos e nem passa por aqui.
 import type { Periodo } from "../src/regras/ranking";
+import { atenderNoBule, pedidoAoBule } from "./bule";
 import { abrirPartida, responderPergunta } from "./partida";
 import { apagarJogador, lerRanking, limpar, registrarNoRanking } from "./placar";
 import { conferirOrigem, fichaDoPedido, lerCorpo, limitar, Recusa, responder } from "./protecao";
@@ -36,6 +37,7 @@ export default {
   async fetch(pedido, env) {
     const url = new URL(pedido.url);
     try {
+      if (pedidoAoBule(url.pathname)) return await atenderNoBule(env, url);
       const rota = ROTAS[`${pedido.method} ${url.pathname}`];
       if (!rota) throw new Recusa("nao-encontrado", 404);
       conferirOrigem(pedido);

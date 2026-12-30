@@ -1,5 +1,5 @@
 // Duas bandeiras lado a lado ou uma por cima da outra, com o jeito de separar as que se confundem.
-import { DUPLAS, familiasDe, GEOGRAFIA, PAISES, PROPORCOES, pais, pegar, TEXTOS } from "../base/dados";
+import { DUPLAS, familiasDe, GEOGRAFIA, GRUPOS, PROPORCOES, pais, pegar, TEXTOS } from "../base/dados";
 import { animar, el, noToque, porId, svg } from "../base/dom";
 import { numero, t } from "../base/idioma";
 import { embaralhar, sortear } from "../base/sorteio";
@@ -166,7 +166,7 @@ export function desenharComparar() {
           classe: "botao claro",
           id: "sortear-dupla",
           onclick: () => {
-            const [x, y] = embaralhar(PAISES);
+            const [x, y] = embaralhar(GRUPOS.tudo);
             if (x && y) compararPaises(x.codigo, y.codigo);
           },
         },

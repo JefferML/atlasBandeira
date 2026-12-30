@@ -1,5 +1,5 @@
 // Tela inicial: o mapa que se pinta e a chamada para a bandeira do dia.
-import { PAISES, pais, pegar, TEXTOS } from "../base/dados";
+import { ehTerritorio, PAISES, pais, pegar, TERRITORIOS, TEXTOS } from "../base/dados";
 import { el, porId, svg } from "../base/dom";
 import { t } from "../base/idioma";
 import { irPara } from "../base/navegacao";
@@ -46,6 +46,11 @@ function doDia(): HTMLElement {
   );
 }
 
+function jaAcertou(): string {
+  const deTerritorio = [...certos].filter(ehTerritorio).length;
+  return t.inicio.acertou(certos.size - deTerritorio, PAISES.length, deTerritorio, TERRITORIOS.length);
+}
+
 export function desenharInicio() {
   certos = new Set(Progresso.acertados());
   revisar = new Set(Progresso.pendentes());
@@ -57,7 +62,7 @@ export function desenharInicio() {
         "div",
         {},
         el("h1", {}, t.inicio.titulo),
-        el("p", { classe: "apoio" }, certos.size ? t.inicio.acertou(certos.size, PAISES.length) : t.inicio.convite),
+        el("p", { classe: "apoio" }, certos.size ? jaAcertou() : t.inicio.convite),
       ),
       el("button", { classe: "botao", id: "comecar", onclick: () => jogar("opcoes") }, t.inicio.jogarClassico),
     ),

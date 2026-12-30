@@ -24,6 +24,30 @@ export const PARECIDAS: readonly (readonly string[])[] = [
   ["us", "lr", "my"],
   ["py", "nl", "hr"],
   ["cu", "cz", "bs"],
+  // Territórios: só entram quando estão na lista de quem joga.
+  ["ky", "tc", "vg", "ai", "ms", "fk", "gs", "sh", "ac", "ta", "pn", "ck", "au", "nz"],
+  ["bm", "gi", "im"],
+  ["nu", "io", "ck"],
+  ["fo", "no", "is"],
+  ["ax", "se", "fi"],
+  ["gb-eng", "gg", "gb-nir", "ge", "je"],
+  ["gb-sct", "je", "jm"],
+  ["gl", "pl", "id"],
+  ["pr", "cu"],
+  ["eh", "ps", "jo", "sd"],
+  ["nf", "ng"],
+  ["nf", "lb"],
+  ["sx", "ph", "cz"],
+  ["cw", "aw", "nr"],
+  ["bq-bo", "bq-sa", "bq-se"],
+  ["xk", "cy", "ba"],
+  ["cx", "cc", "tk"],
+  ["as", "gu", "mp", "vi"],
+  ["hk", "mo", "cn"],
+  ["pf", "at", "lv", "pe"],
+  ["tf", "wf"],
+  ["bl", "yt", "gp", "pm"],
+  ["mq", "re", "gf", "nc"],
 ];
 
 interface ComContinente {
@@ -31,7 +55,7 @@ interface ComContinente {
   continente: string;
 }
 
-/** O certo e mais 3: parecidas primeiro, depois do mesmo continente. */
+/** O certo e mais 3: parecidas primeiro, depois do mesmo continente e, se ainda faltar, de qualquer lugar. */
 export function alternativas<T extends ComContinente>(
   certo: T,
   todos: readonly T[],
@@ -43,9 +67,7 @@ export function alternativas<T extends ComContinente>(
     todos.filter((p) => p.codigo !== certo.codigo),
     acaso,
   );
-  const erradas = [
-    ...outros.filter((p) => parecidas.has(p.codigo)),
-    ...outros.filter((p) => !parecidas.has(p.codigo) && p.continente === certo.continente),
-  ].slice(0, 3);
+  const perto = (p: T) => (parecidas.has(p.codigo) ? 0 : p.continente === certo.continente ? 1 : 2);
+  const erradas = [0, 1, 2].flatMap((n) => outros.filter((p) => perto(p) === n)).slice(0, 3);
   return embaralhar([certo, ...erradas], acaso);
 }

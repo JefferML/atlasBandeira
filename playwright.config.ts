@@ -13,7 +13,13 @@ export default defineConfig({
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? "github" : "list",
-  use: { baseURL: ENDERECO, locale: "pt-BR", trace: "retain-on-failure" },
+  // Sem animação, cada passo do teste acontece na hora. O que se mexe tem teste próprio, em vida.test.ts.
+  use: {
+    baseURL: ENDERECO,
+    locale: "pt-BR",
+    trace: "retain-on-failure",
+    contextOptions: { reducedMotion: "reduce" },
+  },
   projects: [
     { name: "pc", use: { ...devices["Desktop Chrome"], viewport: { width: 1366, height: 768 } } },
     {

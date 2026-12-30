@@ -3,7 +3,10 @@ import { PROPORCOES, pegar, RECORTES, TEXTOS } from "../base/dados";
 import { el, svg } from "../base/dom";
 import { t } from "../base/idioma";
 import { area } from "../regras/area";
+import { semMovimento } from "./andorinhas";
 import { bandeira } from "./bandeira";
+import { traco } from "./desenhos";
+import { aoVento } from "./vento";
 
 /** Índices das partes, da maior para a menor. */
 export const porTamanho = (codigo: string): number[] =>
@@ -74,6 +77,7 @@ export function anatomia(codigo: string, inicial = -1): HTMLElement {
   ];
 
   function escolher(i: number) {
+    if (palco.querySelector(".vento")) soprar(false);
     atual = i;
     acender(camada, codigo, i);
     nomes.forEach((b, j) => {
@@ -86,18 +90,39 @@ export function anatomia(codigo: string, inicial = -1): HTMLElement {
         : [el("p", {}, pegar(TEXTOS.historias, codigo).simbolos), el("p", { classe: "apoio" }, t.ficha.toque)]),
     );
   }
+  const palco = el("div", { classe: "anatomia-palco" }, pano(codigo, undefined, camada));
+  // Ao vento, a bandeira cobre a camada das partes. Escolher uma parte acalma o vento.
+  function soprar(liga: boolean) {
+    const caixa = palco.querySelector<HTMLElement>(".anatomia-pano");
+    const imagem = caixa?.querySelector("img");
+    caixa?.querySelector(".vento")?.remove();
+    caixa?.classList.toggle("ao-vento", liga);
+    if (liga && imagem) caixa?.append(aoVento(imagem));
+    vento.setAttribute("aria-pressed", String(liga));
+  }
+  const vento = el(
+    "button",
+    {
+      classe: "soprar",
+      title: t.ficha.aoVento,
+      "aria-label": t.ficha.aoVento,
+      "aria-pressed": "false",
+      onclick: () => {
+        const liga = vento.getAttribute("aria-pressed") !== "true";
+        if (liga) escolher(-1);
+        soprar(liga);
+      },
+    },
+    svg(traco("M3 9h11a3 3 0 1 0-3-3M3 13h15a3 3 0 1 1-3 3M3 17h7a2 2 0 1 1-2 2")),
+  );
+  if (!semMovimento()) palco.append(vento);
+
   camada.onclick = (e) => {
     const i = Number((e.target as SVGElement).dataset.i ?? -1);
     escolher(i === atual ? -1 : i);
   };
   escolher(inicial);
-  return el(
-    "div",
-    { classe: "anatomia" },
-    el("div", { classe: "anatomia-palco" }, pano(codigo, undefined, camada)),
-    el("div", { classe: "nomes-partes" }, nomes),
-    texto,
-  );
+  return el("div", { classe: "anatomia" }, palco, el("div", { classe: "nomes-partes" }, nomes), texto);
 }
 
 /** Só uma parte acesa, sem toque. */

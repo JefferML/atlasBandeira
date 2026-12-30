@@ -1,5 +1,5 @@
 // As formas de responder: botões, campo de texto e letras que faltam.
-import { PAISES, TEXTOS } from "../base/dados";
+import { TEXTOS, TODOS } from "../base/dados";
 import { el, porId, svg } from "../base/dom";
 import { t } from "../base/idioma";
 import { normalizar } from "../base/texto";
@@ -50,13 +50,13 @@ export function botoesDeOpcao(opcoes: Opcao[], responder: AoResponder): HTMLElem
   return el("div", { classe: "opcoes", id: "opcoes" }, botoes);
 }
 
-/** Acha o país pelo nome ou por outro nome conhecido (EUA, Holanda...). */
+/** Acha o país ou território pelo nome ou por outro nome conhecido (EUA, Holanda...). */
 export function paisDigitado(texto: string): Pais | undefined {
   const dado = normalizar(texto);
   if (!dado) return undefined;
   return (
-    PAISES.find((p) => normalizar(p.nome) === dado) ??
-    PAISES.find((p) => (TEXTOS.paises[p.codigo]?.apelidos ?? []).some((a) => normalizar(a) === dado))
+    TODOS.find((p) => normalizar(p.nome) === dado) ??
+    TODOS.find((p) => (TEXTOS.paises[p.codigo]?.apelidos ?? []).some((a) => normalizar(a) === dado))
   );
 }
 
@@ -73,9 +73,9 @@ export function campoDeTexto(atual: Pais, responder: AoResponder): HTMLElement {
   const campo = el("input", {
     id: "texto",
     autocomplete: "off",
-    placeholder: t.jogo.nomeDoPais,
+    placeholder: t.jogo.nomeDoLugar,
     maxlength: 60,
-    "aria-label": t.jogo.nomeDoPais,
+    "aria-label": t.jogo.nomeDoLugar,
   });
   const forma = el(
     "form",

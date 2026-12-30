@@ -18,6 +18,7 @@
   --tinta: light-dark(#12323b, #d8e3de);
   --tinta-leve: light-dark(#35545c, #a3bab9);
   --terra: light-dark(#dcdfbb, #3a5a5f);
+  --gelo: light-dark(#e8efec, #5f7f86);
   --costa: light-dark(#7c9c9d, #0e1f27);
   --linha: light-dark(#9ab5b5, #315460);
   /* O magenta é a cor das anotações em carta náutica: rotas, faróis e avisos. Aqui marca o que se clica. */
@@ -38,9 +39,16 @@
   --vermelho-claro: light-dark(#efc8ba, #58291f);
   --vermelho-texto: light-dark(#8c2612, #f4aa96);
   --sobre-vermelho: light-dark(#fdf3f0, #2e0d05);
-  /* O cabeçalho é escuro nos dois temas, como a borda de um instrumento. */
+  /* Escuro nos dois temas: dicas, avisos e a moldura do mapa. */
   --casco: light-dark(#12323b, #091419);
   --sobre-casco: #d8e3de;
+  /* O vidro do cabeçalho: deixa passar o que está por trás, borrado. */
+  --vidro: light-dark(rgb(236 242 232 / 0.72), rgb(23 45 55 / 0.7));
+  --brilho: light-dark(rgb(255 255 255 / 0.65), rgb(255 255 255 / 0.09));
+  --onda: light-dark(#2b7f91, #7fc3d0);
+  --traco-de-onda: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 7' preserveAspectRatio='none'%3E%3Cpath d='M2 4C14 1 30 1.200 48 3.500S84 6 98 2.600' fill='none' stroke='%23000' stroke-width='2.600' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  /* Passa um pouco do ponto e volta, como quem pousa. */
+  --mola: linear(0, 0.32 14%, 0.7 27%, 0.95 39%, 1.045 51%, 1.03 64%, 1.005 80%, 1);
   --fio: light-dark(rgb(18 50 59 / 0.4), rgb(230 240 236 / 0.34));
   --sombra: light-dark(rgb(18 50 59 / 0.22), rgb(0 0 0 / 0.5));
   /* Um canto para cartão, um para botão e uma distância entre blocos, para nada grudar nem variar de tela em tela. */
@@ -213,9 +221,10 @@ button {
 .esqueleto .topo::after {
   content: "";
   position: absolute;
-  inset: auto 0 0;
-  height: 4px;
-  background: repeating-linear-gradient(90deg, #e36aa9 0 14px, transparent 14px 19px) no-repeat -30% 0 / 30% 100%;
+  inset: auto 40px 5px;
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, var(--onda), transparent) no-repeat -30% 0 / 30% 100%;
   opacity: 0;
   animation:
     correr 1.3s 0.9s ease-in-out infinite,
@@ -273,99 +282,203 @@ button {
   display: none;
 }
 
-/* Estrutura: cabeçalho de ponta a ponta, modos à esquerda, conteúdo à direita */
+/* Estrutura: cabeçalho que flutua sobre a página, modos à esquerda, conteúdo à direita */
 .topo {
   position: sticky;
   top: 0;
   z-index: 5;
   display: flex;
-  align-items: stretch;
+  align-items: center;
   gap: 20px;
-  height: 64px;
-  padding: 0 20px;
-  background: var(--casco);
-  color: var(--sobre-casco);
+  height: 80px;
+  padding: 10px 30px 8px;
+}
+/* O vidro fica atrás dos botões, e não no próprio cabeçalho: assim ele encolhe ao rolar sem empurrar a página. */
+.topo::before {
+  content: "";
+  position: absolute;
+  inset: 10px 14px 8px;
+  z-index: -1;
+  border-radius: 24px;
+  background: var(--vidro);
+  -webkit-backdrop-filter: blur(16px) saturate(1.5);
+  backdrop-filter: blur(16px) saturate(1.5);
+  box-shadow:
+    inset 0 1px 0 var(--brilho),
+    0 1px 2px var(--sombra),
+    0 12px 32px -14px var(--sombra);
+  transition:
+    inset 0.45s var(--mola),
+    border-radius 0.45s var(--mola),
+    box-shadow 0.3s;
+}
+.rolou .topo::before {
+  inset: 14px 22px 12px;
+  border-radius: 28px;
+  box-shadow:
+    inset 0 1px 0 var(--brilho),
+    0 2px 4px var(--sombra),
+    0 18px 40px -12px var(--sombra);
 }
 .marca {
   display: flex;
   align-items: center;
   gap: 11px;
   flex: none;
-  width: 244px;
+  width: 234px;
   padding: 0;
   white-space: nowrap;
   font: 700 1.1rem var(--titulo);
 }
 .marca svg {
   width: 42px;
+  overflow: visible;
 }
-/* A marca. Com o mouse em cima, ela bate as asas uma vez. */
+/* A marca é uma andorinha. De tempos em tempos ela bate as asas; com o mouse em cima, voa parada. */
 .m1 {
-  fill: #93bac6;
+  fill: light-dark(#4f93a5, #93bac6);
 }
 .m2 {
-  fill: #dfe7da;
+  fill: light-dark(#1d4753, #dfe7da);
 }
 .m3 {
-  fill: #cf5195;
+  fill: light-dark(#b8357c, #cf5195);
 }
-.marca .m1 {
+.m1 {
   transform-box: fill-box;
-  transition: transform 0.25s ease-out;
 }
-.marca .m1:first-child {
+.m1:first-child {
   transform-origin: 100% 100%;
 }
-.marca .m1:last-child {
+.m1:last-child {
   transform-origin: 0 0;
 }
+.topo .marca .m1 {
+  animation: bater 9s 4s infinite;
+}
+.topo .marca svg {
+  animation: planar 9s 4s infinite;
+}
 @media (hover: hover) {
-  .marca:hover .m1 {
-    transform: scale(0.72);
+  .topo .marca:hover .m1 {
+    animation: bater-seguido 0.34s infinite alternate ease-in-out;
+  }
+  .topo .marca:hover svg {
+    animation: pairar 0.68s infinite alternate ease-in-out;
+  }
+}
+.marca.voando svg {
+  opacity: 0;
+}
+@keyframes bater {
+  0%,
+  8%,
+  100% {
+    transform: none;
+  }
+  2%,
+  6% {
+    transform: scale(0.66);
+  }
+  4% {
+    transform: scale(1.04);
+  }
+}
+@keyframes planar {
+  0%,
+  10%,
+  100% {
+    transform: none;
+  }
+  5% {
+    transform: translateY(-3px) rotate(-4deg);
+  }
+}
+@keyframes bater-seguido {
+  from {
+    transform: scale(1.04);
+  }
+  to {
+    transform: scale(0.58);
+  }
+}
+@keyframes pairar {
+  from {
+    transform: translateY(1px) rotate(2deg);
+  }
+  to {
+    transform: translateY(-4px) rotate(-5deg);
   }
 }
 .paginas {
   position: relative;
   display: flex;
-  align-items: stretch;
+  align-self: stretch;
+  align-items: center;
   gap: 2px;
 }
 .aba-pagina {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 0 14px;
-  color: rgb(216 227 222 / 0.78);
-  transition: color 0.15s;
+  height: 42px;
+  padding: 0 15px;
+  border-radius: 21px;
+  color: var(--tinta-leve);
+  transition:
+    color 0.2s,
+    background 0.25s,
+    scale 0.35s var(--mola);
 }
-.aba-pagina:hover,
+.aba-pagina:hover {
+  background: color-mix(in srgb, var(--tinta) 8%, transparent);
+  color: var(--tinta);
+}
 .aba-pagina[aria-current="page"],
 .aba-pagina[data-atual] {
-  color: #fff;
+  color: var(--tinta);
 }
 .aba-pagina:active {
-  transform: translateY(1px);
+  scale: 0.95;
 }
-/* Rota tracejada, como em carta náutica: corre de uma página até a outra. */
+.aba-pagina .icone {
+  transition: transform 0.45s var(--mola);
+}
+@media (hover: hover) {
+  .aba-pagina:hover .icone {
+    transform: translateY(-2px) rotate(-7deg);
+  }
+}
+/* A página aberta tem uma linha de água embaixo do nome. Ao trocar, a ponta da frente sai antes da de trás:
+   ela estica, chega e se acomoda. A forma é uma onda só, bem baixa, com as pontas redondas. */
 .rota,
 .aba-pagina[data-atual]::after {
   position: absolute;
-  bottom: 0;
-  left: 0;
-  width: var(--l, 100%);
-  height: 4px;
-  transform: translateX(var(--x, 0));
-  background: repeating-linear-gradient(90deg, #e36aa9 0 14px, transparent 14px 19px);
+  bottom: 9px;
+  left: var(--x, 15px);
+  right: var(--r, 15px);
+  height: 7px;
+  background: var(--onda);
+  -webkit-mask: var(--traco-de-onda) center / 100% 100% no-repeat;
+  mask: var(--traco-de-onda) center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+.rota {
   transition:
-    transform 0.32s cubic-bezier(0.3, 0.8, 0.3, 1),
-    width 0.32s cubic-bezier(0.3, 0.8, 0.3, 1),
+    left 0.5s var(--mola),
+    right 0.28s ease-out,
     opacity 0.2s;
 }
-.aba-pagina[data-atual] {
-  position: relative;
+.rota.volta {
+  transition:
+    left 0.28s ease-out,
+    right 0.5s var(--mola),
+    opacity 0.2s;
 }
 .aba-pagina[data-atual]::after {
   content: "";
+  bottom: 0;
 }
 .rota.sumida {
   opacity: 0;
@@ -381,20 +494,21 @@ button {
 }
 .corpo {
   display: grid;
-  grid-template-columns: 268px minmax(0, 1fr);
+  grid-template-columns: 282px minmax(0, 1fr);
 }
 .lateral {
   position: sticky;
-  top: 64px;
+  top: 84px;
   align-self: start;
-  height: calc(100dvh - 64px);
+  height: calc(100dvh - 98px);
+  margin: 4px 0 14px 14px;
+  border-radius: 24px;
   overflow-y: auto;
   scrollbar-gutter: stable;
   scrollbar-width: thin;
   scrollbar-color: var(--linha) transparent;
-  padding: 24px 8px 24px 20px;
+  padding: 20px 8px 20px 14px;
   background: var(--papel);
-  border-right: 1px solid var(--linha);
 }
 .titulo-lateral {
   padding: 0 8px;
@@ -477,7 +591,7 @@ button {
   background: var(--verde);
 }
 .conteudo {
-  padding: 28px 32px 64px;
+  padding: 20px 32px 64px;
   min-width: 0;
 }
 .tela {
@@ -719,8 +833,9 @@ input::placeholder {
 .mundo.perto {
   touch-action: none;
 }
+/* Só a Antártida aparece aqui: todo o resto é coberto pela forma do país ou território. */
 .terra-fundo {
-  fill: color-mix(in srgb, var(--terra) 70%, var(--raso-2));
+  fill: var(--gelo);
 }
 .terra-pais {
   fill: var(--terra);
@@ -731,6 +846,19 @@ input::placeholder {
 }
 .terra-pais.ponto {
   stroke: var(--tinta);
+}
+/* Os pontos de território só aparecem de perto: de longe, seriam dezenas de bolinhas no Caribe. */
+.terra-pais.ponto.territorio {
+  fill: var(--sol-claro);
+}
+.atlas:not(.do-jogo) .mundo:not(.perto) .ponto.territorio {
+  display: none;
+}
+.terra-pais.fora-do-jogo {
+  pointer-events: none;
+}
+.terra-pais.ponto.fora-do-jogo {
+  display: none;
 }
 .terra-pais.certo {
   fill: var(--verde-mapa);
@@ -1695,9 +1823,10 @@ dialog::backdrop {
 }
 .curiosidade {
   display: grid;
-  grid-template-columns: 96px 1fr;
-  gap: 4px 16px;
+  grid-template-columns: auto 1fr;
+  gap: 12px 14px;
   align-content: start;
+  align-items: center;
   background: var(--papel);
   border-radius: var(--raio);
   padding: 18px;
@@ -1705,11 +1834,13 @@ dialog::backdrop {
   font: 400 1.0625rem / 1.45 var(--texto);
 }
 .curiosidade .bandeira {
-  grid-row: span 2;
-  width: 96px;
+  width: 72px;
 }
 .curiosidade strong {
-  font: 700 1.15rem var(--titulo);
+  font: 700 1.15rem / 1.25 var(--titulo);
+}
+.curiosidade > :last-child {
+  grid-column: 1 / -1;
 }
 
 /* Movimento: sempre em resposta a uma ação */
@@ -1860,14 +1991,28 @@ h1:focus,
   place-items: center;
   align-self: center;
   flex: none;
-  width: 44px;
-  height: 44px;
-  border-radius: var(--canto);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
   font-weight: 700;
   text-align: center;
+  transition:
+    background 0.25s,
+    scale 0.35s var(--mola);
 }
 .idioma:hover {
-  background: rgb(216 227 222 / 0.14);
+  background: color-mix(in srgb, var(--tinta) 9%, transparent);
+}
+.idioma:active {
+  scale: 0.92;
+}
+#tema .icone {
+  transition: rotate 0.6s var(--mola);
+}
+@media (hover: hover) {
+  #tema:hover .icone {
+    rotate: 40deg;
+  }
 }
 #tema {
   margin-left: auto;
@@ -2611,6 +2756,173 @@ table.ranking {
   height: 30px;
 }
 
+/* As andorinhas do mapa e a da marca, quando sai para dar uma volta */
+.revoada {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.ave {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+.ave svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  filter: drop-shadow(5px 9px 3px rgb(18 50 59 / 0.28));
+}
+.revoada .ave {
+  pointer-events: auto;
+  cursor: pointer;
+}
+.ave.solta,
+.marca-solta,
+.caindo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 20;
+  pointer-events: none;
+}
+.ave-corpo {
+  fill: light-dark(#1d4753, #dfe7da);
+}
+.ave-asas {
+  fill: light-dark(#28606f, #a9c9d1);
+  animation: asas var(--ritmo, 0.3s) ease-in-out infinite alternate;
+}
+.ave:nth-child(3n + 1) .ave-asas {
+  fill: light-dark(#a02a68, #d4629f);
+}
+.ave.solta .ave-asas {
+  --ritmo: 0.2s;
+}
+@keyframes asas {
+  from {
+    transform: scaleY(1.05);
+  }
+  to {
+    transform: scaleY(0.42);
+  }
+}
+.marca-solta svg {
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(8px 16px 5px rgb(18 50 59 / 0.3));
+}
+.marca-solta .m1 {
+  animation: bater-seguido 0.26s infinite alternate ease-in-out;
+}
+.recado {
+  position: absolute;
+  inset: auto 16px 16px;
+  z-index: 2;
+  width: fit-content;
+  max-width: min(440px, calc(100% - 32px));
+  margin-inline: auto;
+  padding: 12px 18px;
+  border-radius: 18px;
+  background: var(--casco);
+  color: var(--sobre-casco);
+  font-size: 1rem;
+  line-height: 1.45;
+  box-shadow: 0 10px 26px var(--sombra);
+  animation: surgir-de-baixo 0.4s var(--mola);
+}
+@keyframes surgir-de-baixo {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+.caindo {
+  width: 58px;
+  height: auto;
+  border-radius: 3px;
+  box-shadow: 0 6px 14px var(--sombra);
+}
+
+/* Bandeira ao vento */
+/* O botão do vento fica ao lado do pano, nunca por cima: senão taparia uma parte da bandeira. */
+.anatomia-palco {
+  position: relative;
+}
+.anatomia-palco:has(.soprar) .anatomia-pano {
+  width: min(100% - 64px, calc(var(--proporcao) * min(34dvh, 280px)));
+}
+.soprar {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--papel);
+  color: var(--tinta);
+  box-shadow: 0 2px 8px var(--sombra);
+  transition:
+    background 0.2s,
+    color 0.2s,
+    scale 0.35s var(--mola);
+}
+.soprar:hover {
+  scale: 1.08;
+}
+.soprar:active {
+  scale: 0.9;
+}
+.soprar[aria-pressed="true"] {
+  background: var(--onda);
+  color: var(--papel);
+}
+.vento {
+  position: absolute;
+  inset: -16% 0;
+  width: 100%;
+  height: 132%;
+  filter: drop-shadow(0 8px 10px var(--sombra));
+}
+.ao-vento .bandeira,
+.ao-vento .anatomia-camada {
+  visibility: hidden;
+}
+
+/* Países, territórios ou tudo: a escolha de cada partida */
+.grupos {
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 22px;
+  background: var(--papel);
+}
+.grupo {
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 18px;
+  color: var(--tinta-leve);
+  transition: background 0.2s;
+}
+.grupo:hover {
+  color: var(--tinta);
+}
+.grupo[aria-pressed="true"] {
+  background: var(--tinta);
+  color: var(--papel);
+}
+.ficha-topo .situacao {
+  color: var(--tinta-leve);
+  font-size: 1rem;
+}
+.busca-vazia a {
+  color: var(--rota);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before {
@@ -2630,17 +2942,21 @@ table.ranking {
 }
 @media (min-width: 961px) and (max-width: 1180px) {
   .topo {
-    gap: 14px;
-    padding: 0 20px;
+    gap: 10px;
+    padding-inline: 28px;
   }
   .marca {
-    width: 224px;
+    width: 222px;
   }
   .paginas .icone {
     display: none;
   }
   .aba-pagina {
-    padding: 9px 11px;
+    padding: 0 12px;
+  }
+  .aba-pagina[data-atual]::after {
+    left: 12px;
+    right: 12px;
   }
   .conteudo {
     padding-inline: 22px;
@@ -2649,29 +2965,45 @@ table.ranking {
 
 @media (max-width: 960px) {
   .topo {
-    height: 58px;
-    padding: 0 16px;
-    gap: 12px;
+    height: 70px;
+    padding: 8px 20px 6px;
+    gap: 8px;
+  }
+  .topo::before {
+    inset: 8px 8px 6px;
+    border-radius: 20px;
+  }
+  .rolou .topo::before {
+    inset: 8px 8px 6px;
+    border-radius: 20px;
   }
   .marca {
     width: auto;
   }
-  /* As páginas viram uma barra embaixo, ao alcance do polegar */
+  /* As páginas viram uma barra embaixo, ao alcance do polegar. Também flutua. */
   .paginas {
     position: fixed;
-    inset: auto 0 0;
+    inset: auto 8px calc(8px + env(safe-area-inset-bottom));
     z-index: 5;
     align-items: stretch;
     justify-content: space-around;
-    padding: 0 4px calc(6px + env(safe-area-inset-bottom));
-    background: var(--casco);
+    padding: 4px;
+    border-radius: 22px;
+    background: var(--vidro);
+    -webkit-backdrop-filter: blur(16px) saturate(1.5);
+    backdrop-filter: blur(16px) saturate(1.5);
+    box-shadow:
+      inset 0 1px 0 var(--brilho),
+      0 10px 30px -8px var(--sombra);
   }
   .aba-pagina {
     flex: 1 1 auto;
     flex-direction: column;
+    justify-content: center;
     gap: 3px;
     height: auto;
-    padding: 9px 3px 6px;
+    padding: 7px 3px 11px;
+    border-radius: 18px;
     font-size: clamp(0.75rem, 3.1vw, 0.85rem);
     font-weight: 400;
     letter-spacing: -0.03em;
@@ -2681,10 +3013,13 @@ table.ranking {
   .paginas .icone {
     margin: auto;
   }
-  .rota,
+  .rota {
+    bottom: 5px;
+  }
   .aba-pagina[data-atual]::after {
-    top: 0;
-    bottom: auto;
+    bottom: 1px;
+    left: 18%;
+    right: 18%;
   }
   .corpo {
     display: block;
@@ -2692,9 +3027,10 @@ table.ranking {
   .lateral {
     position: static;
     height: auto;
-    padding: 10px 0;
-    border-right: 0;
-    border-bottom: 1px solid var(--linha);
+    margin: 0;
+    padding: 6px 0 2px;
+    border-radius: 0;
+    background: none;
   }
   .titulo-lateral,
   .progresso,
@@ -2903,6 +3239,12 @@ table.ranking {
   .anatomia-palco {
     padding: 12px;
   }
+  .anatomia-palco:has(.soprar) {
+    padding-bottom: 56px;
+  }
+  .anatomia-palco:has(.soprar) .anatomia-pano {
+    width: min(100%, calc(var(--proporcao) * min(34dvh, 280px)));
+  }
   .parte-texto,
   .leitor-texto {
     min-height: 0;
@@ -3035,7 +3377,7 @@ table.ranking {
     min-height: 44px;
   }
   .busca {
-    scroll-margin-top: 76px;
+    scroll-margin-top: 84px;
   }
   /* Com a lista aberta sobra espaço embaixo, para o campo subir e o teclado do celular não cobrir os nomes. */
   .conteudo:has(.busca-caixa:not([hidden])) {

@@ -22,5 +22,17 @@
   ["ro", "md"],
   ["us", "lr"],
   ["hu", "bg"],
-  ["cn", "vn"]
+  ["cn", "vn"],
+  ["pr", "cu"],
+  ["fo", "is"],
+  ["ax", "se"],
+  ["hk", "mo"],
+  ["nf", "ng"],
+  ["sx", "ph"],
+  ["gb-eng", "ge"],
+  ["gg", "gb-eng"],
+  ["eh", "ps"],
+  ["ky", "fk"],
+  ["gl", "pl"],
+  ["cx", "tk"]
 ]

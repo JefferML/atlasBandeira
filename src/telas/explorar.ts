@@ -1,5 +1,5 @@
 // Cards aleatórios: a frente faz uma pergunta e o verso explica.
-import { FAMILIAS, GUIA, type ItemDoGuia, PAISES, pais, pegar, TEXTOS } from "../base/dados";
+import { FAMILIAS, GUIA, type ItemDoGuia, pais, pegar, TEXTOS, TODOS } from "../base/dados";
 import { animar, el, porId } from "../base/dom";
 import { t } from "../base/idioma";
 import { naTela } from "../base/navegacao";
@@ -23,9 +23,9 @@ let posicao = 0;
 let virada = false;
 
 const todas = (): Carta[] => [
-  ...PAISES.map(({ codigo }): Carta => ({ tipo: "bandeira", codigo })),
+  ...TODOS.map(({ codigo }): Carta => ({ tipo: "bandeira", codigo })),
   // Uma curiosidade sorteada por país, para o baralho não ficar só com elas.
-  ...PAISES.map(
+  ...TODOS.map(
     ({ codigo }): Carta => ({ tipo: "fato", codigo, fato: sortear(pegar(TEXTOS.historias, codigo).detalhes) }),
   ),
   ...FAMILIAS.map((familia): Carta => ({ tipo: "familia", familia })),
@@ -34,7 +34,7 @@ const todas = (): Carta[] => [
 ];
 
 function frente(c: Carta): Node[] {
-  if (c.tipo === "bandeira") return [bandeira(c.codigo, "grande", t.jogo.identificar), el("h2", {}, t.jogo.deQuePais)];
+  if (c.tipo === "bandeira") return [bandeira(c.codigo, "grande", t.jogo.identificar), el("h2", {}, t.jogo.deOnde)];
   if (c.tipo === "fato") {
     return [
       bandeira(c.codigo, "grande"),

@@ -1,8 +1,8 @@
 import { codigoDoDia, diaDoDesafio } from "../../src/regras/diaria";
-import { CODIGOS, expect, nomeDe, test } from "./apoio";
+import { expect, nomeDe, PAISES, test } from "./apoio";
 
 const HOJE = new Date("2027-03-10T15:00:00-03:00");
-const certa = (d: Date) => codigoDoDia(diaDoDesafio(d.getTime()), CODIGOS);
+const certa = (d: Date) => codigoDoDia(diaDoDesafio(d.getTime()), PAISES);
 
 test("bandeira do dia: pistas, vitória, resultado para copiar e bandeira nova amanhã", async ({
   page,
@@ -20,7 +20,7 @@ test("bandeira do dia: pistas, vitória, resultado para copiar e bandeira nova a
   const antes = await furos();
   await palpitar("Nárnia");
   await expect(page.locator("#diaria .recado")).toContainText("Não achei");
-  const errado = CODIGOS.find((c) => c !== certa(HOJE)) ?? "";
+  const errado = PAISES.find((c) => c !== certa(HOJE)) ?? "";
   await palpitar(nomeDe(errado));
   await expect(page.locator(".palpites li")).toHaveCount(1);
   await expect(page.locator(".palpites li").first()).toContainText("km");
@@ -56,7 +56,7 @@ test("bandeira do dia: pistas, vitória, resultado para copiar e bandeira nova a
 test("cinco erros encerram e mostram a resposta", async ({ page }) => {
   await page.clock.setFixedTime(HOJE);
   await page.goto("/#/diaria");
-  for (const c of CODIGOS.filter((x) => x !== certa(HOJE)).slice(0, 5)) {
+  for (const c of PAISES.filter((x) => x !== certa(HOJE)).slice(0, 5)) {
     await page.locator("#palpite").fill(nomeDe(c));
     await page.locator("#palpite").press("Enter");
   }

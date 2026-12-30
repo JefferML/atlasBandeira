@@ -10,37 +10,58 @@ import guiaBase from "../dados/guia.json";
 import mapaBase from "../dados/mapa.json";
 import paisesBase from "../dados/paises.json";
 import proporcoesBase from "../dados/proporcoes.json";
-import type { Contorno, Estrela, Familia, Geografia, Pais, Par, Recorte, Textos } from "../tipos";
+import territoriosBase from "../dados/territorios.json";
+import type { Contorno, Estrela, Familia, Geografia, Grupo, Pais, Par, Recorte, Textos } from "../tipos";
 import { idioma } from "./idioma";
 
 const pacote = await (idioma === "en" ? import("../dados/en") : import("../dados/pt"));
-const textos: Textos = pacote.default;
+const textos: Textos = { ...pacote.default, historias: {}, partes: {} };
 
-/** Lê uma chave que precisa existir. Os testes de dados garantem que os 196 países estão em todos os arquivos. */
+/** Lê uma chave que precisa existir. Os testes de dados garantem que todo país e território está em todos os arquivos. */
 export function pegar<T>(tabela: Record<string, T>, chave: string): T {
   const valor = tabela[chave];
   if (valor === undefined) throw new Error(`Sem dados para "${chave}"`);
   return valor;
 }
 
-export const PAISES = (paisesBase as Omit<Pais, "nome">[]).map(
-  (p): Pais => ({ ...p, nome: pegar(textos.paises, p.codigo).nome }),
-);
-const POR_CODIGO = new Map(PAISES.map((p) => [p.codigo, p]));
+const comNome = (p: Omit<Pais, "nome">): Pais => ({ ...p, nome: pegar(textos.paises, p.codigo).nome });
+export const PAISES = (paisesBase as Omit<Pais, "nome">[]).map(comNome);
+/** Lugares com bandeira própria que não estão entre os 196: Groenlândia, Macau, Escócia, Kosovo... */
+export const TERRITORIOS = (territoriosBase as Omit<Pais, "nome">[]).map(comNome);
+export const TODOS = [...PAISES, ...TERRITORIOS];
+const DE_TERRITORIO = new Set(TERRITORIOS.map((p) => p.codigo));
+export const ehTerritorio = (codigo: string): boolean => DE_TERRITORIO.has(codigo);
+export const territoriosDe = (codigo: string): Pais[] => TERRITORIOS.filter((p) => p.de === codigo);
+
+// São Martinho usa a bandeira da França sem mudar nada. Está no atlas, mas numa pergunta não daria para saber qual é qual.
+const paraJogar = TERRITORIOS.filter((p) => p.codigo !== "mf");
+export const GRUPOS: Record<Grupo, Pais[]> = {
+  paises: PAISES,
+  territorios: paraJogar,
+  tudo: [...PAISES, ...paraJogar],
+};
+
+const POR_CODIGO = new Map(TODOS.map((p) => [p.codigo, p]));
 export function pais(codigo: string): Pais {
   const achado = POR_CODIGO.get(codigo);
   if (!achado) throw new Error(`País desconhecido: ${codigo}`);
   return achado;
 }
 /** Em ordem alfabética no idioma da tela, para listas de escolha. */
-export const EM_ORDEM = [...PAISES].sort((a, b) => a.nome.localeCompare(b.nome, idioma));
+export const EM_ORDEM = [...TODOS].sort((a, b) => a.nome.localeCompare(b.nome, idioma));
 
 export const GEOGRAFIA = geografiaBase as Record<string, Geografia>;
 
-/** O contorno de cada parte das bandeiras. É quase metade do peso do site e a tela inicial não usa: chega depois dela. */
+/** O contorno de cada parte das bandeiras. */
 export const RECORTES: Record<string, Recorte[]> = {};
-export async function carregarRecortes(): Promise<void> {
-  Object.assign(RECORTES, (await import("../dados/recortes.json")).default);
+/** Os contornos e os textos longos são metade do peso do site, e o mapa da tela inicial não usa: chegam depois dele. */
+export async function carregarOResto(): Promise<void> {
+  const [recortes, longos] = await Promise.all([
+    import("../dados/recortes.json"),
+    idioma === "en" ? import("../dados/en/longos") : import("../dados/pt/longos"),
+  ]);
+  Object.assign(RECORTES, recortes.default);
+  Object.assign(textos, longos.default);
 }
 
 export const PROPORCOES = proporcoesBase as Record<string, number>;

@@ -1,5 +1,5 @@
 // Ficha de um país (bandeira, história, mapa) e de uma família.
-import { FONTES, familiasDe, GEOGRAFIA, pais, pegar, TEXTOS } from "../base/dados";
+import { ehTerritorio, FONTES, familiasDe, GEOGRAFIA, pais, pegar, TEXTOS, territoriosDe } from "../base/dados";
 import { el, svg } from "../base/dom";
 import { numero, populacao, t } from "../base/idioma";
 import type { Familia, Par } from "../tipos";
@@ -91,21 +91,32 @@ function dadosDoPais(codigo: string) {
     { classe: "dados" },
     dado(t.ficha.continente, t.continentes[pais(codigo).continente]),
     dado(t.ficha.capital, pegar(TEXTOS.paises, codigo).capital),
-    dado(t.ficha.populacao, populacao(g.populacao)),
+    dado(t.ficha.populacao, g.populacao ? populacao(g.populacao) : t.ficha.semMoradores),
     dado(t.ficha.area, `${numero(g.area)} km²`),
   );
 }
 
-function vizinhos(codigo: string) {
-  const { vizinhos: lista } = pegar(GEOGRAFIA, codigo);
-  const outros = pegar(TEXTOS.paises, codigo).outros ?? [];
-  if (!lista.length && !outros.length) return el("p", { classe: "apoio" }, t.ficha.semVizinhos);
-  return el(
+const ligados = (rotulo: string, codigos: string[]) =>
+  codigos.length > 0 &&
+  el(
     "div",
     { classe: "vizinhos" },
-    el("span", {}, t.ficha.vizinhos),
-    lista.map((c) => el("button", { onclick: () => abrirPais(c) }, pais(c).nome)),
-    outros.map((nome) => el("em", {}, nome)),
+    el("span", {}, rotulo),
+    codigos.map((c) => el("button", { onclick: () => abrirPais(c) }, pais(c).nome)),
+  );
+
+function vizinhos(codigo: string) {
+  const { vizinhos: lista } = pegar(GEOGRAFIA, codigo);
+  const { de } = pais(codigo);
+  return el(
+    "div",
+    {},
+    lista.length ? ligados(t.ficha.vizinhos, lista) : el("p", { classe: "apoio" }, t.ficha.semVizinhos),
+    de && ligados(t.ficha.ligadoA, [de]),
+    ligados(
+      t.ficha.territorios,
+      territoriosDe(codigo).map((p) => p.codigo),
+    ),
   );
 }
 
@@ -121,7 +132,8 @@ const fontes = (codigo: string) =>
         el("li", {}, el("a", { href: url, target: "_blank", rel: "noopener noreferrer" }, TEXTOS.fontes[nome] ?? nome)),
       ),
     ),
-    el("p", { classe: "apoio" }, t.ficha.estimativa(pegar(GEOGRAFIA, codigo).ano)),
+    pegar(GEOGRAFIA, codigo).populacao > 0 &&
+      el("p", { classe: "apoio" }, t.ficha.estimativa(pegar(GEOGRAFIA, codigo).ano)),
   );
 
 const daFamilia = (f: Familia) => [
@@ -139,12 +151,13 @@ interface OpcoesDaFicha {
 // A ficha cabe na tela: bandeira por partes de um lado e um assunto por vez do outro.
 export function ficha(codigo: string, { aba, parte }: OpcoesDaFicha = {}): HTMLElement {
   const h = pegar(TEXTOS.historias, codigo);
+  const { situacao } = pegar(TEXTOS.paises, codigo);
   const familias = familiasDe(codigo);
   const itens: [string, () => Node | Node[]][] = [
     [
       t.ficha.historia,
       () => [
-        el("h3", {}, t.ficha.oPais),
+        el("h3", {}, ehTerritorio(codigo) ? t.ficha.oLugar : t.ficha.oPais),
         el("p", {}, h.contexto),
         el("h3", {}, t.ficha.aBandeira),
         el("p", {}, h.origem),
@@ -160,7 +173,13 @@ export function ficha(codigo: string, { aba, parte }: OpcoesDaFicha = {}): HTMLE
   return el(
     "article",
     { classe: "ficha" },
-    el("header", { classe: "ficha-topo" }, el("h2", {}, pais(codigo).nome), dadosDoPais(codigo)),
+    el(
+      "header",
+      { classe: "ficha-topo" },
+      el("h2", {}, pais(codigo).nome),
+      situacao && el("p", { classe: "situacao" }, situacao),
+      dadosDoPais(codigo),
+    ),
     anatomia(codigo, parte),
     abas(itens, Math.max(inicial, 0)),
   );

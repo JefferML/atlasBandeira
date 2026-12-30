@@ -1,5 +1,5 @@
 // Ponto de partida: monta o cabeçalho e a barra lateral e abre a primeira tela.
-import { carregarRecortes, PAISES, TODA_TERRA } from "./base/dados";
+import { carregarOResto, PAISES, TERRITORIOS, TODA_TERRA } from "./base/dados";
 import { el, porId, svg } from "./base/dom";
 import { idioma, t, trocarIdioma } from "./base/idioma";
 import {
@@ -15,9 +15,10 @@ import {
 import { Progresso } from "./base/progresso";
 import { SITE } from "./base/site";
 import { aoMudarNoAparelho, temaAtual, trocarTema } from "./base/tema";
-import { type Modo, PESOS } from "./jogo/modos";
+import { chaveDoRecorde, type Modo, PESOS } from "./jogo/modos";
 import { jogar, partida } from "./jogo/partida";
 import { ligarTeclas } from "./jogo/respostas";
+import { soltarMarca } from "./pecas/andorinhas";
 import { ICONES, traco } from "./pecas/desenhos";
 import { prepararJanela } from "./pecas/janela";
 import { ITENS, type Item, PAGINAS } from "./pecas/menu";
@@ -31,7 +32,7 @@ import { abrirGuia } from "./telas/guia";
 import { desenharInicio, Mapa } from "./telas/inicio";
 import { desenharRanking } from "./telas/ranking";
 import { desenharValendo } from "./telas/valendo";
-import type { Continente } from "./tipos";
+import type { Continente, Pais } from "./tipos";
 
 const SOL = traco(
   "M12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5",
@@ -41,7 +42,7 @@ const LUA = traco("M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z");
 registrarTela("inicio", desenharInicio);
 registrarTela("explorar", () => abrirExplorar());
 registrarTela("guia", () => abrirGuia());
-registrarTela("curiosidades", abrirCuriosidades);
+registrarTela("curiosidades", () => abrirCuriosidades());
 registrarTela("comparar", desenharComparar);
 registrarTela("ranking", desenharRanking);
 registrarTela("privacidade", () => desenharDocumento("privacidade"));
@@ -58,7 +59,7 @@ function legendaDoModo(id: Item): string {
     const n = Progresso.pendentes().length;
     return n ? t.lateral.paraHoje(n) : t.lateral.nadaHoje;
   }
-  const { pontos } = Progresso.recorde(id);
+  const { pontos } = Progresso.recorde(id === "valendo" ? id : chaveDoRecorde(id, partida.grupo));
   return pontos ? t.lateral.recorde(pontos) : t.modos[id][1];
 }
 
@@ -75,24 +76,31 @@ aoAtualizarLateral(() => {
   voltar.textContent = t.lateral.voltar(partida.acertos);
 
   const certos = new Set(Progresso.acertados());
+  const linhaDeProgresso = (nome: string, daqui: Pais[], aoClicar: () => void) => {
+    const feitos = daqui.filter((p) => certos.has(p.codigo)).length;
+    return el(
+      "button",
+      { classe: "continente", onclick: aoClicar },
+      el("span", {}, nome),
+      el("span", { classe: "conta" }, t.ficha.contagem(feitos, daqui.length)),
+      el("span", { classe: "trilho" }, el("i", { style: `width:${(feitos / daqui.length) * 100}%` })),
+    );
+  };
   porId("continentes").replaceChildren(
     el("h2", { classe: "titulo-lateral" }, t.lateral.progresso),
-    ...(Object.keys(t.continentes) as Continente[]).map((id) => {
-      const daqui = PAISES.filter((p) => p.continente === id);
-      const feitos = daqui.filter((p) => certos.has(p.codigo)).length;
-      return el(
-        "button",
-        {
-          classe: "continente",
-          onclick: () => {
-            irPara("inicio");
-            Mapa.focar(id);
-          },
+    ...(Object.keys(t.continentes) as Continente[]).map((id) =>
+      linhaDeProgresso(
+        t.continentes[id],
+        PAISES.filter((p) => p.continente === id),
+        () => {
+          irPara("inicio");
+          Mapa.focar(id);
         },
-        el("span", {}, t.continentes[id]),
-        el("span", { classe: "conta" }, t.ficha.contagem(feitos, daqui.length)),
-        el("span", { classe: "trilho" }, el("i", { style: `width:${(feitos / daqui.length) * 100}%` })),
-      );
+      ),
+    ),
+    linhaDeProgresso(t.territorios, TERRITORIOS, () => {
+      abrirCuriosidades("territorios");
+      mostrarTela("curiosidades");
     }),
   );
 });
@@ -165,7 +173,12 @@ function montarPagina() {
   );
   porId("voltar-partida").onclick = () => mostrarTela("jogo", partida.modo);
   new ResizeObserver(moverRota).observe(porId("nav-paginas"));
-  porId("marca").onclick = () => irPara("inicio");
+  const aoRolar = () => document.documentElement.classList.toggle("rolou", scrollY > 8);
+  addEventListener("scroll", aoRolar, { passive: true });
+  porId("marca").onclick = () => {
+    irPara("inicio");
+    soltarMarca();
+  };
 }
 
 montarPagina();
@@ -183,8 +196,9 @@ function seguirEndereco() {
 }
 window.addEventListener("hashchange", seguirEndereco);
 
-// A página pré-desenhada sai quando a de verdade está pronta por baixo. O mapa não espera os contornos das partes,
-// que pesam e chegam logo em seguida; até lá, a página ainda não aceita clique. As outras telas esperam.
+// A página pré-desenhada sai quando a de verdade está pronta por baixo. O mapa não espera os contornos nem
+// os textos longos, que pesam e chegam logo em seguida; até lá, a página não aceita clique. As outras telas esperam,
+// e também o mapa de quem já fez a bandeira do dia: embaixo dele aparece a curiosidade dela.
 const abertura = porId("abertura");
 let saida = 0;
 function revelar() {
@@ -193,12 +207,12 @@ function revelar() {
   abertura.classList.add("saindo");
   saida = window.setTimeout(() => abertura.remove(), 260);
 }
-const contornos = carregarRecortes();
+const resto = carregarOResto();
 document.body.inert = true;
-const noMapa = !location.hash || location.hash === "#/inicio";
+const noMapa = (!location.hash || location.hash === "#/inicio") && !hojeNoDesafio().acabou;
 try {
   if (noMapa) revelar();
-  await contornos;
+  await resto;
   document.body.inert = false;
   if (!noMapa) revelar();
 } catch {

@@ -1,9 +1,8 @@
 import { CODIGOS, expect, nomeDe, test } from "./apoio";
 
-// Dividido em quatro para o Playwright rodar os pedaços ao mesmo tempo. Sem animação, cada ficha abre na hora.
+// Dividido em quatro para o Playwright rodar os pedaços ao mesmo tempo.
 const GRUPOS = 4;
-const TOTAL_DE_PARTES = 736;
-test.use({ contextOptions: { reducedMotion: "reduce" } });
+const TOTAL_DE_PARTES = 969;
 
 test("o número de partes não mudou sem querer", async () => {
   const { default: partes } = await import("../../src/dados/pt/partes.json", { with: { type: "json" } });

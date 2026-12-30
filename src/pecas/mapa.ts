@@ -1,11 +1,12 @@
-// Mapa-múndi: arrastar, aproximar com a roda do mouse e clicar em qualquer país.
+// Mapa-múndi: arrastar, aproximar com a roda do mouse e clicar em qualquer país ou território.
 // Pelo teclado: setas andam, + e - aproximam, Enter escolhe o que está na mira.
 // Há dois: o da tela inicial (completo) e o dos modos de jogo, sem nomes nem busca.
-import { MAPA, PAISES, pais, pegar } from "../base/dados";
+import { ehTerritorio, MAPA, pais, pegar, TODOS } from "../base/dados";
 import { el, noSvg } from "../base/dom";
 import { t } from "../base/idioma";
 import { sortear } from "../base/sorteio";
 import type { Continente } from "../tipos";
+import { criarRevoada } from "./andorinhas";
 import { buscaDePais } from "./busca";
 import { type Caixa, enquadrar } from "./contornos";
 import { coordenada, criarMares, criarRegua } from "./graus";
@@ -18,6 +19,8 @@ interface Vista {
 }
 interface Forma {
   caixa: Caixa;
+  /** Território ou nada: muda o ponto, que é menor e só aparece de perto no mapa da tela inicial */
+  tipo: string;
   contorno?: SVGPathElement;
   ponto?: SVGCircleElement;
 }
@@ -47,6 +50,9 @@ export function criarMapa({ completo, aoEscolher, situacao }: Opcoes) {
   let regiao: Regiao = "mundo";
   let animacao = 0;
   const formas = new Map<string, Forma>();
+  let jogaveis: ReadonlySet<string> | null = null; // nulo: todos podem ser clicados
+  const podeClicar = (codigo: string | undefined): codigo is string =>
+    Boolean(codigo) && (!jogaveis || jogaveis.has(codigo ?? ""));
   const camada = noSvg("g");
   const tela = noSvg("svg", { class: "mundo", tabindex: 0, role: "application" });
   tela.setAttribute("aria-label", completo ? t.mapa.rotulo : t.mapa.rotuloDoJogo);
@@ -77,7 +83,9 @@ export function criarMapa({ completo, aoEscolher, situacao }: Opcoes) {
     tela.setAttribute("viewBox", `${v.x} ${v.y} ${v.l} ${v.a}`);
     const raio = tela.clientWidth < 500 && v.l > 900 ? 2.6 : 4.5; // em pixels
     const unidade = v.l / (tela.clientWidth || 800); // quanto vale 1 pixel no mapa
-    for (const { ponto } of formas.values()) ponto?.setAttribute("r", String(unidade * raio));
+    for (const { ponto, tipo } of formas.values()) {
+      ponto?.setAttribute("r", String(unidade * (tipo && completo ? raio * 0.8 : raio)));
+    }
     tela.classList.toggle("perto", v.l < MUNDO.l * 0.8);
     if (!tela.clientWidth) return;
     mares.medir(unidade, tela.clientWidth);
@@ -117,8 +125,9 @@ export function criarMapa({ completo, aoEscolher, situacao }: Opcoes) {
 
   function marcar(codigo: string, classe: string) {
     const forma = formas.get(codigo);
-    forma?.contorno?.setAttribute("class", `terra-pais ${classe}`);
-    forma?.ponto?.setAttribute("class", `terra-pais ${classe} ponto`);
+    const fora = podeClicar(codigo) ? "" : "fora-do-jogo";
+    forma?.contorno?.setAttribute("class", `terra-pais ${classe} ${forma.tipo} ${fora}`);
+    forma?.ponto?.setAttribute("class", `terra-pais ${classe} ponto ${forma.tipo} ${fora}`);
     if (classe.trim() && forma?.contorno) camada.append(forma.contorno); // por cima, para a borda não ficar coberta
   }
 
@@ -142,16 +151,16 @@ export function criarMapa({ completo, aoEscolher, situacao }: Opcoes) {
 
   function montar(): HTMLElement {
     const pontos = noSvg("g");
-    for (const { codigo } of PAISES) {
+    for (const { codigo } of TODOS) {
       const { d } = pegar(MAPA.paises, codigo);
-      const forma: Forma = { caixa: enquadrar(codigo) };
+      const forma: Forma = { caixa: enquadrar(codigo), tipo: ehTerritorio(codigo) ? "territorio" : "" };
       if (d) {
         forma.contorno = noSvg("path", { d });
         forma.contorno.dataset.codigo = codigo;
         camada.append(forma.contorno);
       }
       if (forma.caixa.l < 7) {
-        // país pequeno demais para acertar com o dedo: ganha um ponto
+        // pequeno demais para acertar com o dedo: ganha um ponto
         forma.ponto = noSvg("circle", { cx: forma.caixa.x, cy: forma.caixa.y });
         forma.ponto.dataset.codigo = codigo;
         pontos.append(forma.ponto);
@@ -179,7 +188,7 @@ export function criarMapa({ completo, aoEscolher, situacao }: Opcoes) {
       : el("p", { classe: "legenda" }, t.mapa.ajuda);
     const novo = el(
       "div",
-      { classe: "atlas" },
+      { classe: `atlas ${completo ? "" : "do-jogo"}` },
       completo && barra(),
       el(
         "div",
@@ -204,6 +213,8 @@ export function criarMapa({ completo, aoEscolher, situacao }: Opcoes) {
       legenda,
     );
     ouvir();
+    const ceu = novo.querySelector<HTMLElement>(".agua");
+    if (completo && ceu) criarRevoada(ceu);
     return novo;
   }
 
@@ -213,6 +224,7 @@ export function criarMapa({ completo, aoEscolher, situacao }: Opcoes) {
       rotulo: t.mapa.buscarNoMapa,
       dica: t.mapa.buscar,
       comBandeira: true,
+      comBule: true,
       aoEscolher: (codigo) => {
         campo.value = "";
         campo.blur();
@@ -245,7 +257,7 @@ export function criarMapa({ completo, aoEscolher, situacao }: Opcoes) {
         busca,
         el(
           "button",
-          { classe: "filtro", id: "sortear", onclick: () => escolher(sortear(PAISES).codigo, true) },
+          { classe: "filtro", id: "sortear", onclick: () => escolher(sortear(TODOS).codigo, true) },
           t.mapa.sortear,
         ),
       ),
@@ -268,6 +280,7 @@ export function criarMapa({ completo, aoEscolher, situacao }: Opcoes) {
     return [...formas].some(
       ([outro, { caixa }]) =>
         outro !== codigo &&
+        podeClicar(outro) &&
         caixa.l * pixel <= 16 &&
         Math.hypot((caixa.x - vista.x) * pixel - px, (caixa.y - vista.y) * pixel - py) < 16,
     );
@@ -279,7 +292,7 @@ export function criarMapa({ completo, aoEscolher, situacao }: Opcoes) {
     const [cx, cy] = [r.width / 2, r.height / 2];
     const pixel = r.width / vista.l;
     const perto = [...formas]
-      .filter(([, f]) => f.ponto)
+      .filter(([codigo, f]) => f.ponto && podeClicar(codigo))
       .map(([codigo, { caixa }]) => ({
         codigo,
         longe: Math.hypot((caixa.x - vista.x) * pixel - cx, (caixa.y - vista.y) * pixel - cy),
@@ -288,7 +301,7 @@ export function criarMapa({ completo, aoEscolher, situacao }: Opcoes) {
     if (perto && perto.longe < 14) return perto.codigo;
     const no = document
       .elementsFromPoint(r.left + cx, r.top + cy)
-      .find((e) => e instanceof SVGElement && e.dataset.codigo);
+      .find((e) => e instanceof SVGElement && podeClicar(e.dataset.codigo));
     return (no as SVGElement | undefined)?.dataset.codigo;
   }
 
@@ -385,8 +398,8 @@ export function criarMapa({ completo, aoEscolher, situacao }: Opcoes) {
     }
     tela.addEventListener("click", (e) => {
       if (andou > 6) return; // foi um arrasto, não um clique
-      const codigo = (e.target as SVGElement).dataset.codigo;
-      if (!codigo) return;
+      const { codigo } = (e.target as SVGElement).dataset;
+      if (!podeClicar(codigo)) return;
       const r = tela.getBoundingClientRect();
       if (!completo && apertado(e.clientX - r.left, e.clientY - r.top, codigo)) {
         return irPara(comZoom(0.3, ...noMapa(e.clientX, e.clientY)));
@@ -420,6 +433,10 @@ export function criarMapa({ completo, aoEscolher, situacao }: Opcoes) {
       }
       pintar();
       return raiz;
+    },
+    /** Só estes respondem ao clique. Os outros continuam desenhados, como terra. */
+    soEstes(codigos: Iterable<string>) {
+      jogaveis = new Set(codigos);
     },
     // Usado entre uma pergunta e outra: tira as marcas e volta ao mundo inteiro.
     limpar() {

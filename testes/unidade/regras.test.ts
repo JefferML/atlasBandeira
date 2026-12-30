@@ -5,6 +5,7 @@ import partesEn from "../../src/dados/en/partes.json";
 import paises from "../../src/dados/paises.json";
 import partes from "../../src/dados/pt/partes.json";
 import recortes from "../../src/dados/recortes.json";
+import territorios from "../../src/dados/territorios.json";
 import { alternativas, PARECIDAS } from "../../src/regras/alternativas";
 import { area } from "../../src/regras/area";
 import { procurar, trecho } from "../../src/regras/busca";
@@ -25,9 +26,11 @@ import { criarPecas, daParaMontar, distanciaDeCor, encaixa } from "../../src/reg
 import { pontosDaBandeira } from "../../src/regras/pontuacao";
 import { aoAcertar, aoErrar, INTERVALOS, venceu } from "../../src/regras/revisao";
 import { parecidas, perguntaDeParte, sentido } from "../../src/regras/significado";
+import { ponto as pontoDoVoo } from "../../src/regras/voo";
 import type { Par, Recorte } from "../../src/tipos";
 
 const CODIGOS = paises.map((p) => p.codigo);
+const TODOS = [...paises, ...territorios];
 const PARTES = partes as unknown as Record<string, Par[]>;
 const RECORTES = recortes as unknown as Record<string, Recorte[]>;
 
@@ -113,8 +116,19 @@ describe("alternativas", () => {
       }
     }
   });
-  it("as parecidas existem na lista de países", () => {
-    expect(PARECIDAS.flat().filter((c) => !CODIGOS.includes(c))).toEqual([]);
+  it("nos territórios e em tudo junto também", () => {
+    for (const lista of [territorios, TODOS]) {
+      for (const certo of lista) {
+        const codigos = alternativas(certo, lista, Math.random).map((p) => p.codigo);
+        expect(new Set(codigos).size, certo.codigo).toBe(4);
+        expect(codigos).toContain(certo.codigo);
+        expect(codigos.filter((c) => !lista.some((p) => p.codigo === c))).toEqual([]);
+      }
+    }
+  });
+  it("as parecidas existem no atlas", () => {
+    const existem = TODOS.map((p) => p.codigo);
+    expect(PARECIDAS.flat().filter((c) => !existem.includes(c))).toEqual([]);
   });
 });
 
@@ -124,9 +138,9 @@ describe("qual parte é esta", () => {
     ["inglês", partesEn as unknown as Record<string, Par[]>],
   ])("não tem duas respostas possíveis em %s", (_, tabela) => {
     let feitas = 0;
-    for (const codigo of CODIGOS) {
+    for (const [i, { codigo }] of TODOS.entries()) {
       for (let semente = 0; semente < 4; semente++) {
-        const p = perguntaDeParte(codigo, tabela, comSemente(semente * 1000 + CODIGOS.indexOf(codigo)));
+        const p = perguntaDeParte(codigo, tabela, comSemente(semente * 1000 + i));
         if (!p) continue;
         feitas++;
         const textos = p.opcoes.map((o) => o.texto);
@@ -137,7 +151,7 @@ describe("qual parte é esta", () => {
           for (const b of textos) if (a !== b) expect(parecidas(a, b), `${codigo}: ${a} / ${b}`).toBe(false);
       }
     }
-    expect(feitas).toBeGreaterThan(150 * 4);
+    expect(feitas).toBeGreaterThan(200 * 4);
   });
   it("percebe explicações que dizem a mesma coisa", () => {
     expect(parecidas("O sangue da luta pela liberdade.", "O sangue dos heróis.")).toBe(true);
@@ -147,8 +161,8 @@ describe("qual parte é esta", () => {
 });
 
 describe("monte a bandeira", () => {
-  const montaveis = CODIGOS.filter((c) => daParaMontar(RECORTES[c] ?? []));
-  it("serve para a maioria dos países", () => expect(montaveis.length).toBeGreaterThan(150));
+  const montaveis = TODOS.map((p) => p.codigo).filter((c) => daParaMontar(RECORTES[c] ?? []));
+  it("serve para a maioria", () => expect(montaveis.length).toBeGreaterThan(190));
   it("tem uma peça para cada área, e as que sobram não encaixam em lugar nenhum", () => {
     for (const codigo of montaveis) {
       const r = RECORTES[codigo] ?? [];
@@ -168,6 +182,27 @@ describe("monte a bandeira", () => {
   it("mede cor e área", () => {
     expect(distanciaDeCor("#000000", "#ffffff")).toBe(765);
     expect(area("M0 0L1000 0L1000 500L0 500Z")).toBe(500_000);
+  });
+});
+
+describe("voo da andorinha", () => {
+  const rota = [
+    [0, 100],
+    [50, 0],
+    [100, 100],
+  ] as const;
+  it("sai do começo, chega ao fim e olha para onde vai", () => {
+    expect(pontoDoVoo(rota, 0)).toMatchObject({ x: 0, y: 100 });
+    expect(pontoDoVoo(rota, 1)).toMatchObject({ x: 100, y: 100 });
+    const meio = pontoDoVoo(rota, 0.5);
+    expect([meio.x, meio.y]).toEqual([50, 50]);
+    expect(meio.rumo).toBeCloseTo(0);
+    expect(pontoDoVoo(rota, 0.1).rumo).toBeLessThan(0); // subindo: na tela, para cima é negativo
+    expect(pontoDoVoo(rota, 0.9).rumo).toBeGreaterThan(0);
+  });
+  it("antes do começo e depois do fim, segue reto, sem parar na borda da tela", () => {
+    expect(pontoDoVoo(rota, -0.2).x).toBeLessThan(0);
+    expect(pontoDoVoo(rota, 1.2).x).toBeGreaterThan(100);
   });
 });
 
