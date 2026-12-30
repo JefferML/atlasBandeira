@@ -1,20 +1,28 @@
 # Atlas de Bandeiras
 
-Quiz para aprender as bandeiras do mundo, e a história por trás delas. Cada resposta abre um cartão com a bandeira, o mapa e o texto sobre o país.
+Um atlas e um quiz para aprender as 196 bandeiras do mundo e entender por que elas são assim. Clique num país e descubra a história, os símbolos e as curiosidades da bandeira dele.
+
+![Tela inicial com o mapa-múndi e o painel do Brasil aberto](docs/mapa.png)
 
 ## Como rodar
 
-Abra o `index.html` no navegador. Não há instalação; as imagens das bandeiras e as fontes precisam de internet.
+1. Baixe ou clone o repositório.
+2. Abra o `index.html` no navegador.
 
-## O que tem
+Não há instalação, servidor nem cadastro. As imagens das bandeiras e as letras vêm da internet.
 
-- **Mapa interativo:** clique em qualquer país para ver bandeira, capital, população, vizinhos e curiosidade. O que você acerta ganha cor.
-- **Progresso por continente** e uma bandeira do dia.
-- **Seis modos de jogo**, com pontos e recorde.
-- **Ficha de cada país:** bandeira, mapa, história, origem, símbolos e família.
-- **Explorar:** cards aleatórios de bandeiras, famílias e conceitos.
-- **Guia de vexilologia:** famílias, partes da bandeira, tipos de desenho e princípios de design.
-- **Curiosidades:** coleção com busca e filtro por continente.
+## O que dá para fazer
+
+- **Explorar o mapa.** Cada país abre um painel com dados, vizinhos, história e curiosidades. O que você acerta no quiz ganha cor.
+- **Jogar.** São seis modos, com pontos e recorde.
+- **Ler o céu do Brasil.** As 27 estrelas são clicáveis e mostram o estado e a constelação.
+- **Virar cards** de bandeiras, curiosidades, famílias e conceitos.
+- **Consultar o guia de vexilologia**, o estudo das bandeiras: famílias, partes, tipos de desenho e o que faz uma boa bandeira.
+- **Buscar curiosidades por assunto**, como "leão", "lenda" ou "sol".
+
+| O céu da bandeira do Brasil | Resposta certa no quiz |
+| --- | --- |
+| ![Globo da bandeira com a constelação de Escorpião destacada](docs/ceu.png) | ![Resultado de um acerto com a ficha do país](docs/acerto.png) |
 
 ## Modos
 
@@ -29,7 +37,13 @@ Abra o `index.html` no navegador. Não há instalação; as imagens das bandeira
 
 Cada acerto vale 10, 20 ou 30 pontos, conforme a dificuldade, vezes o peso do modo. O primeiro erro encerra a partida, menos na Revisão: ali a bandeira errada volta no fim da fila e só sai depois de dois acertos.
 
-## Como o código está dividido
+## Como funciona por dentro
+
+HTML, CSS e JavaScript puros, sem biblioteca. O código do país (`br`, `jp`) liga tudo: com ele o app acha a imagem, os textos, a família e o contorno no mapa.
+
+```
+dados/  ->  o que o jogo sabe      js/  ->  o que o jogo faz
+```
 
 | Arquivo | Conteúdo |
 | --- | --- |
@@ -37,32 +51,39 @@ Cada acerto vale 10, 20 ou 30 pontos, conforme a dificuldade, vezes o peso do mo
 | `js/util.js` | funções pequenas usadas por todos |
 | `js/desenhos.js` | ícones e ilustrações em SVG |
 | `js/progresso.js` | o que fica salvo no navegador |
+| `js/ceu.js` | mapa das estrelas do Brasil |
 | `js/ficha.js` | ficha do país, janela e perguntas |
 | `js/mapa.js` | mapa-múndi da tela inicial |
 | `js/jogo.js` | modos, pontuação e respostas |
 | `js/explorar.js` | cards aleatórios |
 | `js/guia.js` | guia e curiosidades |
 | `js/app.js` | navegação, barra lateral e tela inicial |
-| `dados/` | países, geografia, histórias, fontes, famílias, guia e mapa |
+| `dados/paises.js`, `geografia.js` | nomes, capitais, população, área e vizinhos |
+| `dados/historias.js`, `fontes.js` | textos de cada país e páginas consultadas |
+| `dados/ceu.js` | estrelas, estados e constelações |
+| `dados/familias.js`, `vexilologia.js` | famílias, guia e perguntas |
+| `dados/mapa.js`, `mapa-ajustes.js` | contornos dos países |
 
-O código do país (`br`, `jp`) liga tudo: com ele o app acha a imagem, o texto, a família e o contorno no mapa.
+**Onde fica o progresso:** no `localStorage`, a memória do próprio navegador. Nada é enviado para lugar nenhum. Limpar os dados do navegador apaga o progresso.
 
-## Progresso dos textos
+**Para acrescentar um país:** escreva a entrada dele em `dados/historias.js` e as páginas usadas em `dados/fontes.js`. O jogo mostra sozinho no mapa, na ficha, nos cards e nas curiosidades.
 
-88 de 196 países. Os outros já têm bandeira, mapa e dados básicos.
+## Situação dos textos
 
-- [x] Américas
-- [x] Europa
-- [ ] África (5 prontos)
-- [ ] Ásia (3 prontos)
-- [ ] Oceania
+Os 196 países têm bandeira, mapa, dados e vizinhos. Destes, 88 têm história e curiosidades.
 
-Cada ficha mostra as próprias fontes. O método está em [FONTES.md](FONTES.md).
+| Região | Prontos |
+| --- | --- |
+| Américas | 35 de 35 |
+| Europa | 45 de 45 |
+| África | 5 de 54 |
+| Ásia | 3 de 48 |
+| Oceania | 0 de 14 |
 
-## Créditos
+## Mais sobre o projeto
 
-- Imagens: [flagcdn / Flagpedia](https://flagpedia.net)
-- Contornos: Natural Earth, via [world-atlas](https://github.com/topojson/world-atlas), com os ajustes de `dados/mapa-ajustes.js`
-- Posições e fronteiras: [world-countries](https://github.com/mledoze/countries) (ODbL)
+- [FONTES.md](FONTES.md): de onde vêm as informações e quais são os limites.
+- [LICENCAS.md](LICENCAS.md): licença de cada imagem, dado e letra.
+- [CHANGELOG.md](CHANGELOG.md): o que mudou em cada versão.
 
-Feito por Jefferson Melo Lima, estudante de ADS na FATEC Indaiatuba.
+Feito por Jefferson Melo Lima, estudante de ADS na FATEC Indaiatuba, com ajuda de IA no código e nos textos.

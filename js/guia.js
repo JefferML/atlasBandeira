@@ -17,7 +17,7 @@ const Guia = (() => {
     familias: "Bandeiras aparentadas contam a mesma história. Toque em uma família para ver a ligação.",
     partes: "Os nomes que os vexilólogos usam para descrever qualquer bandeira.",
     desenhos: "Reconhecer o desenho reduz as opções antes mesmo de olhar as cores.",
-    principios: "Cinco princípios do guia Good Flag, Bad Flag, de Ted Kaye. São recomendações, não leis."
+    principios: "Cinco perguntas para testar um desenho. São recomendações, não leis."
   };
 
   function abrir(nova = secao) {
@@ -41,11 +41,14 @@ const Curiosidades = (() => {
     const filtros = el("div", { classe: "filtros" });
     function filtrar() {
       const termo = normalizar(busca.value);
-      const achados = paises.filter((p) => (continente === "Todos" || p.continente === continente) &&
-        normalizar(`${p.pais} ${window.HISTORIAS[p.codigo].curiosidade}`).includes(termo));
-      lista.replaceChildren(...(achados.length ? achados.map((p) =>
+      // Sem busca, uma por país. Com busca, todas as que falam do assunto.
+      const achados = paises.filter((p) => continente === "Todos" || p.continente === continente).flatMap((p) => {
+        const h = window.HISTORIAS[p.codigo], fatos = [["", h.curiosidade], ...h.detalhes];
+        return (termo ? fatos.filter((f) => normalizar(`${p.pais} ${f.join(" ")}`).includes(termo)) : fatos.slice(0, 1)).map((f) => [p, f]);
+      });
+      lista.replaceChildren(...(achados.length ? achados.map(([p, [titulo, texto]]) =>
         el("button", { classe: "curiosidade", onclick: () => abrirPais(p.codigo) },
-          bandeira(p.codigo, "", ""), el("strong", {}, p.pais), el("span", {}, window.HISTORIAS[p.codigo].curiosidade)))
+          bandeira(p.codigo, "", ""), el("strong", {}, titulo ? `${p.pais}: ${titulo}` : p.pais), el("span", {}, texto)))
         : [el("p", { classe: "apoio" }, "Nada encontrado. Tente outra palavra ou outro continente.")]));
       filtros.replaceChildren(...continentes.map((c) =>
         el("button", { classe: "filtro", "aria-pressed": String(c === continente), onclick: () => { continente = c; filtrar(); } }, c)));
@@ -53,7 +56,7 @@ const Curiosidades = (() => {
     busca.oninput = filtrar;
     $("curiosidades").replaceChildren(
       el("div", { classe: "cabeca" }, el("h1", {}, "Curiosidades"),
-        el("p", { classe: "apoio" }, `${paises.length} países até agora. Toque em um para ver a história completa.`)),
+        el("p", { classe: "apoio" }, `${paises.reduce((n, p) => n + 1 + window.HISTORIAS[p.codigo].detalhes.length, 0)} curiosidades de ${paises.length} países. Busque um assunto, como leão, sol ou lenda.`)),
       busca, filtros, lista);
     filtrar();
   }

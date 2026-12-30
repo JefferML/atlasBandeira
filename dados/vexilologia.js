@@ -22,11 +22,11 @@ window.GUIA = {
     { nome: "Borda serrilhada", desenho: "serrilhada", exemplos: ["qa", "bh"], texto: "A divisão entre as cores tem dentes. O Catar tem nove pontas brancas e o Bahrein, cinco." }
   ],
   principios: [
-    { nome: "Seja simples", exemplos: ["jp"], texto: "Uma criança deveria conseguir desenhar a bandeira de memória." },
-    { nome: "Use símbolos com sentido", exemplos: ["bb"], texto: "Cores e formas devem se ligar ao que representam. O tridente quebrado de Barbados conta a independência sem uma palavra." },
-    { nome: "Fique em duas ou três cores", exemplos: ["ca"], texto: "Poucas cores, com bom contraste entre si." },
-    { nome: "Evite letras e brasões", exemplos: ["ch"], texto: "Texto e detalhes pequenos somem à distância." },
-    { nome: "Seja única, ou mostre parentesco", exemplos: ["no"], texto: "Copie um desenho só para indicar uma ligação real, como fazem os países nórdicos." }
+    { nome: "Dá para desenhar de cabeça?", exemplos: ["jp"], texto: "Se você olha dez segundos e consegue rabiscar, o desenho funciona. O Japão passa no teste com um círculo." },
+    { nome: "Cada parte conta algo?", exemplos: ["bb"], texto: "O tridente quebrado de Barbados resume a independência sem uma palavra." },
+    { nome: "Quantas cores tem?", exemplos: ["ca"], texto: "Com duas ou três, bem contrastadas, a bandeira é reconhecida de longe e fica mais barata de fazer." },
+    { nome: "Precisa ler para entender?", exemplos: ["ch"], texto: "Frases e brasões viram borrão no vento. A Suíça usa só uma cruz." },
+    { nome: "Ela se confunde com outra?", exemplos: ["no"], texto: "Parecer com a vizinha é bom quando existe parentesco, como nas cruzes nórdicas. Sem isso, atrapalha: pergunte ao Chade e à Romênia." }
   ]
 };
 window.PERGUNTAS = [
@@ -47,13 +47,19 @@ window.PERGUNTAS = [
   ["Quem criou o tricolor que deu origem às bandeiras da Grã-Colômbia?", "Francisco de Miranda", ["Simón Bolívar", "San Martín", "Manuel Belgrano"], "Miranda foi um precursor da independência."],
   ["Qual cruz nórdica é o modelo das demais?", "Dinamarquesa", ["Sueca", "Norueguesa", "Islandesa"], "A Dannebrog é a referência."],
   ["O que o Sol de Maio relembra?", "A Revolução de Maio de 1810", ["A queda da Bastilha", "A batalha de Ayacucho", "O Congresso de Praga"], "Está nas bandeiras da Argentina e do Uruguai."],
-  ["Segundo o guia da NAVA, o que se deve evitar numa bandeira?", "Letras e brasões", ["Contraste forte", "Poucas cores", "Formas simples"], "Detalhes pequenos somem à distância."],
+  ["O que costuma atrapalhar o reconhecimento de uma bandeira?", "Letras e brasões", ["Contraste forte", "Poucas cores", "Formas simples"], "Detalhes pequenos somem à distância."],
   ["Qual destas bandeiras traz um fuzil?", "Moçambique", ["Angola", "Zimbábue", "Quênia"], "O fuzil aparece com uma enxada e um livro. A Guatemala também tem fuzis, no brasão."],
   ["Qual bandeira nacional foi só um campo verde até 2011?", "Líbia", ["Arábia Saudita", "Mauritânia", "Argélia"], "Era a bandeira do período de Gaddafi."],
   ["Qual é a única bandeira nacional sem vermelho, branco ou azul?", "Jamaica", ["Gana", "Mauritânia", "Brasil"], "Ela usa verde, preto e amarelo."],
   ["O que significa o tridente sem cabo de Barbados?", "O fim do domínio colonial", ["A pesca", "A marinha britânica", "Três ilhas"], "O tridente vinha do emblema da colônia."],
   ["As cinco estrelas de Honduras representam:", "Os países da antiga federação centro-americana", ["Os cinco oceanos", "As cinco maiores cidades", "As cinco batalhas da independência"], "Costa Rica, El Salvador, Guatemala, Honduras e Nicarágua."],
   ["Qual país criou sua bandeira tirando a faixa branca da francesa?", "Haiti", ["Chade", "Senegal", "Luxemburgo"], "Segundo a tradição, em 18 de maio de 1803."],
-  ["Quais países, entre estes, têm bandeira com frente e verso diferentes?", "Paraguai e Moldávia", ["Peru e Bolívia", "Itália e México", "Gana e Guiné"], "A Arábia Saudita é o terceiro caso."],
-  ["Os triângulos da bandeira de Santa Lúcia representam:", "Dois picos vulcânicos", ["Duas pirâmides", "Velas de navios", "A Trindade"], "São os Pitons, que saem do mar."]
+  ["Que país tem um emblema diferente em cada lado da bandeira?", "Paraguai", ["Bolívia", "Itália", "Gana"], "Um lado traz o brasão com a estrela, e o outro, o selo do Tesouro, com um leão."],
+  ["Os triângulos da bandeira de Santa Lúcia representam:", "Dois picos vulcânicos", ["Duas pirâmides", "Velas de navios", "A Trindade"], "São os Pitons, que saem do mar."],
+  ["Que instante do céu aparece na bandeira do Brasil?", "A manhã de 15 de novembro de 1889, no Rio", ["A noite de 7 de setembro de 1822, em São Paulo", "A noite de 19 de novembro de 1889, no Rio", "A noite da fundação de Brasília"], "Às 8h30, com as estrelas escondidas pela luz do dia."],
+  ["Qual estado é a única estrela acima da faixa na bandeira do Brasil?", "Pará", ["Amazonas", "Roraima", "Distrito Federal"], "É Spica, da constelação de Virgem."],
+  ["Por que o céu da bandeira do Brasil parece espelhado?", "É visto de fora da esfera celeste", ["Foi um erro de impressão", "Mostra o céu do hemisfério norte", "Reflete o céu no mar"], "A lei manda desenhar como se o observador estivesse além das estrelas."],
+  ["Que constelação fica no centro do globo do Brasil?", "Cruzeiro do Sul", ["Escorpião", "Cão Maior", "Virgem"], "Ela cruzava o meridiano do Rio naquele instante."],
+  ["O Sol da bandeira argentina copia o desenho de:", "Uma moeda de 1813", ["Um templo inca", "Um selo espanhol", "Um relógio de Buenos Aires"], "A primeira moeda do país trazia o sol com 32 raios."],
+  ["Quem viu a bandeira da África do Sul por fax antes de aprová-la?", "Nelson Mandela", ["Desmond Tutu", "Frederik de Klerk", "Steve Biko"], "Foi em 15 de março de 1994."]
 ];

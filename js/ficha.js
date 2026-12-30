@@ -39,6 +39,26 @@ function abas(itens, inicial = 0) {
   return el("div", { classe: "abas" }, el("div", { classe: "aba-lista", role: "tablist" }, botoes), painel);
 }
 
+// Lista de assuntos que abrem um por vez.
+function gavetas(itens) {
+  const lista = itens.map(([titulo, conteudo]) => el("details", {}, el("summary", {}, titulo), conteudo));
+  lista.forEach((d) => { d.ontoggle = () => { if (d.open) lista.forEach((o) => { if (o !== d) o.open = false; }); }; });
+  return el("div", { classe: "gavetas" }, lista);
+}
+
+// Tudo o que o jogo sabe sobre o país, para o painel do mapa.
+function assuntos(codigo) {
+  const h = window.HISTORIAS[codigo], texto = (t) => el("p", {}, t);
+  return [
+    codigo === "br" && ["O céu, estrela por estrela", ceuDoBrasil()],
+    ["A história do país", texto(h.contexto)], ["Como a bandeira nasceu", texto(h.origem)], ["O que cada parte significa", texto(h.simbolos)],
+    ...h.detalhes.map(([titulo, t]) => [titulo, texto(t)])
+  ].filter(Boolean);
+}
+
+const detalhes = (codigo) => el("div", { classe: "detalhes" },
+  window.HISTORIAS[codigo].detalhes.map(([titulo, texto]) => el("section", {}, el("h3", {}, titulo), el("p", {}, texto))));
+
 function tira(codigos) {
   return el("div", { classe: "tira" }, codigos.map((c) =>
     el("button", { classe: "tira-item", onclick: () => abrirPais(c) }, bandeira(c, "", ""), paisPor(c).pais)));
@@ -71,8 +91,9 @@ function ficha(codigo, abaInicial = 0) {
   const h = window.HISTORIAS[codigo];
   const familias = familiasDe(codigo);
   const itens = h
-    ? [["História", el("p", {}, h.contexto)], ["A bandeira", [el("p", {}, h.origem), el("p", { classe: "apoio" }, `Tradição: ${h.familia}`)]], ["Símbolos", el("p", {}, h.simbolos)]]
+    ? [["História", el("p", {}, h.contexto)], ["A bandeira", [el("p", {}, h.origem), el("p", { classe: "apoio" }, `Tradição: ${h.familia}`)]], ["Símbolos", el("p", {}, h.simbolos)], ["Mais a fundo", detalhes(codigo)]]
     : [];
+  if (codigo === "br") itens.push(["O céu", ceuDoBrasil()]);
   if (familias.length) {
     itens.push(["Família", familias.flatMap((f) =>
       [el("h3", {}, `${f.nome}: ${f.marca.toLowerCase()}`), el("p", {}, f.licao), tira(f.paises)])]);

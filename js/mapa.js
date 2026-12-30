@@ -87,8 +87,9 @@ const Mapa = (() => {
     const pais = paisPor(codigo), h = window.HISTORIAS[codigo];
     return el("div", { classe: "resumo" },
       el("button", { classe: "fechar", "aria-label": "Fechar", onclick: () => escolher(null) }, svg(ICONES.errado)),
-      bandeira(codigo), el("h2", {}, pais.pais), dadosDoPais(codigo),
+      el("div", { classe: "resumo-topo" }, bandeira(codigo), el("h2", {}, pais.pais)), dadosDoPais(codigo),
       h && el("p", { classe: "sabia" }, h.curiosidade),
+      h && el("h3", {}, "Saiba mais"), h && gavetas(assuntos(codigo)),
       vizinhos(codigo, (c) => escolher(c, true)),
       el("button", { classe: "botao", onclick: () => abrirPais(codigo) }, "Ver ficha completa"));
   }
