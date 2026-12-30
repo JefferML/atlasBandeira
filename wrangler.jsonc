@@ -10,7 +10,7 @@
       "binding": "DB",
       "database_name": "atlas",
       // Troque pelo número que o comando "npx wrangler d1 create atlas" mostrar. Não é segredo.
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "4c079f39-4a64-423b-9a42-054c97844eed",
       "migrations_dir": "migracoes"
     }
   ],
