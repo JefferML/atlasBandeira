@@ -6,7 +6,7 @@
 
 ![O atlas em uso: clicar no Brasil, tocar nas partes da bandeira e abrir o céu](docs/atlas.gif)
 
-196 países &nbsp;|&nbsp; 733 partes de bandeira explicadas &nbsp;|&nbsp; 883 curiosidades &nbsp;|&nbsp; 8 modos de jogo
+196 países &nbsp;|&nbsp; 736 partes de bandeira explicadas &nbsp;|&nbsp; 883 curiosidades &nbsp;|&nbsp; 8 modos de jogo
 
 </div>
 
@@ -25,7 +25,7 @@ Não precisa instalar nada. A internet é usada só para as imagens das bandeira
 
 | | |
 | --- | --- |
-| ![Bandeira da Coreia do Sul com o sinal do céu aceso](docs/ficha.png) | **Bandeira por partes.** A bandeira abre limpa. Toque numa cor, estrela ou brasão: a parte acende, o resto clareia e o texto explica. Ao lado ficam a história, as curiosidades, o mapa e as fontes. |
+| ![Bandeira da Coreia do Sul com o sinal do céu aceso](docs/ficha.png) | **Bandeira por partes.** A bandeira abre limpa. Toque numa cor, estrela ou brasão: só ela acende, o resto clareia e o texto explica. Ao lado ficam a história, as curiosidades, o mapa e as fontes. |
 | ![Modo Onde fica, com o mapa sem nomes](docs/onde.png) | **Jogos no mapa.** Ache o país pedido, ou diga o nome e a bandeira do que está em verde. |
 | ![Globo do Brasil com a estrela do Pará escolhida](docs/ceu.png) | **O céu do Brasil.** As 27 estrelas são clicáveis e mostram o estado e a constelação. |
 

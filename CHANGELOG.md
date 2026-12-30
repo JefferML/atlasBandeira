@@ -1,5 +1,13 @@
 # Histórico de versões
 
+## Versão 9
+- Todos os contornos das partes foram refeitos. Cada parte acende só a própria figura ou cor: acabaram os círculos aproximados (como no fuzil e na enxada de Moçambique) e os desenhos que ficavam acesos junto com o fundo (como os trigramas da Coreia do Sul e as estrelas da Síria).
+- Quatro partes novas: a estrela de Moçambique, a do Zimbábue, a lua de Comores e as barras e triângulos da Mongólia. As quatro estrelas da Micronésia viraram uma parte só. Total: 736.
+- No mapa da ficha, o círculo dos países pequenos abraça o arquipélago inteiro, mesmo quando ele cruza a borda do mapa.
+- Ilhas minúsculas, que não apareciam no mapa da ficha, agora têm um traço verde.
+- Partes finas ou miúdas ficaram mais fáceis de tocar.
+- O espaço da bandeira fica reservado antes de a imagem chegar: a ficha não pula mais ao abrir.
+
 ## Versão 8
 - A bandeira abre limpa, sem números. Cada parte é uma área de toque e acende quando escolhida.
 - Contorno real das 733 partes, tirado do desenho de cada bandeira.

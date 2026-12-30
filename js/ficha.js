@@ -1,29 +1,43 @@
 // Ficha de um país (bandeira, mapa, história) e de uma família.
 $("terra").setAttribute("d", window.MAPA.fundo);
 
-// Centro e largura do maior pedaço de terra do país, para enquadrar o mapa.
-function enquadrar(codigo) {
-  const pais = window.MAPA.paises[codigo];
-  let maior = null;
-  for (const pedaco of pais.d.split("M").slice(1)) {
+// Cada pedaço de terra do país: centro, largura e altura. O mapa vai de 0 a 1440.
+function pedacos(codigo) {
+  return window.MAPA.paises[codigo].d.split("M").slice(1).map((pedaco) => {
     const n = pedaco.match(/-?[\d.]+/g).map(Number);
     const xs = n.filter((_, i) => i % 2 === 0), ys = n.filter((_, i) => i % 2 === 1);
     const [x1, x2, y1, y2] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
-    const area = (x2 - x1) * (y2 - y1);
-    if (!maior || area > maior.area) maior = { area, x: (x1 + x2) / 2, y: (y1 + y2) / 2, l: Math.max(x2 - x1, (y2 - y1) * 1.6) };
-  }
-  return maior || { x: pais.x, y: pais.y, l: 0 };
+    return { x: (x1 + x2) / 2, y: (y1 + y2) / 2, larg: x2 - x1, alt: y2 - y1 };
+  });
+}
+
+// Centro e largura do maior pedaço de terra do país, para enquadrar o mapa.
+function enquadrar(codigo) {
+  const { x, y } = window.MAPA.paises[codigo];
+  const maior = pedacos(codigo).reduce((m, p) => (!m || p.larg * p.alt > m.larg * m.alt ? p : m), null);
+  return maior ? { x: maior.x, y: maior.y, l: Math.max(maior.larg, maior.alt * 1.6) } : { x, y, l: 0 };
+}
+
+// Círculo que abraça o arquipélago inteiro, mesmo quando ele cruza a borda do mapa (Fiji, Kiribati).
+function abracar(codigo, centro) {
+  const ilhas = pedacos(codigo).map((p) => ({ ...p, x: p.x - Math.round((p.x - centro.x) / 1440) * 1440 }));
+  if (!ilhas.length) return { x: centro.x, y: centro.y, r: 0 };
+  const x = (Math.min(...ilhas.map((p) => p.x - p.larg / 2)) + Math.max(...ilhas.map((p) => p.x + p.larg / 2))) / 2;
+  const y = (Math.min(...ilhas.map((p) => p.y - p.alt / 2)) + Math.max(...ilhas.map((p) => p.y + p.alt / 2))) / 2;
+  return { x, y, r: Math.max(...ilhas.map((p) => Math.hypot(p.x - x, p.y - y) + Math.hypot(p.larg, p.alt) / 2)) };
 }
 
 function mapaDoPais(codigo) {
-  const { x, y, l } = enquadrar(codigo);
-  const largura = Math.min(Math.max(l * 2.2, 120), 900), altura = largura / 1.6;
-  const alvo = l < largura / 12 ? `<circle class="alvo" cx="${x}" cy="${y}" r="${largura / 18}"/>` : "";
+  const centro = enquadrar(codigo), pequeno = centro.l < 10;
+  const { x, y, r } = pequeno ? abracar(codigo, centro) : { ...centro, r: 0 };
+  const largura = Math.min(Math.max(centro.l * 2.2, r * 5, 120), 900), altura = largura / 1.6;
+  const forma = window.MAPA.paises[codigo].d || `M${x} ${y}h.01`; // Tuvalu não tem contorno: vira um ponto
+  const alvo = pequeno ? `<circle class="alvo" cx="${x}" cy="${y}" r="${Math.max(r * 1.15, largura / 18)}"/>` : "";
   // O mundo se repete dos lados para não cortar quem fica perto da borda.
-  const terras = [-1440, 0, 1440].map((dx) => `<use href="#terra" x="${dx}"/>`).join("");
+  const repetir = (desenho) => [-1440, 0, 1440].map(desenho).join("");
   return svg(`<svg viewBox="${x - largura / 2} ${y - altura / 2} ${largura} ${altura}" role="img"
-    aria-label="Mapa: ${paisPor(codigo).pais}" class="mapa"><g class="terra">${terras}</g>
-    <path class="pais" d="${window.MAPA.paises[codigo].d}"/>${alvo}</svg>`, "mapa-caixa");
+    aria-label="Mapa: ${paisPor(codigo).pais}" class="mapa"><g class="terra">${repetir((dx) => `<use href="#terra" x="${dx}"/>`)}</g>
+    ${repetir((dx) => `<path class="pais ${pequeno ? "miudo" : ""}" transform="translate(${dx})" d="${forma}"/>`)}${alvo}</svg>`, "mapa-caixa");
 }
 
 // Abas: mostra um texto por vez em vez de uma página comprida.
@@ -44,12 +58,19 @@ function abas(itens, inicial = 0) {
 function anatomia(codigo) {
   const partes = window.PARTES[codigo], recortes = window.RECORTES[codigo];
   let atual = -1;
-  const area = (d) => { // as menores ficam por cima, para dar para tocar nelas
-    const n = d.match(/\d+/g).map(Number), xs = n.filter((_, i) => i % 2 === 0), ys = n.filter((_, i) => i % 2);
-    return (Math.max(...xs) - Math.min(...xs)) * (Math.max(...ys) - Math.min(...ys));
-  };
+  // Área pintada de cada parte: as menores ficam por cima, para dar para tocar nelas.
+  const area = (d) => Math.abs(d.split("M").slice(1).reduce((soma, volta) => {
+    const n = volta.match(/[\d.]+/g).map(Number);
+    for (let i = 0; i < n.length; i += 2) {
+      const j = (i + 2) % n.length;
+      soma += n[i] * n[j + 1] - n[j] * n[i + 1];
+    }
+    return soma;
+  }, 0)) / 2;
   const zonas = recortes.map(([, d], i) => [i, area(d)]).sort((a, b) => b[1] - a[1])
-    .map(([i]) => `<path class="zona" data-i="${i}" fill-rule="evenodd" d="${recortes[i][1]}"/>`).join("");
+    // A margem invisível em volta ajuda a acertar o que é fino ou miúdo.
+    .map(([i]) =>
+      `<path class="margem" data-i="${i}" d="${recortes[i][1]}"/><path class="zona" data-i="${i}" fill-rule="evenodd" d="${recortes[i][1]}"/>`).join("");
   const camada = svg(`<svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
     <path class="veu" fill-rule="evenodd"/><path class="contorno"/>${zonas}</svg>`, "anatomia-camada");
   const [veu, contorno] = camada.querySelectorAll(".veu, .contorno");
@@ -64,6 +85,9 @@ function anatomia(codigo) {
     if (i < 0) return;
     veu.setAttribute("d", `M-6 -6H1006V1006H-6Z${recortes[i][1]}`);
     contorno.setAttribute("d", recortes[i][1]);
+    // Traço mais fino em desenho fino, para o contorno não cobrir a própria figura (letras, estrelas miúdas).
+    const espessura = 2 * area(recortes[i][1]) / contorno.getTotalLength();
+    contorno.style.strokeWidth = Math.min(Math.max(espessura / 14, 0.4), 1.5);
   }
   function escolher(i) {
     atual = i;
