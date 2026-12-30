@@ -1,4 +1,4 @@
-// Textos de aprendizado por pais (codigo ISO). Fontes em FONTES.md
+// Textos de aprendizado por pais (codigo ISO). Fontes em dados/fontes.js
 window.HISTORIAS = {
   "br": {
     "familia": "Republicana com herança imperial",
@@ -23,14 +23,14 @@ window.HISTORIAS = {
   },
   "id": {
     "familia": "Bicolor do Sudeste Asiático",
-    "contexto": "Os holandeses dominaram o arquipélago por séculos, e o Japão o ocupou na Segunda Guerra. Dois dias depois da rendição japonesa, Sukarno e Hatta proclamaram a independência. Os Países Baixos só a reconheceram em 1949, após uma guerra.",
+    "contexto": "Os holandeses começaram a colonizar as ilhas no século XVII, e o Japão as ocupou de 1942 a 1945. Em 17 de agosto de 1945, dois dias depois de o Japão anunciar a rendição, Sukarno e Hatta proclamaram a independência. Os Países Baixos só a aceitaram após quatro anos de luta.",
     "origem": "O vermelho e o branco são ligados ao império de Majapahit, que dominou a região séculos atrás. A bandeira foi hasteada na declaração de independência, em 17 de agosto de 1945.",
     "simbolos": "Vermelho representa a coragem e o corpo; branco, a pureza e o espírito.",
     "curiosidade": "Parece a de Mônaco, mas é mais comprida (proporção 2:3; a de Mônaco é 4:5). Invertendo as cores, lembra a da Polônia."
   },
   "mc": {
     "familia": "Heráldica de dinastia",
-    "contexto": "A família Grimaldi tomou a fortaleza de Mônaco em 1297 e, com interrupções, governa o principado desde então. Cercado pela França, o país mantém a soberania por tratados com ela.",
+    "contexto": "A família Grimaldi tomou a fortaleza de Mônaco em 1297, mas só garantiu o controle definitivo em 1419. No fim do século XIX, a ferrovia e o cassino transformaram o principado em destino de luxo.",
     "origem": "A bandeira atual foi oficializada em 1881. As cores vêm do brasão da família Grimaldi, que governa o principado há séculos.",
     "simbolos": "Vermelho e branco são as cores heráldicas dos Grimaldi, e não um símbolo revolucionário.",
     "curiosidade": "É quase igual à da Indonésia. A de Mônaco é mais curta, perto de um quadrado."
@@ -51,8 +51,8 @@ window.HISTORIAS = {
   },
   "ci": {
     "familia": "Tricolor da África Ocidental",
-    "contexto": "Colônia francesa desde 1893, o país ficou independente em 7 de agosto de 1960. Félix Houphouët-Boigny, o primeiro presidente, governou até morrer, em 1993. O nome vem do comércio de marfim na costa.",
-    "origem": "Adotada em 1959, às vésperas da independência da França, com o formato vertical herdado do modelo francês.",
+    "contexto": "A França estabeleceu um protetorado em 1844 e transformou o território em colônia em 1893. A independência veio em 7 de agosto de 1960, com Félix Houphouët-Boigny. O nome vem do comércio de marfim naquela costa.",
+    "origem": "Adotada em 3 de dezembro de 1959, antes da independência. O representante francês sugeriu vermelho, branco e azul com estrelas, mas os marfinenses quiseram se afastar da bandeira da França.",
     "simbolos": "Laranja para as savanas do norte, branco para a paz e a união, verde para as florestas do sul e a esperança.",
     "curiosidade": "É o espelho da irlandesa: aqui o laranja fica junto ao mastro."
   },
@@ -198,7 +198,7 @@ window.HISTORIAS = {
   },
   "ag": {
     "familia": "Sol nascente",
-    "contexto": "Os ingleses colonizaram Antígua em 1632 e a transformaram em ilha de açúcar, com trabalho de africanos escravizados. O autogoverno veio em 1967, e a independência, em 1º de novembro de 1981.",
+    "contexto": "Os ingleses colonizaram as ilhas no século XVII e fizeram de Antígua uma terra de açúcar, com trabalho de africanos escravizados. A escravidão foi abolida em 1834. O autogoverno veio em 1967, e a independência, em 1º de novembro de 1981.",
     "origem": "Mais de 600 pessoas participaram do concurso de 1967. Venceu o artista e professor Reginald Samuel, e o desenho foi mantido na independência.",
     "simbolos": "O sol marca uma nova era. O preto lembra a origem africana da maioria da população, o azul a esperança e o vermelho a energia do povo. O V do desenho é de vitória.",
     "curiosidade": "Amarelo, azul e branco, lidos juntos, também evocam sol, mar e areia, o cartão-postal do país."
@@ -254,7 +254,7 @@ window.HISTORIAS = {
   },
   "sv": {
     "familia": "Centro-americana",
-    "contexto": "El Salvador se separou da Espanha em 1821 e resistiu a ser anexado ao México. Integrou a federação centro-americana e foi o último membro a proclamar a própria república, em 1841.",
+    "contexto": "El Salvador se separou da Espanha em 1821 e integrou a federação centro-americana, que se desfez por volta de 1839. Uma guerra civil de 12 anos matou cerca de 75 mil pessoas e terminou com um acordo de paz em 1992.",
     "origem": "De 1865 a 1912 o país usou uma bandeira parecida com a dos Estados Unidos, com listras e estrelas. Em 1912 voltou ao azul e branco da antiga federação.",
     "simbolos": "As faixas azuis são o oceano Pacífico e o mar do Caribe, e a branca é a terra e a paz. O brasão traz cinco vulcões, um para cada país da federação.",
     "curiosidade": "Para separar da Nicarágua, olhe o brasão: o de El Salvador tem uma coroa de louros em volta."
@@ -290,9 +290,9 @@ window.HISTORIAS = {
   "hn": {
     "familia": "Centro-americana",
     "contexto": "Honduras integrou a federação da América Central após a separação da Espanha, em 1821, e saiu dela em 1838. O hondurenho Francisco Morazán foi o grande defensor dessa união.",
-    "origem": "As cinco estrelas entraram em 1866. Um decreto de 1949 determinava azul-turquesa, mas usou-se azul-escuro por décadas. O governo só adotou o turquesa em 2022.",
+    "origem": "As cinco estrelas entraram em 1866. Um decreto de 1949 determinava azul-turquesa, mas na prática se usou azul-escuro por décadas. O governo adotou o turquesa em 2022, e o governo seguinte voltou ao azul-escuro em janeiro de 2026.",
     "simbolos": "As estrelas são os cinco membros da antiga federação: Costa Rica, El Salvador, Guatemala, Honduras e Nicarágua. Expressam o desejo de união.",
-    "curiosidade": "Entre as faixas azul, branco e azul da região, cinco estrelas em X significam Honduras."
+    "curiosidade": "O tom do azul virou assunto político: mudou em 2022 e de novo em 2026. O que não muda é a pista: cinco estrelas em X significam Honduras."
   },
   "jm": {
     "familia": "Aspa",
@@ -318,9 +318,9 @@ window.HISTORIAS = {
   "pa": {
     "familia": "Quadrantes",
     "contexto": "O Panamá se separou da Espanha em 1821 e se uniu à Colômbia. Em 3 de novembro de 1903 tornou-se independente dela com apoio dos Estados Unidos, que queriam construir o canal. O controle do canal passou ao Panamá no fim de 1999.",
-    "origem": "A família do primeiro presidente, Manuel Amador Guerrero, criou o desenho. A primeira-dama María Ossa de Amador costurou a bandeira em 1903.",
+    "origem": "A primeira-dama María Ossa de Amador confeccionou a bandeira original em novembro de 1903. O desenho é atribuído à família do primeiro presidente, Manuel Amador Guerrero. A adoção definitiva veio em 1925.",
     "simbolos": "Azul e vermelho eram as cores dos partidos Conservador e Liberal, e o branco é a paz entre eles. As estrelas representam a honestidade e a lei.",
-    "curiosidade": "Uma proposta anterior, com 13 listras vermelhas e amarelas, foi rejeitada. Uma das críticas era lembrar demais a dos Estados Unidos."
+    "curiosidade": "Uma proposta anterior, com 13 listras vermelhas e amarelas, foi rejeitada pelos revolucionários por parecer demais com a dos Estados Unidos."
   },
   "do": {
     "familia": "Cruz e quadrantes",
@@ -356,5 +356,264 @@ window.HISTORIAS = {
     "origem": "O artista Carlisle Chang criou o desenho, escolhido pelo comitê da independência em 1962.",
     "simbolos": "As cores remetem a três elementos: vermelho para o fogo e o sol, preto para a terra e branco para a água.",
     "curiosidade": "Quem inventou o steelpan, tambor afinado feito de barril de metal, foi Trinidad e Tobago. Em 2025 ele entrou no brasão no lugar dos navios de Colombo."
+  },
+  "al": {
+    "familia": "Águia bizantina",
+    "contexto": "A Albânia passou séculos sob o Império Otomano e declarou independência em 1912. No fim da Segunda Guerra os comunistas assumiram o poder, e o país viveu muito isolado até o início dos anos 1990.",
+    "origem": "O desenho é ligado a Skanderbeg, líder que resistiu aos otomanos no século XV. A bandeira foi hasteada em Vlorë na independência, em 28 de novembro de 1912.",
+    "simbolos": "A águia preta de duas cabeças sobre vermelho lembra a luta de Skanderbeg. O vermelho é associado à bravura.",
+    "curiosidade": "Os albaneses se chamam de 'shqiptarë', nome que a tradição traduz como 'filhos da águia'. Por isso o gesto de cruzar as mãos imitando a ave."
+  },
+  "de": {
+    "familia": "Preto, vermelho e dourado",
+    "contexto": "A Alemanha só virou um Estado unificado em 1871. Depois da Segunda Guerra foi ocupada pelos Aliados e, em 1949, dividida em Ocidental e Oriental. A reunificação veio em 1990.",
+    "origem": "O tricolor apareceu em 1832 no Festival de Hambach, um ato por liberdade e unidade. Foi símbolo das revoluções de 1848, virou bandeira da República de Weimar em 1919 e voltou em 1949.",
+    "simbolos": "As cores são ligadas à unidade nacional e às liberdades democráticas. Uma origem apontada é o uniforme dos voluntários de Lützow, que lutaram contra Napoleão.",
+    "curiosidade": "As duas Alemanhas usavam o mesmo tricolor. A Oriental acrescentou um emblema com martelo e compasso para se diferenciar."
+  },
+  "ad": {
+    "familia": "Entre França e Espanha",
+    "contexto": "Andorra fica nos Pirineus, entre França e Espanha. Desde 1278 tem dois príncipes ao mesmo tempo, hoje o presidente da França e o bispo de Urgell. A constituição de 1993 a tornou uma democracia parlamentar.",
+    "origem": "As cores são usadas desde 1866. O brasão foi ajustado em 1993.",
+    "simbolos": "O azul e o vermelho lembram a França, e o amarelo e o vermelho, a Espanha. O lema do brasão significa 'a união torna mais forte'.",
+    "curiosidade": "A faixa amarela é um pouco mais larga que as outras. É uma pista para separar de Romênia, Chade e Moldávia."
+  },
+  "at": {
+    "familia": "Entre as mais antigas",
+    "contexto": "A Áustria foi o centro do Império Austro-Húngaro, que acabou na Primeira Guerra. A Alemanha nazista a anexou em 1938. Em 1955 o país recuperou a soberania e se declarou neutro para sempre.",
+    "origem": "O vermelho e o branco são documentados desde o século XIII. A república adotou a bandeira em 1918.",
+    "simbolos": "Diz a lenda que o duque Leopoldo V voltou de uma batalha das Cruzadas com a túnica branca coberta de sangue. Só a parte sob o cinto continuava branca.",
+    "curiosidade": "A Letônia tem uma lenda parecida e uma bandeira parecida. A austríaca tem três faixas iguais e um vermelho mais claro."
+  },
+  "be": {
+    "familia": "Tricolor de Brabante",
+    "contexto": "A Bélgica se separou dos Países Baixos na revolução de 1830. Foi ocupada pela Alemanha nas duas guerras mundiais. Hoje convivem ali falantes de holandês, francês e alemão.",
+    "origem": "As cores já apareciam na revolução de Brabante, em 1789. Em 1830 as faixas eram horizontais, e em janeiro de 1831 passaram a verticais, como na França.",
+    "simbolos": "Vêm do brasão de Brabante: um leão amarelo, com garras e língua vermelhas, sobre fundo preto.",
+    "curiosidade": "A proporção oficial é 13:15, quase um quadrado, mas no dia a dia quase todos usam 2:3."
+  },
+  "by": {
+    "familia": "Herança soviética",
+    "contexto": "Belarus foi uma república soviética por cerca de sete décadas e ficou independente em 1991. Alexander Lukashenko governa desde 1994, com poder cada vez mais concentrado.",
+    "origem": "De 1991 a 1995 o país usou uma bandeira branca com faixa vermelha. Um referendo de 1995, contestado por observadores, trouxe de volta o desenho soviético sem a foice e o martelo.",
+    "simbolos": "O vermelho lembra as lutas do passado e o verde, as florestas e a esperança. Na tralha há um bordado tradicional.",
+    "curiosidade": "O ornamento foi criado em 1917 pela tecelã Matrena Markevich. A bandeira branca e vermelha continua viva como símbolo da oposição."
+  },
+  "ba": {
+    "familia": "Criada por mediação",
+    "contexto": "A Bósnia declarou independência da Iugoslávia em 1992. A guerra entre bósnios, sérvios e croatas durou até 1995 e terminou com o Acordo de Dayton, que criou um Estado dividido em duas entidades.",
+    "origem": "Os políticos não chegaram a um acordo sobre o desenho. Em fevereiro de 1998, o representante internacional Carlos Westendorp decidiu por eles.",
+    "simbolos": "O triângulo lembra o formato do país, e suas pontas, os três povos principais. As estrelas representam a Europa.",
+    "curiosidade": "A primeira e a última estrela estão cortadas ao meio de propósito: dão a ideia de que a fila continua sem fim."
+  },
+  "bg": {
+    "familia": "Tricolor eslavo com verde",
+    "contexto": "A Bulgária ficou sob o Império Otomano do fim do século XIV até 1878, quando ganhou autonomia. A independência completa veio em 1908. O regime comunista durou de 1946 a 1990.",
+    "origem": "Foi definida na constituição de 1879, com base no tricolor russo. O verde entrou no lugar do azul.",
+    "simbolos": "O branco representa a paz, o verde a riqueza agrícola e o vermelho a luta pela independência.",
+    "curiosidade": "Hungria e Bulgária usam as mesmas cores. Na Bulgária, o branco está no topo."
+  },
+  "cy": {
+    "familia": "Mapa na bandeira",
+    "contexto": "A ilha foi colônia britânica até 1960. As tensões entre cipriotas gregos e turcos cresceram, e em 1974 a Turquia ocupou o norte após um golpe apoiado pela Grécia. A ilha continua dividida.",
+    "origem": "Foi desenhada em 1960 por İsmet Güney, professor de arte cipriota turco. A ideia era evitar o azul da Grécia e o vermelho da Turquia.",
+    "simbolos": "O mapa é cor de cobre, metal ligado ao nome da ilha. Os ramos de oliveira representam a paz entre as duas comunidades.",
+    "curiosidade": "Só Chipre e Kosovo têm o próprio mapa como elemento da bandeira."
+  },
+  "hr": {
+    "familia": "Pan-eslava",
+    "contexto": "A Croácia fez parte do Império Austro-Húngaro e, depois de 1918, da Iugoslávia. Declarou independência em 1991, e a guerra durou quatro anos.",
+    "origem": "O tricolor vem de 1848. Em 1990, o brasão atual, criado por Miroslav Šutej, ocupou o lugar da estrela vermelha.",
+    "simbolos": "O xadrez tem 25 campos, 13 vermelhos e 12 brancos. Os cinco escudos no alto são regiões históricas: Croácia, Dubrovnik, Dalmácia, Ístria e Eslavônia.",
+    "curiosidade": "O xadrez, chamado šahovnica, também é a marca da camisa da seleção de futebol."
+  },
+  "sk": {
+    "familia": "Pan-eslava",
+    "contexto": "Os eslovacos viveram cerca de mil anos no Reino da Hungria. Em 1918 formaram a Tchecoslováquia com os tchecos. A separação foi pacífica e valeu a partir de 1º de janeiro de 1993.",
+    "origem": "O tricolor surgiu na revolta de 1848. O brasão foi acrescentado em 1992, porque sem ele a bandeira ficaria quase igual à da Rússia.",
+    "simbolos": "O brasão traz uma cruz de duas barras, ligada aos santos Cirilo e Metódio, sobre três montes azuis.",
+    "curiosidade": "Para não confundir com a Eslovênia: a cruz é da Eslováquia, e a montanha com estrelas é da Eslovênia."
+  },
+  "si": {
+    "familia": "Pan-eslava",
+    "contexto": "As terras eslovenas pertenceram ao Império Austro-Húngaro e, depois, à Iugoslávia. A independência veio em 25 de junho de 1991, seguida por uma guerra de cerca de dez dias.",
+    "origem": "O tricolor foi hasteado em Liubliana em 7 de abril de 1848, pelo poeta Lovro Toman e estudantes. O brasão, de Marko Pogačnik, entrou em 1991.",
+    "simbolos": "O brasão mostra o Triglav, montanha mais alta do país, com ondas que lembram o mar e os rios. As três estrelas vêm dos condes de Celje.",
+    "curiosidade": "As cores são pan-eslavas, mas os eslovenos também as ligam ao brasão medieval do ducado de Carniola."
+  },
+  "es": {
+    "familia": "Bandeira naval",
+    "contexto": "A Espanha construiu um grande império nos séculos XVI e XVII. A guerra civil, de 1936 a 1939, abriu a ditadura de Franco. A democracia voltou após a morte dele, em 1975.",
+    "origem": "Em 1785, o rei Carlos III escolheu entre 12 propostas uma bandeira para os navios de guerra. O brasão atual foi definido em 1981.",
+    "simbolos": "O brasão reúne antigos reinos: Castela, Leão, Aragão, Navarra e Granada. As colunas são as de Hércules, no estreito de Gibraltar, com o lema 'Plus Ultra', mais além.",
+    "curiosidade": "O vermelho e o amarelo foram escolhidos para a marinha por serem fáceis de reconhecer no mar."
+  },
+  "ee": {
+    "familia": "Tricolor dos estudantes",
+    "contexto": "A Estônia foi dominada por dinamarqueses, suecos, alemães e russos. Tornou-se independente em 1918, foi anexada pela União Soviética em 1940 e recuperou a liberdade em 1991.",
+    "origem": "Nasceu em 1881 como as cores de uma associação de estudantes de Tartu. A primeira bandeira foi consagrada em 1884, e o país a adotou em 21 de novembro de 1918.",
+    "simbolos": "O azul é o céu, o mar e a lealdade. O preto é a terra e o sofrimento do passado. O branco é a neve e a busca pelo conhecimento.",
+    "curiosidade": "O regime soviético proibiu a bandeira por décadas. Ela voltou no fim dos anos 1980, com o movimento de independência."
+  },
+  "fi": {
+    "familia": "Cruz nórdica",
+    "contexto": "A Finlândia pertenceu à Suécia por séculos e passou à Rússia em 1809, com autonomia. A independência veio em 6 de dezembro de 1917. Na Segunda Guerra, resistiu a invasões soviéticas.",
+    "origem": "A cruz azul foi adotada em 28 de maio de 1918, meses depois da independência.",
+    "simbolos": "O azul lembra os milhares de lagos e o branco, a neve do inverno.",
+    "curiosidade": "É a cruz nórdica mais fácil de identificar: só azul no branco, sem contorno."
+  },
+  "fr": {
+    "familia": "Tricolor revolucionária",
+    "contexto": "A Revolução de 1789 derrubou a monarquia absoluta. A França passou por impérios, restaurações e cinco repúblicas. A atual existe desde 1958.",
+    "origem": "O tricolor nasceu na Revolução. A ordem atual das faixas é de 15 de fevereiro de 1794, e a bandeira voltou de vez em 1830.",
+    "simbolos": "O azul e o vermelho eram as cores de Paris, e o branco, a cor da monarquia. Juntas, representavam a cidade e o rei.",
+    "curiosidade": "Em 1976 o azul foi clareado, para combinar com o da bandeira europeia. Em 2020 a presidência voltou ao azul-marinho original."
+  },
+  "gr": {
+    "familia": "Cruz e listras",
+    "contexto": "A Grécia conquistou a independência do Império Otomano, reconhecida em 1830. Entre 1967 e 1974 viveu uma ditadura militar. Depois dela, aboliu a monarquia.",
+    "origem": "Foi adotada para os navios em 1822. Em terra se usava só a cruz branca no azul, até as listras virarem a única bandeira em 1978.",
+    "simbolos": "A cruz representa o cristianismo ortodoxo. As listras não têm significado oficial.",
+    "curiosidade": "A tradição diz que as nove listras são as sílabas de 'Eleftheria i Thanatos', 'Liberdade ou Morte'."
+  },
+  "hu": {
+    "familia": "Tricolor de 1848",
+    "contexto": "O reino da Hungria nasceu por volta do ano 1000. Fez parte do Império Austro-Húngaro até 1918. Depois da Segunda Guerra ficou sob influência soviética até as eleições de 1990.",
+    "origem": "As cores vêm do brasão medieval. Viraram tricolor na revolução de 1848, inspirada na França.",
+    "simbolos": "A tradição associa o vermelho à força, o branco à fidelidade e o verde à esperança.",
+    "curiosidade": "Na revolta de 1956, os húngaros recortaram o emblema comunista do centro. A bandeira com um buraco virou símbolo da resistência."
+  },
+  "is": {
+    "familia": "Cruz nórdica",
+    "contexto": "Colonizada no século IX, a Islândia criou em 930 o Althingi, considerado o parlamento mais antigo ainda em atividade. Foi governada por Noruega e Dinamarca até a república, em 17 de junho de 1944.",
+    "origem": "A cruz vermelha com contorno branco foi aprovada em 1915, para uso no território. Tornou-se bandeira da república em 1944.",
+    "simbolos": "O vermelho é o fogo dos vulcões, o branco a neve e o gelo, e o azul o oceano.",
+    "curiosidade": "É a norueguesa com as cores trocadas: fundo azul e cruz vermelha."
+  },
+  "it": {
+    "familia": "Tricolor revolucionária",
+    "contexto": "A península era dividida em vários Estados até a unificação, em 1861. O fascismo de Mussolini durou dos anos 1920 à Segunda Guerra. Em 1946 os italianos trocaram a monarquia pela república.",
+    "origem": "Nasceu em 7 de janeiro de 1797, em Reggio Emilia, como bandeira da República Cispadana. A inspiração foi o tricolor trazido pelas tropas de Napoleão.",
+    "simbolos": "O vermelho e o branco são de Milão, e o verde vem do uniforme da guarda cívica milanesa.",
+    "curiosidade": "De 1861 a 1946 havia no centro o brasão da casa de Saboia. Ele saiu quando a monarquia acabou."
+  },
+  "lv": {
+    "familia": "Entre as mais antigas",
+    "contexto": "A Letônia foi dominada por alemães, poloneses, suecos e russos. Independente em 1918, foi anexada pela União Soviética em 1940 e voltou a ser independente em 1991.",
+    "origem": "Uma crônica medieval cita uma bandeira vermelha com faixa branca numa batalha por volta de 1279. O artista Ansis Cīrulis adaptou o desenho em 1917, e ele foi adotado em 1921.",
+    "simbolos": "Conta a lenda que um chefe ferido foi enrolado num pano branco. O sangue tingiu os lados, e a parte sob o corpo continuou branca.",
+    "curiosidade": "A faixa branca tem metade da altura das outras, e o vermelho é bem escuro. É assim que se separa da austríaca."
+  },
+  "li": {
+    "familia": "Principado",
+    "contexto": "Liechtenstein nasceu em 1719 dentro do Sacro Império e virou Estado soberano em 1806. Depois da Primeira Guerra trocou a ligação com a Áustria por uma união econômica com a Suíça.",
+    "origem": "O azul e o vermelho podem vir dos uniformes da casa principesca, no século XVIII. A coroa foi acrescentada em 1937.",
+    "simbolos": "A coroa representa o príncipe e a ligação dele com o povo.",
+    "curiosidade": "A coroa está ali por causa do Haiti: as duas bandeiras eram praticamente iguais."
+  },
+  "lt": {
+    "familia": "Tricolor báltico",
+    "contexto": "No fim do século XIV, a Lituânia era o maior Estado da Europa. Uniu-se à Polônia e desapareceu na partilha de 1795. Independente em 1918, foi anexada pelos soviéticos em 1940 e se libertou em 1990.",
+    "origem": "Adotada em 25 de abril de 1918, foi proibida na era soviética e voltou em 1988. A proporção mudou para 3:5 em 2004.",
+    "simbolos": "O amarelo é o sol e os campos, o verde as florestas e a esperança, e o vermelho o sangue e a coragem.",
+    "curiosidade": "Usa as mesmas três cores das bandeiras pan-africanas, mas sem relação com elas."
+  },
+  "mk": {
+    "familia": "Sol da liberdade",
+    "contexto": "Fez parte da Iugoslávia e se separou de forma pacífica em 1991. A Grécia contestou o uso do nome Macedônia, e a disputa só terminou com a mudança para Macedônia do Norte, em 2019.",
+    "origem": "A primeira bandeira, de 1992, trazia o Sol de Vergina, que a Grécia considera parte da sua herança. Em 1995 ela foi trocada pela atual, de Miroslav Grčev.",
+    "simbolos": "O sol de oito raios representa a liberdade. Vermelho e amarelo são cores históricas da região.",
+    "curiosidade": "A troca da bandeira fez parte de um acordo com a Grécia, que mantinha um bloqueio econômico ao país."
+  },
+  "mt": {
+    "familia": "Bicolor com medalha",
+    "contexto": "No centro do Mediterrâneo, Malta passou por fenícios, romanos, árabes e pelos Cavaleiros de São João. Foi colônia britânica de 1814 a 1964 e virou república em 1974.",
+    "origem": "Foi adotada na independência, em 21 de setembro de 1964.",
+    "simbolos": "Diz a lenda que o conde Rogério da Sicília cedeu as cores em 1091. O mais provável é que venham dos Cavaleiros de São João.",
+    "curiosidade": "A cruz é uma medalha de verdade: a George Cross, dada pelo rei George VI em 1942 pela coragem do povo na guerra."
+  },
+  "md": {
+    "familia": "Tricolor da Romênia",
+    "contexto": "O território passou ao Império Russo em 1812, uniu-se à Romênia em 1918 e foi incorporado pela União Soviética na Segunda Guerra. A independência veio em 27 de agosto de 1991. A região da Transnístria segue fora do controle do governo.",
+    "origem": "O tricolor voltou em 1990, no fim da era soviética, e recebeu o brasão no mesmo ano.",
+    "simbolos": "A águia traz uma cruz, um ramo e um cetro. No escudo há a cabeça de um auroque, boi selvagem já extinto.",
+    "curiosidade": "Até 2010 o verso não tinha brasão. Hoje ele aparece dos dois lados, espelhado."
+  },
+  "me": {
+    "familia": "Águia dourada",
+    "contexto": "O nome significa 'monte negro'. O território foi governado por príncipes-bispos por séculos. Entrou na Iugoslávia em 1918 e se separou da Sérvia após o referendo de 2006.",
+    "origem": "Foi adotada em 13 de julho de 2004, dois anos antes da independência.",
+    "simbolos": "A águia de duas cabeças representa a união entre Igreja e Estado, e o leão, a autoridade dos bispos.",
+    "curiosidade": "Sua borda dourada em volta de todo o campo é um detalhe raro entre bandeiras nacionais."
+  },
+  "no": {
+    "familia": "Cruz nórdica",
+    "contexto": "A Noruega esteve unida à Dinamarca por mais de quatro séculos. Em 1814 passou a uma união com a Suécia, desfeita em 1905.",
+    "origem": "O deputado Fredrik Meltzer a desenhou em 1821. Um símbolo da união com a Suécia ocupou o canto por décadas e saiu em 1899.",
+    "simbolos": "O vermelho e o branco vêm da Dinamarca, e o azul, da Suécia: os dois países com que esteve unida.",
+    "curiosidade": "Recortando pedaços da norueguesa dá para achar outras: França, Países Baixos, Polônia, Finlândia e Tailândia."
+  },
+  "pt": {
+    "familia": "República e navegação",
+    "contexto": "Portugal foi potência marítima nos séculos XV e XVI. A monarquia caiu em 5 de outubro de 1910. A ditadura que veio depois terminou com a Revolução dos Cravos, em 1974.",
+    "origem": "A república abandonou o azul e branco da monarquia e adotou o verde e vermelho. A versão oficial é de 30 de junho de 1911.",
+    "simbolos": "A esfera armilar era um instrumento de navegação e lembra a era dos descobrimentos. O escudo tem cinco quinas azuis e sete castelos.",
+    "curiosidade": "O verde e o vermelho não dividem o campo ao meio: o verde ocupa dois quintos e o vermelho, três."
+  },
+  "gb": {
+    "familia": "União de cruzes",
+    "contexto": "A Inglaterra e a Escócia formaram a Grã-Bretanha em 1707. A Irlanda entrou em 1801, e a maior parte dela saiu em 1922. No auge, o Império Britânico se espalhou por todos os continentes.",
+    "origem": "A primeira versão, de 1606, uniu as cruzes da Inglaterra e da Escócia. A atual é de 1º de janeiro de 1801, com a cruz atribuída à Irlanda.",
+    "simbolos": "São três cruzes sobrepostas: São Jorge (Inglaterra), Santo André (Escócia) e São Patrício (Irlanda).",
+    "curiosidade": "O País de Gales não aparece, porque já fazia parte do Reino da Inglaterra quando a bandeira foi criada. E ela tem lado certo: as faixas diagonais não são simétricas."
+  },
+  "cz": {
+    "familia": "Cunha azul",
+    "contexto": "Tchecos e eslovacos formaram a Tchecoslováquia em 1918. A Alemanha nazista ocupou as terras tchecas, e o regime comunista durou de 1948 a 1989. A separação da Eslováquia valeu a partir de 1993.",
+    "origem": "O branco e o vermelho da Boêmia ficavam iguais à bandeira da Polônia. Jaroslav Kursa propôs a cunha azul, adotada em 1920.",
+    "simbolos": "O branco e o vermelho vêm do brasão da Boêmia. O azul é associado à Morávia e, na origem, à Eslováquia.",
+    "curiosidade": "Uma lei proibia os dois novos países de usar os símbolos da Tchecoslováquia. Os tchecos mantiveram a bandeira mesmo assim."
+  },
+  "sm": {
+    "familia": "República das torres",
+    "contexto": "Cercado pela Itália, San Marino afirma ser a república mais antiga do mundo. A tradição diz que foi fundado em 301 pelo pedreiro cristão Marinus.",
+    "origem": "O branco e o azul aparecem desde 1797, e a bandeira com brasão é de 1862. As proporções foram fixadas em 2011.",
+    "simbolos": "As três torres existem de verdade: Guaita, Cesta e Montale, no monte Titano. O lema é 'Libertas', liberdade.",
+    "curiosidade": "As torres do brasão são o cartão-postal do país e ficam no alto da montanha, visíveis de longe."
+  },
+  "rs": {
+    "familia": "Pan-eslava",
+    "contexto": "A Sérvia ficou séculos sob domínio otomano e teve a independência reconhecida em 1878. Foi o centro da Iugoslávia, que se desfez em guerras nos anos 1990. A união com Montenegro acabou em 2006.",
+    "origem": "O tricolor vem de 1835. A versão atual, com brasão, foi adotada em 2004 e ajustada em 2010.",
+    "simbolos": "A águia branca de duas cabeças é herança medieval. O escudo menor tem uma cruz com quatro símbolos curvos, cuja origem é discutida.",
+    "curiosidade": "É a ordem da bandeira russa de cabeça para baixo: vermelho, azul e branco."
+  },
+  "se": {
+    "familia": "Cruz nórdica",
+    "contexto": "A Suécia deixou a União de Kalmar em 1523, com o rei Gustavo Vasa. No século XVII foi uma potência militar. Há cerca de dois séculos não participa de uma guerra, e em 2024 entrou na OTAN.",
+    "origem": "A cruz amarela no azul é usada desde o século XVI. A lei atual é de 22 de junho de 1906, após o fim da união com a Noruega.",
+    "simbolos": "As cores vêm do brasão nacional: três coroas douradas sobre azul.",
+    "curiosidade": "O dia nacional, 6 de junho, também é o dia da bandeira."
+  },
+  "ch": {
+    "familia": "Cruz quadrada",
+    "contexto": "A Confederação começou em 1291, como aliança de defesa entre três cantões. A constituição de 1848 criou o governo federal. O país ficou fora das duas guerras mundiais.",
+    "origem": "Soldados suíços já usavam uma cruz branca na batalha de Laupen, em 1339. O desenho atual foi definido em 12 de dezembro de 1889.",
+    "simbolos": "A cruz branca tem braços iguais e não encosta nas bordas.",
+    "curiosidade": "O símbolo da Cruz Vermelha, criado em 1863 na Suíça, é a bandeira do país com as cores invertidas."
+  },
+  "ua": {
+    "familia": "Céu e trigo",
+    "contexto": "Kiev foi o centro do primeiro Estado eslavo oriental, a Rus de Kiev. O território foi disputado por poloneses, russos e austríacos. A independência da União Soviética veio em 24 de agosto de 1991. Em 2022, a Rússia invadiu o país em larga escala.",
+    "origem": "O azul e o amarelo foram hasteados em Lviv em 1848. Viraram bandeira oficial em 1918 e de novo em 28 de janeiro de 1992.",
+    "simbolos": "As cores vêm da heráldica medieval. A leitura popular é o céu azul sobre campos de trigo.",
+    "curiosidade": "Em 1992 escolheu-se um azul mais escuro por um motivo prático: o claro desbotava rápido no sol."
+  },
+  "va": {
+    "familia": "Chaves de Pedro",
+    "contexto": "Os papas governaram parte da Itália por mais de mil anos, até Roma ser anexada em 1870. O Tratado de Latrão, em 1929, criou o Estado independente do Vaticano.",
+    "origem": "Em 1808, com Roma ocupada por Napoleão, o papa Pio VII trocou o vermelho pelo branco, para distinguir suas tropas. A bandeira foi adotada em 7 de junho de 1929.",
+    "simbolos": "As chaves são as de São Pedro, e a tiara é a coroa dos papas.",
+    "curiosidade": "É quadrada, como a da Suíça, e pertence ao menor país do mundo em área e população."
   }
 };

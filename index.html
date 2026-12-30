@@ -10,39 +10,49 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- Contorno do mundo, desenhado uma vez e reaproveitado por todos os mapas -->
+  <!-- Contorno do mundo, desenhado uma vez e reaproveitado pelos mapas pequenos -->
   <svg width="0" height="0" class="so-definicao" aria-hidden="true"><defs><path id="terra"></path></defs></svg>
 
   <header class="topo">
-    <div class="topo-linha">
-      <button class="marca" data-tela="inicio">
-        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 29V3" class="mastro"/><path d="M7 5c6-4 10 4 18 0v13c-8 4-12-4-18 0z" class="pano"/></svg>
-        Atlas de Bandeiras
-      </button>
-      <nav id="nav-paginas" aria-label="Páginas"></nav>
-    </div>
-    <nav id="nav-modos" aria-label="Modos de jogo"></nav>
+    <button class="marca" data-tela="inicio">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 29V3" class="mastro"/><path d="M7 5c6-4 10 4 18 0v13c-8 4-12-4-18 0z" class="pano"/></svg>
+      Atlas de Bandeiras
+    </button>
+    <nav id="nav-paginas" aria-label="Páginas"></nav>
+    <button id="voltar-partida" class="botao pequeno" hidden></button>
   </header>
 
-  <main>
-    <section id="inicio" class="tela"></section>
-    <section id="jogo" class="tela" hidden></section>
-    <section id="explorar" class="tela" hidden></section>
-    <section id="guia" class="tela" hidden></section>
-    <section id="curiosidades" class="tela" hidden></section>
-  </main>
+  <div class="corpo">
+    <aside class="lateral">
+      <h2>Jogar</h2>
+      <nav id="nav-modos" aria-label="Modos de jogo"></nav>
+      <div id="continentes"></div>
+    </aside>
+    <main>
+      <section id="inicio" class="tela"></section>
+      <section id="jogo" class="tela" hidden></section>
+      <section id="explorar" class="tela" hidden></section>
+      <section id="guia" class="tela" hidden></section>
+      <section id="curiosidades" class="tela" hidden></section>
+    </main>
+  </div>
 
   <dialog id="janela" aria-label="Detalhes"></dialog>
+  <dialog id="pergunta-sair" aria-labelledby="sair-titulo"></dialog>
 
   <script src="dados/paises.js"></script>
+  <script src="dados/geografia.js"></script>
   <script src="dados/historias.js"></script>
+  <script src="dados/fontes.js"></script>
   <script src="dados/familias.js"></script>
   <script src="dados/vexilologia.js"></script>
   <script src="dados/mapa.js"></script>
+  <script src="dados/mapa-ajustes.js"></script>
   <script src="js/util.js"></script>
   <script src="js/desenhos.js"></script>
   <script src="js/progresso.js"></script>
   <script src="js/ficha.js"></script>
+  <script src="js/mapa.js"></script>
   <script src="js/jogo.js"></script>
   <script src="js/explorar.js"></script>
   <script src="js/guia.js"></script>

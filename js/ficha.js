@@ -44,12 +44,34 @@ function tira(codigos) {
     el("button", { classe: "tira-item", onclick: () => abrirPais(c) }, bandeira(c, "", ""), paisPor(c).pais)));
 }
 
+function dadosDoPais(codigo) {
+  const g = window.GEO[codigo];
+  const dado = (nome, valor) => el("div", {}, el("dt", {}, nome), el("dd", {}, valor));
+  return el("dl", { classe: "dados" }, dado("Continente", paisPor(codigo).continente), dado("Capital", g.capital),
+    dado("População", numeroCurto(g.populacao)), dado("Área", `${g.area.toLocaleString("pt-BR")} km²`));
+}
+
+function vizinhos(codigo, aoClicar = abrirPais) {
+  const g = window.GEO[codigo];
+  if (!g.vizinhos.length && !g.outros) return el("p", { classe: "apoio" }, "Não tem fronteira terrestre com outro país.");
+  return el("div", { classe: "vizinhos" }, el("span", {}, "Vizinhos"),
+    g.vizinhos.map((c) => el("button", { onclick: () => aoClicar(c) }, paisPor(c).pais)),
+    (g.outros || []).map((nome) => el("em", {}, nome)));
+}
+
+function fontes(codigo) {
+  const lista = window.FONTES[codigo] || [];
+  return el("p", { classe: "fontes" }, "Fontes: ", lista.flatMap(([nome, url], i) =>
+    [i ? ", " : "", el("a", { href: url, target: "_blank", rel: "noopener" }, nome)]),
+    `. População: estimativa de ${window.GEO[codigo].ano}.`);
+}
+
 function ficha(codigo, abaInicial = 0) {
   const pais = paisPor(codigo);
   const h = window.HISTORIAS[codigo];
   const familias = familiasDe(codigo);
   const itens = h
-    ? [["História", el("p", {}, h.contexto)], ["A bandeira", el("p", {}, h.origem)], ["Símbolos", el("p", {}, h.simbolos)]]
+    ? [["História", el("p", {}, h.contexto)], ["A bandeira", [el("p", {}, h.origem), el("p", { classe: "apoio" }, `Tradição: ${h.familia}`)]], ["Símbolos", el("p", {}, h.simbolos)]]
     : [];
   if (familias.length) {
     itens.push(["Família", familias.flatMap((f) =>
@@ -59,10 +81,11 @@ function ficha(codigo, abaInicial = 0) {
     el("div", { classe: "ficha-visual" }, bandeira(codigo, "grande"), mapaDoPais(codigo)),
     el("div", { classe: "ficha-texto" },
       el("h2", {}, pais.pais),
-      el("p", { classe: "apoio" }, h ? `${pais.continente}, ${h.familia.toLowerCase()}` : pais.continente),
+      dadosDoPais(codigo),
       h && el("p", { classe: "sabia" }, el("strong", {}, "Você sabia? "), h.curiosidade),
-      !h && el("p", { classe: "sabia" }, "A história desta bandeira ainda não foi escrita."),
-      itens.length ? abas(itens, abaInicial === "familia" ? itens.length - 1 : abaInicial) : null));
+      !h && el("p", { classe: "sabia" }, "A história desta bandeira ainda não foi escrita. Só entram textos conferidos em fontes."),
+      itens.length ? abas(itens, abaInicial === "familia" ? itens.length - 1 : abaInicial) : null,
+      vizinhos(codigo), h && fontes(codigo)));
 }
 
 function fichaFamilia(f) {
@@ -78,5 +101,21 @@ function abrirJanela(conteudo) {
   janela.scrollTop = 0;
 }
 const abrirPais = (codigo) => abrirJanela(ficha(codigo));
+
+// Pergunta com o visual do jogo, no lugar do aviso do navegador. Devolve true ou false.
+function perguntar({ titulo, texto, sim, nao }) {
+  const caixa = $("pergunta-sair");
+  return new Promise((resolver) => {
+    const responder = (valor) => { caixa.onclose = null; caixa.close(); resolver(valor); };
+    caixa.replaceChildren(
+      el("h2", { id: "sair-titulo" }, titulo), el("p", {}, texto),
+      el("div", { classe: "pergunta-botoes" },
+        el("button", { classe: "botao", id: "ficar", onclick: () => responder(false) }, nao),
+        el("button", { classe: "botao claro", id: "sair", onclick: () => responder(true) }, sim)));
+    caixa.onclose = () => resolver(false); // Esc mantém a partida
+    caixa.onclick = (e) => { if (e.target === caixa) responder(false); };
+    caixa.showModal();
+  });
+}
 // Clicar fora da janela fecha.
 $("janela").onclick = (e) => { if (e.target === $("janela")) $("janela").close(); };

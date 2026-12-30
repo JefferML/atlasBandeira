@@ -1,11 +1,11 @@
 // Regras do jogo. Cada modo tem um multiplicador de pontos e um recorde próprio.
 const MODOS = {
-  opcoes: { nome: "Clássico", desc: "Uma bandeira, quatro países", peso: 1 },
-  digitar: { nome: "Digitar", desc: "Escreva o nome do país", peso: 2 },
-  completar: { nome: "Completar", desc: "Preencha as letras que faltam", peso: 1.5 },
-  distorcida: { nome: "Distorcida", desc: "Espelhada, desfocada ou com cores trocadas", peso: 2 },
-  vexilologia: { nome: "Vexilologia", desc: "Famílias, símbolos e termos", peso: 1.5 },
-  revisao: { nome: "Revisão", desc: "Só as bandeiras que você errou", peso: 0 }
+  opcoes: { nome: "Clássico", desc: "Quatro alternativas", peso: 1 },
+  digitar: { nome: "Digitar", desc: "Escreva o nome", peso: 2 },
+  completar: { nome: "Completar", desc: "Só as letras que faltam", peso: 1.5 },
+  distorcida: { nome: "Distorcida", desc: "Bandeira alterada", peso: 2 },
+  vexilologia: { nome: "Vexilologia", desc: "Famílias e termos", peso: 1.5 },
+  revisao: { nome: "Revisão", desc: "O que você errou", peso: 0 }
 };
 // Bandeiras que costumam ser confundidas: viram as alternativas erradas primeiro.
 const PARECIDAS = [
@@ -205,7 +205,7 @@ function responder(acertou, escolhido) {
   $("placar").replaceWith(placar());
   const daVez = atual;
   setTimeout(() => {
-    if (partida.atual === daVez && partida.travada && !$("jogo").hidden) mostrarResultado(acertou, escolhido);
+    if (partida.atual === daVez && partida.travada) mostrarResultado(acertou, escolhido);
   }, PAUSA);
 }
 
@@ -237,12 +237,16 @@ function mostrarResultado(acertou, escolhido) {
       ficha(atual.codigo, modo === "vexilologia" ? "familia" : 0));
   }
   $("jogo").replaceChildren(selo, corpo);
-  botao.focus({ preventScroll: true });
-  window.scrollTo(0, 0);
+  if (!$("jogo").hidden) {
+    botao.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }
+  atualizarLateral();
 }
 
 function fimDaFila() {
   partida.ativa = false;
+  atualizarLateral();
   const revisao = partida.modo === "revisao";
   $("jogo").replaceChildren(el("div", { classe: "vazio" },
     el("h1", {}, revisao ? "Nada para revisar" : `Você completou o modo ${MODOS[partida.modo].nome}`),

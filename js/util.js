@@ -48,3 +48,11 @@ function animar(no, classe) {
   void no.offsetWidth;
   no.classList.add(classe);
 }
+
+function numeroCurto(n) {
+  const f = (v, casas) => v.toLocaleString("pt-BR", { maximumFractionDigits: casas });
+  if (n >= 1e9) return `${f(n / 1e9, 2)} bilhão`.replace(/^([2-9].*)bilhão/, "$1bilhões");
+  if (n >= 1e6) return `${f(n / 1e6, n < 1e7 ? 1 : 0)} ${n < 2e6 ? "milhão" : "milhões"}`;
+  if (n >= 1e4) return `${f(n / 1e3, 0)} mil`;
+  return f(n, 0);
+}
