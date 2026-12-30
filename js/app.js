@@ -59,7 +59,7 @@ function atualizarLateral() {
   }));
 }
 
-// A mesma bandeira o dia inteiro, sorteada entre as que têm história.
+// A mesma bandeira o dia inteiro, sorteada entre todas.
 function bandeiraDoDia() {
   const hoje = new Date(), codigos = Object.keys(window.HISTORIAS).sort();
   const dia = Math.floor(Date.UTC(hoje.getFullYear(), hoje.getMonth(), hoje.getDate()) / 864e5);

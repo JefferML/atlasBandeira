@@ -8,7 +8,13 @@ window.FAMILIAS = [
       "sn",
       "ml",
       "gn",
-      "cm"
+      "cm",
+      "bj",
+      "bf",
+      "cg",
+      "gw",
+      "tg",
+      "st"
     ],
     "marca": "Verde, amarelo e vermelho",
     "licao": "A Etiópia derrotou a Itália em Adwa, em 1896, e virou símbolo de soberania africana. Quando Gana se tornou independente, em 1957, adotou essas cores, e o gesto se espalhou pelo continente nas independências seguintes. Há também uma segunda linhagem: vermelho, preto e verde, ligada ao movimento de Marcus Garvey, presente no Quênia."
@@ -64,10 +70,13 @@ window.FAMILIAS = [
       "sd",
       "kw",
       "ae",
-      "sy"
+      "sy",
+      "eg",
+      "iq",
+      "ye"
     ],
     "marca": "Vermelho, preto, branco e verde",
-    "licao": "As cores são associadas a dinastias e períodos da história árabe e foram reunidas na bandeira da Revolta Árabe de 1916, contra o Império Otomano. Dela descendem as bandeiras da Jordânia e da Palestina, quase iguais: a jordaniana tem uma estrela de sete pontas. A Síria trocou de bandeira em 2025: a atual tem verde no topo e três estrelas vermelhas."
+    "licao": "As cores são associadas a dinastias e períodos da história árabe e foram reunidas na bandeira da Revolta Árabe de 1916, contra o Império Otomano. Dela descendem as bandeiras da Jordânia e da Palestina, quase iguais: a jordaniana tem uma estrela de sete pontas. A Síria trocou de bandeira em 2025: a atual tem verde no topo e três estrelas vermelhas. Egito, Iraque e Iêmen seguem uma variação: vermelho, branco e preto, da revolução egípcia de 1952."
   },
   {
     "nome": "Crescente e estrela",
@@ -76,7 +85,14 @@ window.FAMILIAS = [
       "pk",
       "dz",
       "tn",
-      "my"
+      "my",
+      "az",
+      "uz",
+      "tm",
+      "mr",
+      "km",
+      "ly",
+      "sg"
     ],
     "marca": "Lua crescente com estrela",
     "licao": "O símbolo é antigo na região do Mediterrâneo e ganhou força como marca do Império Otomano. Depois passou a ser lido por muitos como sinal do Islã, embora a religião não tenha símbolo oficial."
@@ -136,5 +152,42 @@ window.FAMILIAS = [
     ],
     "marca": "Influência dos Estados Unidos",
     "licao": "A bandeira americana serviu de base para outras. A Libéria, fundada por negros livres vindos dos Estados Unidos, usa 11 listras e uma estrela. A Malásia tem 14 listras, com crescente e estrela. O Chile adotou o cantão azul com uma estrela só."
+  },
+  {
+    "nome": "Mapas disfarçados",
+    "paises": [
+      "nr",
+      "vu",
+      "tv",
+      "gm",
+      "mh",
+      "ba",
+      "er",
+      "cy"
+    ],
+    "marca": "O desenho mostra o território",
+    "licao": "Algumas bandeiras são mapas. Nauru é uma estrela logo abaixo do equador. O Y de Vanuatu é o arquipélago. As estrelas de Tuvalu ficam na posição das ilhas. A Gâmbia mostra o rio entre as duas margens. Chipre é a única desta lista com o contorno exato."
+  },
+  {
+    "nome": "Discos: sol ou lua",
+    "paises": [
+      "jp",
+      "bd",
+      "pw",
+      "la",
+      "ne"
+    ],
+    "marca": "Um círculo como figura principal",
+    "licao": "O círculo parece sempre o sol, mas nem sempre é. No Japão, em Bangladesh e no Níger é o sol. Em Palau e no Laos é a lua cheia. Para decorar: os dois da lua ficam sobre azul."
+  },
+  {
+    "nome": "Golfo Pérsico",
+    "paises": [
+      "bh",
+      "qa",
+      "om"
+    ],
+    "marca": "Vermelho e branco do golfo",
+    "licao": "Os emirados do golfo usavam bandeiras vermelhas. No século XIX os britânicos pediram uma parte branca, para reconhecer os aliados. Para decorar: Bahrein tem cinco pontas e é vermelho, e o Catar tem nove e é bordô."
   }
 ];

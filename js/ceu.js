@@ -36,5 +36,6 @@ function ceuDoBrasil() {
     p.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); p.onclick(); } };
   });
   mostrar("Cru");
-  return el("div", { classe: "ceu" }, el("p", { classe: "apoio" }, "Toque em uma estrela ou escolha uma constelação."), globo, legenda, botoes);
+  return el("div", { classe: "ceu" }, globo,
+    el("div", {}, el("p", { classe: "apoio" }, "Toque em uma estrela ou escolha uma constelação."), legenda, botoes));
 }

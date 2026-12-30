@@ -61,5 +61,19 @@ window.PERGUNTAS = [
   ["Por que o céu da bandeira do Brasil parece espelhado?", "É visto de fora da esfera celeste", ["Foi um erro de impressão", "Mostra o céu do hemisfério norte", "Reflete o céu no mar"], "A lei manda desenhar como se o observador estivesse além das estrelas."],
   ["Que constelação fica no centro do globo do Brasil?", "Cruzeiro do Sul", ["Escorpião", "Cão Maior", "Virgem"], "Ela cruzava o meridiano do Rio naquele instante."],
   ["O Sol da bandeira argentina copia o desenho de:", "Uma moeda de 1813", ["Um templo inca", "Um selo espanhol", "Um relógio de Buenos Aires"], "A primeira moeda do país trazia o sol com 32 raios."],
-  ["Quem viu a bandeira da África do Sul por fax antes de aprová-la?", "Nelson Mandela", ["Desmond Tutu", "Frederik de Klerk", "Steve Biko"], "Foi em 15 de março de 1994."]
+  ["Quem viu a bandeira da África do Sul por fax antes de aprová-la?", "Nelson Mandela", ["Desmond Tutu", "Frederik de Klerk", "Steve Biko"], "Foi em 15 de março de 1994."],
+  ["Qual bandeira nacional não é um retângulo?", "Nepal", ["Butão", "Suíça", "Vaticano"], "São duas flâmulas unidas. Suíça e Vaticano são quadradas."],
+  ["O que significam os quatro sinais pretos da bandeira da Coreia do Sul?", "Céu, terra, água e fogo", ["Norte, sul, leste e oeste", "As quatro estações", "Quatro reis antigos"], "São trigramas do I Ching, o Livro das Mutações."],
+  ["Que país mostra um fuzil moderno na bandeira?", "Moçambique", ["Angola", "Quênia", "Zimbábue"], "Ele cruza com uma enxada, sobre um livro aberto."],
+  ["Na bandeira de Palau, o disco amarelo é:", "A lua cheia", ["O sol", "Uma moeda", "Uma ilha vista de cima"], "É na lua cheia que se pesca e se festeja."],
+  ["Quem desenhou a bandeira da Papua-Nova Guiné?", "Uma estudante de 15 anos", ["Um almirante britânico", "Um artista australiano", "Uma comissão do parlamento"], "Susan Karike a fez numa folha de caderno, em 1971."],
+  ["O que acontece com a bandeira das Filipinas em tempo de guerra?", "É hasteada de cabeça para baixo", ["Ganha uma faixa preta", "Perde o sol", "Fica a meio mastro"], "O vermelho, da coragem, vai para cima."],
+  ["Quantas pontas tem a serra branca do Bahrein?", "Cinco", ["Sete", "Oito", "Nove"], "Nove é o Catar. As cinco são os pilares do islã."],
+  ["Que construção aparece na bandeira do Camboja?", "Angkor Wat", ["Borobudur", "A Grande Mesquita", "O Palácio Real"], "É um templo do século XII."],
+  ["Por que o disco de Bangladesh não fica bem no meio?", "Para parecer central ao vento", ["Por erro de fábrica", "Para lembrar o mapa", "Para deixar espaço ao brasão"], "O pano dobra e encurta do lado solto."],
+  ["O Y amarelo da bandeira de Vanuatu é:", "O formato do arquipélago", ["A inicial do país", "Um estilingue", "Dois rios"], "As ilhas formam essa letra no mapa."],
+  ["Que bandeira foi toda de uma cor só até 2011?", "Líbia", ["Marrocos", "Iêmen", "Argélia"], "Era verde, imposta por Kadafi em 1977."],
+  ["O dragão da bandeira do Butão representa:", "O trovão", ["O fogo", "O imperador da China", "Um rio"], "É o Druk, dragão do trovão. O país se chama Druk Yul."],
+  ["Qual destas bandeiras tem o leão do último rei de Kandy?", "Sri Lanka", ["Camboja", "Tailândia", "Mianmar"], "O estandarte ficou em Londres depois de 1815."],
+  ["O que as 12 pontas da estrela de Nauru representam?", "As tribos originais", ["Os meses", "As ilhas", "Os apóstolos"], "A linha amarela é o equador."]
 ];

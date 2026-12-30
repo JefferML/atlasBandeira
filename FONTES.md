@@ -9,6 +9,11 @@ Cada ficha do jogo mostra as páginas usadas naquele país. A lista completa fic
 - **Céu da bandeira do Brasil:** Lei 5.700/1971, atualizada pela Lei 8.421/1992.
 - **Autores, lendas e curiosidades:** pontos escolhidos foram conferidos em sites de governos e parlamentos, Wikipedia, Flag Institute e Flags of the World.
 
+## Conferência automática
+
+- Cada ponto da bandeira por partes foi testado: se o texto fala em "faixa verde", o ponto precisa cair sobre verde. Os que ficam sobre brasões e linhas finas foram vistos um a um.
+- A fronteira precisa aparecer nos dois países. Se só um lado cita, o teste acusa.
+
 ## Limites
 
 - Nem toda frase tem uma página própria na lista. Alguns nomes, anos e detalhes vêm de conhecimento geral. Se for citar um dado em trabalho, confira antes na fonte da ficha.

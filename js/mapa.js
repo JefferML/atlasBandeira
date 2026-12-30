@@ -1,5 +1,6 @@
-// Mapa-múndi da tela inicial: arrastar, aproximar e clicar em qualquer país.
-const Mapa = (() => {
+// Mapa-múndi: arrastar, aproximar com a roda do mouse e clicar em qualquer país.
+// Há dois: o da tela inicial (completo) e o dos modos de jogo, sem nomes nem busca.
+function criarMapa({ completo, aoEscolher }) {
   const MUNDO = { x: 40, y: 22, l: 1390, a: 572 };
   const REGIOES = {
     "Mundo": MUNDO,
@@ -9,8 +10,8 @@ const Mapa = (() => {
     "Ásia": { x: 810, y: 80, l: 520, a: 340 },
     "Oceania": { x: 1140, y: 290, l: 310, a: 270 }
   };
-  let raiz, tela, camada, dica, painel, vista = { ...MUNDO }, escolhido = null, regiao = "Mundo", animacao = 0;
-  const formas = new Map(); // código -> { contorno, ponto }
+  let raiz, tela, camada, dica, aviso, vista = { ...MUNDO }, escolhido = null, regiao = "Mundo", animacao = 0;
+  const formas = new Map(); // código -> { contorno, ponto, caixa }
 
   const proporcao = () => (tela.clientWidth || 800) / (tela.clientHeight || 400);
 
@@ -52,46 +53,34 @@ const Mapa = (() => {
   });
 
   function pintar() {
+    if (!completo) return;
     const certos = new Set(Progresso.acertados()), revisar = new Set(Progresso.pendentes());
-    for (const [codigo, { contorno, ponto }] of formas) {
-      const estado = revisar.has(codigo) ? "revisar" : certos.has(codigo) ? "certo" : "";
-      const classe = `terra-pais ${estado} ${codigo === escolhido ? "escolhido" : ""}`;
-      contorno?.setAttribute("class", classe);
-      ponto?.setAttribute("class", `${classe} ponto`);
+    for (const codigo of formas.keys()) {
+      marcar(codigo, `${revisar.has(codigo) ? "revisar" : certos.has(codigo) ? "certo" : ""} ${codigo === escolhido ? "escolhido" : ""}`);
     }
+  }
+
+  function marcar(codigo, classe) {
+    const { contorno, ponto } = formas.get(codigo);
+    contorno?.setAttribute("class", `terra-pais ${classe}`);
+    ponto?.setAttribute("class", `terra-pais ${classe} ponto`);
+    if (classe.trim() && contorno) camada.append(contorno); // por cima, para a borda não ficar coberta
   }
 
   function escolher(codigo, mover) {
     escolhido = codigo;
     pintar();
-    painel.hidden = !codigo;
     dica.hidden = true;
-    if (!codigo) return painel.replaceChildren();
-    painel.replaceChildren(resumo(codigo));
-    painel.scrollTop = 0;
-    // O contorno escolhido vai para o fim, para a borda não ficar coberta.
-    const { contorno } = formas.get(codigo);
-    if (contorno) camada.append(contorno);
-    const porCima = getComputedStyle(painel).position === "absolute";
-    if (mover) {
-      const { x, y, l } = enquadrar(codigo), largura = Math.max(l * 3.4, 150), altura = largura / proporcao();
-      // No computador o painel cobre a direita: o país fica no centro do que sobra.
-      const coberto = porCima ? painel.offsetWidth / tela.clientWidth : 0;
-      irPara({ x: x - (largura * (1 - coberto)) / 2, y: y - altura / 2, l: largura, a: altura });
-    } else if (!porCima && !$("inicio").hidden) {
-      painel.scrollIntoView({ block: "nearest", behavior: "smooth" });
-    }
+    aviso.textContent = codigo ? paisPor(codigo).pais : "Clique em um país";
+    if (!codigo) return;
+    if (mover) mostrar(codigo);
+    aoEscolher(codigo);
   }
 
-  function resumo(codigo) {
-    const pais = paisPor(codigo), h = window.HISTORIAS[codigo];
-    return el("div", { classe: "resumo" },
-      el("button", { classe: "fechar", "aria-label": "Fechar", onclick: () => escolher(null) }, svg(ICONES.errado)),
-      el("div", { classe: "resumo-topo" }, bandeira(codigo), el("h2", {}, pais.pais)), dadosDoPais(codigo),
-      h && el("p", { classe: "sabia" }, h.curiosidade),
-      h && el("h3", {}, "Saiba mais"), h && gavetas(assuntos(codigo)),
-      vizinhos(codigo, (c) => escolher(c, true)),
-      el("button", { classe: "botao", onclick: () => abrirPais(codigo) }, "Ver ficha completa"));
+  // Leva a vista até o país. Com folga maior, aparecem mais vizinhos.
+  function mostrar(codigo, folga = 3.4, minimo = 150) {
+    const { x, y, l } = enquadrar(codigo), largura = Math.max(l * folga, minimo), altura = largura / proporcao();
+    irPara({ x: x - largura / 2, y: y - altura / 2, l: largura, a: altura });
   }
 
   function montar() {
@@ -101,7 +90,7 @@ const Mapa = (() => {
     fundo.setAttribute("class", "terra-fundo");
     const pontos = document.createElementNS("http://www.w3.org/2000/svg", "g");
     for (const { codigo } of window.PAISES) {
-      const m = window.MAPA.paises[codigo], caixa = enquadrar(codigo), forma = {};
+      const m = window.MAPA.paises[codigo], caixa = enquadrar(codigo), forma = { caixa };
       if (m.d) {
         forma.contorno = document.createElementNS("http://www.w3.org/2000/svg", "path");
         forma.contorno.setAttribute("d", m.d);
@@ -120,19 +109,19 @@ const Mapa = (() => {
     tela = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     tela.setAttribute("class", "mundo");
     tela.setAttribute("role", "img");
-    tela.setAttribute("aria-label", "Mapa-múndi. Use a busca para escolher um país pelo teclado.");
+    tela.setAttribute("aria-label", completo ? "Mapa-múndi. Use a busca para escolher um país pelo teclado." : "Mapa-múndi sem nomes");
     tela.append(fundo, camada, pontos);
     dica = el("div", { classe: "dica", hidden: true });
-    painel = el("div", { classe: "painel", "aria-live": "polite", hidden: true });
-    raiz = el("div", { classe: "atlas" }, barra(),
-      el("div", { classe: "atlas-meio" },
+    aviso = el("p", { classe: "aviso" });
+    raiz = el("div", { classe: "atlas" }, completo && barra(),
         el("div", { classe: "quadro" }, tela, dica,
           el("div", { classe: "zoom" },
             el("button", { "aria-label": "Aproximar", onclick: () => aproximar(0.55) }, "+"),
             el("button", { "aria-label": "Afastar", onclick: () => aproximar(1.8) }, "−")),
-          el("p", { classe: "aviso" }, "Escolha um país"),
-          el("ul", { classe: "legenda" }, el("li", { classe: "certo" }, "Acertou"), el("li", { classe: "revisar" }, "Para revisar"), el("li", {}, "Ainda não"))),
-        painel));
+          completo && aviso,
+          completo
+            ? el("ul", { classe: "legenda" }, el("li", { classe: "certo" }, "Acertou"), el("li", { classe: "revisar" }, "Para revisar"), el("li", {}, "Ainda não"))
+            : el("p", { classe: "legenda" }, "Use a roda do mouse ou a pinça para aproximar. Onde há países muito juntos, o primeiro clique aproxima.")));
     ouvir();
   }
 
@@ -156,6 +145,16 @@ const Mapa = (() => {
     escolher(null);
     raiz.querySelectorAll("#regioes button").forEach((b) => b.setAttribute("aria-pressed", String(b.textContent === nome)));
     irPara(REGIOES[nome]);
+  }
+
+  // Há outro país pequeno a poucos pixels do clique? No jogo, é melhor aproximar do que contar um erro injusto.
+  function apertado(e, codigo) {
+    const r = tela.getBoundingClientRect(), pixel = r.width / vista.l;
+    if (vista.l < 60) return false;
+    return [...formas].some(([outro, { caixa: { x, y, l } }]) => {
+      if (outro === codigo || l * pixel > 16) return false;
+      return Math.hypot((x - vista.x) * pixel - (e.clientX - r.left), (y - vista.y) * pixel - (e.clientY - r.top)) < 16;
+    });
   }
 
   function ouvir() {
@@ -186,7 +185,7 @@ const Mapa = (() => {
           aplicar(encaixar({ ...vista, x: vista.x - dx * u, y: vista.y - dy * u }));
         }
       }
-      const codigo = e.pointerType === "mouse" && !dedos.size && tela.contains(e.target) ? e.target.dataset?.codigo : null;
+      const codigo = completo && e.pointerType === "mouse" && !dedos.size && tela.contains(e.target) ? e.target.dataset?.codigo : null;
       dica.hidden = !codigo;
       if (codigo) {
         const r = tela.getBoundingClientRect();
@@ -198,13 +197,19 @@ const Mapa = (() => {
     for (const fim of ["pointerup", "pointercancel"]) window.addEventListener(fim, (e) => { dedos.delete(e.pointerId); distancia = 0; });
     tela.addEventListener("click", (e) => {
       if (andou > 6) return; // foi um arrasto, não um clique
-      if (e.target.dataset.codigo) escolher(e.target.dataset.codigo);
+      const codigo = e.target.dataset.codigo;
+      if (!codigo) return;
+      if (!completo && apertado(e, codigo)) return aproximar(0.3, ...noMapa(e));
+      escolher(codigo);
     });
-    // Com Ctrl, para a roda do mouse continuar rolando a página normalmente.
+    // A roda aproxima no ponto do cursor. Com o mundo inteiro à vista, rolar para trás move a página.
     tela.addEventListener("wheel", (e) => {
-      if (!e.ctrlKey) return;
+      const afasta = e.deltaY > 0;
+      if (afasta && vista.l >= encaixar(MUNDO).l - 1) return;
       e.preventDefault();
-      const [x, y] = noMapa(e), f = e.deltaY > 0 ? 1.2 : 0.83;
+      cancelAnimationFrame(animacao);
+      const [x, y] = noMapa(e), passo = Math.min(Math.abs(e.deltaY) * (e.deltaMode ? 33 : 1), 120) / 120;
+      const f = afasta ? 1 + 0.25 * passo : 1 / (1 + 0.25 * passo);
       aplicar(encaixar({ x: x - (x - vista.x) * f, y: y - (y - vista.y) * f, l: vista.l * f, a: vista.a * f }));
     }, { passive: false });
     new ResizeObserver(() => { if (tela.clientWidth) aplicar(encaixar(regiao === "Mundo" && !tela.classList.contains("perto") ? MUNDO : vista)); }).observe(tela);
@@ -212,10 +217,18 @@ const Mapa = (() => {
 
   return {
     elemento() {
-      if (!raiz) { montar(); escolher(null); }
+      if (!raiz) { montar(); if (completo) escolher(null); }
       pintar();
       return raiz;
     },
-    focar, escolher
+    // Usado entre uma pergunta e outra: tira as marcas e volta ao mundo inteiro.
+    limpar() {
+      for (const codigo of formas.keys()) marcar(codigo, "");
+      cancelAnimationFrame(animacao);
+      aplicar(encaixar(MUNDO));
+    },
+    focar, escolher, marcar, mostrar
   };
-})();
+}
+const Mapa = criarMapa({ completo: true, aoEscolher: (codigo) => abrirPais(codigo) });
+const MapaDoJogo = criarMapa({ completo: false, aoEscolher: (codigo) => apontar(codigo) });

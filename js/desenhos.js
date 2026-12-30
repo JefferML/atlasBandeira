@@ -5,6 +5,8 @@ const ICONES = {
   digitar: traco("M3 7h18v10H3zM7 11h.01M11 11h.01M15 11h.01M8 14h8"),
   completar: traco("M3 18h4M10 18h4M17 18h4M5 13l0-6M12 13V7h3"),
   distorcida: traco("M12 3v18M9 7L3 17h6zM15 7l6 10h-6z"),
+  localizar: traco("M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.800-7 11-7 11zM12 7.500a2.500 2.500 0 1 1 0 5 2.500 2.500 0 0 1 0-5z"),
+  apontado: traco("M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM10 9.500a2 2 0 1 1 2.500 2c-.4.200-.5.500-.5 1M12 15h.01"),
   vexilologia: traco("M5 21V4M5 5c5-3 8 3 14 0v9c-6 3-9-3-14 0"),
   revisao: traco("M4 12a8 8 0 1 0 3-6.2M4 4v5h5"),
   certo: traco("M5 13l5 5L19 7"),

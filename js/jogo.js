@@ -4,6 +4,8 @@ const MODOS = {
   digitar: { nome: "Digitar", desc: "Escreva o nome", peso: 2 },
   completar: { nome: "Completar", desc: "Só as letras que faltam", peso: 1.5 },
   distorcida: { nome: "Distorcida", desc: "Bandeira alterada", peso: 2 },
+  localizar: { nome: "Onde fica", desc: "Clique no país", peso: 2 },
+  apontado: { nome: "Que país é", desc: "Nome e bandeira", peso: 3 },
   vexilologia: { nome: "Vexilologia", desc: "Famílias e termos", peso: 1.5 },
   revisao: { nome: "Revisão", desc: "O que você errou", peso: 0 }
 };
@@ -73,6 +75,7 @@ function proxima() {
   partida.atual = partida.fila.shift();
   if (!partida.atual) return fimDaFila();
   const { atual, modo } = partida;
+  if (modo === "localizar" || modo === "apontado") return perguntaNoMapa();
   const nomeModo = el("h1", { classe: "titulo-modo" }, MODOS[modo].nome);
   const palco = el("div", { classe: "palco" });
   let pergunta = "De que país é esta bandeira?";
@@ -115,9 +118,53 @@ function proxima() {
   if (seguinte?.codigo) new Image().src = urlBandeira(seguinte.codigo); // adianta a próxima imagem
 }
 
+// Os dois modos de mapa: clicar no país pedido ou dizer qual é o que está em verde.
+function perguntaNoMapa() {
+  const { atual, modo } = partida;
+  const pedido = modo === "localizar"
+    ? el("div", { classe: "pedido" }, bandeira(atual.codigo), el("h2", { id: "pergunta" }, `Ache no mapa: ${atual.pais}`))
+    : el("div", { classe: "pedido escrever" }, el("h2", { id: "pergunta" }, "Que país está em verde?"), nomeEBandeira());
+  $("jogo").replaceChildren(
+    el("div", { classe: "jogo-topo" }, el("h1", { classe: "titulo-modo" }, MODOS[modo].nome), placar()),
+    el("div", { classe: "rodada-mapa" }, pedido, MapaDoJogo.elemento()));
+  MapaDoJogo.limpar();
+  if (modo === "apontado") {
+    MapaDoJogo.marcar(atual.codigo, "certo");
+    MapaDoJogo.mostrar(atual.codigo, 5, 140);
+    $("texto").focus({ preventScroll: true });
+  }
+}
+
+// Clique no mapa do modo Onde fica.
+function apontar(codigo) {
+  const { atual, modo } = partida;
+  if (modo !== "localizar" || partida.travada || !atual) return;
+  const acertou = codigo === atual.codigo;
+  MapaDoJogo.marcar(atual.codigo, "certo");
+  if (!acertou) {
+    MapaDoJogo.marcar(codigo, "errado");
+    MapaDoJogo.mostrar(atual.codigo, 5, 230);
+  }
+  responder(acertou, paisPor(codigo));
+}
+
+// Primeiro o nome. Se acertar, vem a segunda etapa: achar a bandeira.
+function nomeEBandeira() {
+  const { atual } = partida, caixa = el("div", { classe: "etapas" });
+  const forma = campoDeTexto((certo, escolhido) => {
+    if (!certo) return responder(false, escolhido);
+    $("pergunta").textContent = `${atual.pais}! E qual é a bandeira?`;
+    caixa.replaceChildren(botoesDeOpcao(alternativas(atual).map((p) => ({ imagem: p.codigo, certa: p === atual, pais: p }))));
+    caixa.firstChild.classList.add("so-bandeiras");
+    caixa.querySelector("button").focus({ preventScroll: true });
+  });
+  caixa.append(forma);
+  return caixa;
+}
+
 function botoesDeOpcao(opcoes) {
   const botoes = opcoes.map((op, i) =>
-    el("button", { classe: "opcao", onclick: () => escolher(i) }, el("kbd", {}, String(i + 1)), el("span", {}, op.texto)));
+    el("button", { classe: "opcao", onclick: () => escolher(i) }, el("kbd", {}, String(i + 1)), op.imagem ? bandeira(op.imagem, "", `Bandeira ${i + 1}`) : el("span", {}, op.texto)));
   function escolher(i) {
     if (partida.travada) return;
     botoes.forEach((b, j) => {
@@ -130,21 +177,21 @@ function botoesDeOpcao(opcoes) {
   return el("div", { classe: "opcoes", id: "opcoes" }, botoes);
 }
 
-function conferirTexto(texto, caixa) {
+function conferirTexto(texto, caixa, aoConferir = responder) {
   if (partida.travada) return;
   const dado = normalizar(texto);
   const { atual } = partida;
   const certo = [atual.pais, ...(APELIDOS[atual.codigo] || [])].map(normalizar).includes(dado);
   caixa.classList.add(certo ? "certa" : "errada");
-  responder(certo, window.PAISES.find((p) => normalizar(p.pais) === dado));
+  aoConferir(certo, window.PAISES.find((p) => normalizar(p.pais) === dado));
 }
 
-function campoDeTexto() {
+function campoDeTexto(aoConferir) {
   const campo = el("input", { id: "texto", autocomplete: "off", placeholder: "Nome do país", maxLength: 60, "aria-label": "Nome do país" });
   const forma = el("form", { classe: "escrita", id: "resposta" }, campo, el("button", { classe: "botao" }, "Responder"));
   forma.onsubmit = (e) => {
     e.preventDefault();
-    if (campo.value.trim()) conferirTexto(campo.value, forma);
+    if (campo.value.trim()) conferirTexto(campo.value, forma, aoConferir);
   };
   return forma;
 }
@@ -206,7 +253,7 @@ function responder(acertou, escolhido) {
   const daVez = atual;
   setTimeout(() => {
     if (partida.atual === daVez && partida.travada) mostrarResultado(acertou, escolhido);
-  }, PAUSA);
+  }, modo === "localizar" && !acertou ? 1700 : PAUSA); // no mapa, sobra tempo de ver onde era
 }
 
 function mostrarResultado(acertou, escolhido) {
@@ -233,7 +280,7 @@ function mostrarResultado(acertou, escolhido) {
     corpo = el("div", {},
       comparar && el("div", { classe: "comparacao" },
         el("figure", {}, bandeira(atual.codigo), el("figcaption", {}, `Era ${atual.pais}`)),
-        el("figure", {}, bandeira(escolhido.codigo), el("figcaption", {}, `Você marcou ${escolhido.pais}`))),
+        el("figure", {}, bandeira(escolhido.codigo), el("figcaption", {}, `${modo === "localizar" ? "Você clicou em" : "Você respondeu"} ${escolhido.pais}`))),
       ficha(atual.codigo, modo === "vexilologia" ? "familia" : 0));
   }
   $("jogo").replaceChildren(selo, corpo);

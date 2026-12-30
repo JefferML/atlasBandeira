@@ -1,5 +1,14 @@
 # Histórico de versões
 
+## Versão 7
+- Textos de África, Ásia e Oceania: agora os 196 países têm história e curiosidades.
+- Bandeira por partes: 733 pontos clicáveis explicam cor, estrela, brasão e forma.
+- Ficha nova, grande, no lugar do painel estreito do mapa. Um assunto por vez, sem rolagem lateral.
+- Zoom com a roda do mouse.
+- Modos novos: Onde fica e Que país é.
+- Três famílias novas e 14 perguntas de vexilologia.
+- README refeito, com animação e imagens.
+
 ## Versão 6
 - 318 curiosidades novas, em todos os 88 países com texto.
 - Mapa das 27 estrelas da bandeira do Brasil, com estado e constelação.

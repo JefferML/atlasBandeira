@@ -39,25 +39,49 @@ function abas(itens, inicial = 0) {
   return el("div", { classe: "abas" }, el("div", { classe: "aba-lista", role: "tablist" }, botoes), painel);
 }
 
-// Lista de assuntos que abrem um por vez.
-function gavetas(itens) {
-  const lista = itens.map(([titulo, conteudo]) => el("details", {}, el("summary", {}, titulo), conteudo));
-  lista.forEach((d) => { d.ontoggle = () => { if (d.open) lista.forEach((o) => { if (o !== d) o.open = false; }); }; });
-  return el("div", { classe: "gavetas" }, lista);
+// Bandeira com pontos numerados: tocar em um explica aquela parte.
+function anatomia(codigo) {
+  const partes = window.PARTES[codigo];
+  let atual = -1;
+  const texto = el("div", { classe: "parte-texto", "aria-live": "polite" });
+  const botao = (classe, conteudo, i) => el("button", { classe, "aria-label": partes[i][2], title: partes[i][2], onclick: () => mostrar(i === atual ? -1 : i) }, conteudo);
+  const pontos = partes.map(([x, y], i) => {
+    const p = botao("ponto-parte", String(i + 1), i);
+    p.style.left = `${x}%`;
+    p.style.top = `${y}%`;
+    return p;
+  });
+  const nomes = partes.map(([, , nome], i) => botao("nome-parte", [el("b", {}, String(i + 1)), nome], i));
+  function mostrar(i) {
+    atual = i;
+    [pontos, nomes].forEach((lista) => lista.forEach((b, j) => b.setAttribute("aria-pressed", String(j === i))));
+    texto.replaceChildren(...(i < 0
+      ? [el("h3", {}, "O conjunto"), el("p", {}, window.HISTORIAS[codigo].simbolos)]
+      : [el("h3", {}, partes[i][2]), el("p", {}, partes[i][3])]));
+  }
+  mostrar(-1);
+  const pano = el("div", { classe: "anatomia-pano", style: `--proporcao:${window.PROPORCAO[codigo]}` }, bandeira(codigo, "grande"), pontos);
+  return el("div", { classe: "anatomia" }, el("div", { classe: "anatomia-palco" }, pano),
+    texto, el("div", { classe: "nomes-partes" }, nomes));
 }
 
-// Tudo o que o jogo sabe sobre o país, para o painel do mapa.
-function assuntos(codigo) {
-  const h = window.HISTORIAS[codigo], texto = (t) => el("p", {}, t);
-  return [
-    codigo === "br" && ["O céu, estrela por estrela", ceuDoBrasil()],
-    ["A história do país", texto(h.contexto)], ["Como a bandeira nasceu", texto(h.origem)], ["O que cada parte significa", texto(h.simbolos)],
-    ...h.detalhes.map(([titulo, t]) => [titulo, texto(t)])
-  ].filter(Boolean);
+// Títulos à vista e um texto por vez, com botão para seguir ao próximo.
+function leitor(itens) {
+  let atual = 0;
+  const texto = el("div", { classe: "leitor-texto", "aria-live": "polite" });
+  const conta = el("span", { classe: "apoio" });
+  const botoes = itens.map(([titulo], i) => el("button", { classe: "assunto", onclick: () => abrir(i) }, titulo));
+  function abrir(i) {
+    atual = (i + itens.length) % itens.length;
+    botoes.forEach((b, j) => b.setAttribute("aria-pressed", String(j === atual)));
+    texto.replaceChildren(el("h3", {}, itens[atual][0]), el("p", {}, itens[atual][1]));
+    conta.textContent = `${atual + 1} de ${itens.length}`;
+  }
+  abrir(0);
+  return el("div", { classe: "leitor" }, texto,
+    el("div", { classe: "leitor-passos" }, conta, el("button", { classe: "botao claro pequeno", onclick: () => abrir(atual + 1) }, "Próxima curiosidade")),
+    el("div", { classe: "assuntos" }, botoes));
 }
-
-const detalhes = (codigo) => el("div", { classe: "detalhes" },
-  window.HISTORIAS[codigo].detalhes.map(([titulo, texto]) => el("section", {}, el("h3", {}, titulo), el("p", {}, texto))));
 
 function tira(codigos) {
   return el("div", { classe: "tira" }, codigos.map((c) =>
@@ -80,33 +104,28 @@ function vizinhos(codigo, aoClicar = abrirPais) {
 }
 
 function fontes(codigo) {
-  const lista = window.FONTES[codigo] || [];
-  return el("p", { classe: "fontes" }, "Fontes: ", lista.flatMap(([nome, url], i) =>
-    [i ? ", " : "", el("a", { href: url, target: "_blank", rel: "noopener" }, nome)]),
-    `. População: estimativa de ${window.GEO[codigo].ano}.`);
+  return el("div", {}, el("p", {}, "Páginas usadas para conferir os textos deste país:"),
+    el("ul", { classe: "fontes" }, window.FONTES[codigo].map(([nome, url]) =>
+      el("li", {}, el("a", { href: url, target: "_blank", rel: "noopener" }, nome)))),
+    el("p", { classe: "apoio" }, `A população é uma estimativa de ${window.GEO[codigo].ano}.`));
 }
 
+// A ficha cabe na tela: bandeira por partes de um lado e um assunto por vez do outro.
 function ficha(codigo, abaInicial = 0) {
-  const pais = paisPor(codigo);
-  const h = window.HISTORIAS[codigo];
-  const familias = familiasDe(codigo);
-  const itens = h
-    ? [["História", el("p", {}, h.contexto)], ["A bandeira", [el("p", {}, h.origem), el("p", { classe: "apoio" }, `Tradição: ${h.familia}`)]], ["Símbolos", el("p", {}, h.simbolos)], ["Mais a fundo", detalhes(codigo)]]
-    : [];
-  if (codigo === "br") itens.push(["O céu", ceuDoBrasil()]);
-  if (familias.length) {
-    itens.push(["Família", familias.flatMap((f) =>
-      [el("h3", {}, `${f.nome}: ${f.marca.toLowerCase()}`), el("p", {}, f.licao), tira(f.paises)])]);
-  }
+  const h = window.HISTORIAS[codigo], familias = familiasDe(codigo);
+  const itens = [
+    ["História", [el("h3", {}, "O país"), el("p", {}, h.contexto), el("h3", {}, "A bandeira"), el("p", {}, h.origem)]],
+    ["Curiosidades", leitor([["Você sabia?", h.curiosidade], ...h.detalhes])],
+    codigo === "br" && ["O céu", ceuDoBrasil()],
+    ["No mapa", [mapaDoPais(codigo), vizinhos(codigo)]],
+    familias.length && ["Família", familias.flatMap((f) =>
+      [el("h3", {}, `${f.nome}: ${f.marca[0].toLowerCase()}${f.marca.slice(1)}`), el("p", {}, f.licao), tira(f.paises)])],
+    ["Fontes", fontes(codigo)]
+  ].filter(Boolean);
+  const inicial = abaInicial === "familia" ? itens.findIndex(([nome]) => nome === "Família") : abaInicial;
   return el("article", { classe: "ficha" },
-    el("div", { classe: "ficha-visual" }, bandeira(codigo, "grande"), mapaDoPais(codigo)),
-    el("div", { classe: "ficha-texto" },
-      el("h2", {}, pais.pais),
-      dadosDoPais(codigo),
-      h && el("p", { classe: "sabia" }, el("strong", {}, "Você sabia? "), h.curiosidade),
-      !h && el("p", { classe: "sabia" }, "A história desta bandeira ainda não foi escrita. Só entram textos conferidos em fontes."),
-      itens.length ? abas(itens, abaInicial === "familia" ? itens.length - 1 : abaInicial) : null,
-      vizinhos(codigo), h && fontes(codigo)));
+    el("header", { classe: "ficha-topo" }, el("h2", {}, paisPor(codigo).pais), dadosDoPais(codigo)),
+    anatomia(codigo), abas(itens, Math.max(inicial, 0)));
 }
 
 function fichaFamilia(f) {
