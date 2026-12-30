@@ -1,0 +1,29 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "atlas-de-bandeiras",
+  "main": "servidor/index.ts",
+  "compatibility_date": "2026-12-01",
+  // O site é servido direto dos arquivos. Só o que começa com /api/ passa pelo código do servidor.
+  "assets": { "binding": "ASSETS", "run_worker_first": ["/api/*"], "not_found_handling": "none" },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "atlas",
+      // Troque pelo número que o comando "npx wrangler d1 create atlas" mostrar. Não é segredo.
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migracoes"
+    }
+  ],
+  // Limites por visitante, por minuto. O endereço IP serve só para a contagem e não é gravado.
+  "ratelimits": [
+    { "name": "LIMITE_GERAL", "namespace_id": "1001", "simple": { "limit": 120, "period": 60 } },
+    { "name": "LIMITE_PARTIDA", "namespace_id": "1002", "simple": { "limit": 12, "period": 60 } },
+    { "name": "LIMITE_PLACAR", "namespace_id": "1003", "simple": { "limit": 6, "period": 60 } }
+  ],
+  // Uma faxina por dia: apaga partidas antigas e semanas que já passaram.
+  "triggers": { "crons": ["17 6 * * *"] },
+  // Não manda estatísticas de uso do Wrangler.
+  "send_metrics": false,
+  "workers_dev": true,
+  "preview_urls": false
+}

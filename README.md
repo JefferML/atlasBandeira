@@ -4,9 +4,9 @@
 
 **Toda bandeira conta uma história. Este atlas explica as 196, pedaço por pedaço.**
 
-![O atlas em uso: clicar no Brasil, tocar nas partes da bandeira e abrir o céu](docs/atlas.gif)
+![O atlas em uso: tocar nas partes da bandeira do Brasil, abrir o céu, jogar a bandeira do dia, montar a da Jamaica e comparar Noruega e Islândia](docs/atlas.gif)
 
-196 países &nbsp;|&nbsp; 736 partes de bandeira explicadas &nbsp;|&nbsp; 883 curiosidades &nbsp;|&nbsp; 8 modos de jogo
+196 países &nbsp;|&nbsp; 736 partes de bandeira explicadas &nbsp;|&nbsp; 884 curiosidades &nbsp;|&nbsp; 12 modos de jogo &nbsp;|&nbsp; português e inglês
 
 </div>
 
@@ -14,87 +14,155 @@
 
 Quiz de bandeira costuma ensinar a decorar. Este quer que você entenda: por que o Cruzeiro do Sul fica no centro da nossa, por que o disco de Palau é a lua e não o sol, por que a Tailândia escolheu um desenho que nunca fica de cabeça para baixo.
 
-## Comece agora
-
-1. Baixe ou clone o repositório.
-2. Abra o `index.html` no navegador.
-
-Não precisa instalar nada. A internet é usada só para as imagens das bandeiras e as letras.
-
 ## O que tem
 
-| | |
-| --- | --- |
-| ![Bandeira da Coreia do Sul com o sinal do céu aceso](docs/ficha.png) | **Bandeira por partes.** A bandeira abre limpa. Toque numa cor, estrela ou brasão: só ela acende, o resto clareia e o texto explica. Ao lado ficam a história, as curiosidades, o mapa e as fontes. |
-| ![Modo Onde fica, com o mapa sem nomes](docs/onde.png) | **Jogos no mapa.** Ache o país pedido, ou diga o nome e a bandeira do que está em verde. |
-| ![Globo do Brasil com a estrela do Pará escolhida](docs/ceu.png) | **O céu do Brasil.** As 27 estrelas são clicáveis e mostram o estado e a constelação. |
+|                                                                                 |                                                                                                                                                                                                     |
+| ------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ![Bandeira da Coreia do Sul com o sinal do céu aceso](docs/ficha.png)           | **Bandeira por partes.** A bandeira abre limpa. Toque numa cor, estrela ou brasão: só ela acende, o resto clareia e o texto explica. Ao lado ficam a história, as curiosidades, o mapa e as fontes. |
+| ![Bandeira do dia com três partes à mostra e a lista de países filtrada](docs/diaria.png)    | **Bandeira do dia.** A mesma para o mundo inteiro. Cada erro mostra mais um pedaço e diz a distância e a direção do país certo.                                                                     |
+| ![Bandeira da Jamaica pela metade, com as peças ao lado](docs/montar.png) | **Monte a bandeira.** Cada cor e cada figura no seu lugar, com duas peças que sobram.                                                                                                               |
+| ![Noruega e Islândia lado a lado, com as outras duplas em cima](docs/comparar.png)  | **Comparar.** 24 duplas que confundem, uma cortina para passar de uma à outra e a dica para nunca mais trocar.                                                                                      |
+| ![Modo Onde fica, com o mapa sem nomes](docs/onde.png)                          | **Jogos no mapa.** Ache o país pedido, ou diga o nome e a bandeira do que está em verde.                                                                                                            |
+| ![Globo do Brasil com a estrela do Pará escolhida](docs/ceu.png)                | **O céu do Brasil.** As 27 estrelas são clicáveis e mostram o estado e a constelação.                                                                                                               |
 
-Também tem cards para estudar, guia de vexilologia (o estudo das bandeiras) e busca de curiosidades por assunto.
+Também tem ranking por apelido, cards para estudar, guia de vexilologia (o estudo das bandeiras) e busca de curiosidades por assunto.
+
+## Rodar no seu computador
+
+Precisa do [Node.js](https://nodejs.org) 22.19 ou mais novo.
+
+```
+npm ci
+npm run dev
+```
+
+`npm ci` instala exatamente as versões testadas. Abra o endereço que aparecer, em geral `http://localhost:5173`. O ranking funciona ali também, com um banco local só seu.
 
 ## Modos de jogo
 
-| Modo | O que fazer | Peso |
-| --- | --- | --- |
-| Clássico | escolher entre 4 nomes | x1 |
-| Digitar | escrever o nome | x2 |
-| Completar | digitar só as letras que faltam | x1,5 |
-| Distorcida | reconhecer a bandeira espelhada, sem cor, desfocada ou com cores trocadas | x2 |
-| Onde fica | clicar no país, num mapa sem nomes | x2 |
-| Que país é | escrever o nome do país em verde e depois achar a bandeira | x3 |
-| Vexilologia | famílias, termos e história | x1,5 |
-| Revisão | só o que você errou | não pontua |
+| Modo              | O que fazer                                                               | Peso       |
+| ----------------- | ------------------------------------------------------------------------- | ---------- |
+| Bandeira do dia   | descobrir em 5 palpites; muda à meia-noite de Brasília                    | à parte    |
+| Valendo ranking   | 4 alternativas, 15 segundos por bandeira, conferido pelo servidor         | x1         |
+| Clássico          | escolher entre 4 nomes                                                    | x1         |
+| Digitar           | escrever o nome                                                           | x2         |
+| Completar         | digitar só as letras que faltam                                           | x1,5       |
+| Distorcida        | reconhecer a bandeira espelhada, sem cor, desfocada ou com cores trocadas | x2         |
+| Onde fica         | clicar no país, num mapa sem nomes                                        | x2         |
+| Que país é        | escrever o nome do país em verde e depois achar a bandeira                | x3         |
+| Qual parte é esta | dizer o que a parte acesa significa                                       | x2         |
+| Monte a bandeira  | encaixar as peças; vale errar duas vezes                                  | x2         |
+| Vexilologia       | famílias, termos e história                                               | x1,5       |
+| Revisão           | o que você errou, na hora certa de rever                                  | não pontua |
 
-Cada acerto vale 10, 20 ou 30 pontos, conforme a dificuldade, vezes o peso. O primeiro erro encerra a partida. Na Revisão é diferente: a bandeira volta no fim da fila e só sai depois de dois acertos.
+Cada acerto vale 10, 20 ou 30 pontos, conforme a dificuldade, vezes o peso. O primeiro erro encerra a partida.
 
-**No mapa:** a roda do mouse aproxima, arrastar move, e no celular vale a pinça. O país que você acerta fica verde.
+**Revisão espaçada:** a bandeira que você errou volta em 1, 3, 7, 16 e 35 dias. Cada acerto afasta a próxima vez, e um erro recomeça a conta.
+
+**Pelo teclado:** `1` a `4` respondem, as setas trocam de aba, e no mapa as setas movem, `+` e `-` aproximam e `Enter` escolhe o país da mira.
 
 ## Como funciona por dentro
 
-HTML, CSS e JavaScript puros, sem biblioteca e sem servidor. O código do país (`br`, `jp`) é a chave de tudo:
+[TypeScript](https://www.typescriptlang.org) no código, [Vite](https://vite.dev) para montar o site e [Cloudflare Workers](https://developers.cloudflare.com/workers/) com banco D1 no ranking. No navegador não entra nenhuma biblioteca. O código do país (`br`, `jp`) é a chave de tudo:
 
 ```mermaid
 flowchart LR
-  C["código: br"] --> P[partes.js] & H[historias.js] & G[geografia.js] & M[mapa.js]
-  P & H & G & M --> F[ficha.js]
-  F --> T1[mapa inicial] & T2[resultado do jogo] & T3[cards]
+  subgraph Navegador
+    C["código: br"] --> D["dados<br>textos em pt ou en"]
+    D --> P["peças<br>ficha, mapa, bandeira"]
+    G["regras<br>pontos, revisão, dia"] --> J[jogos]
+    P --> J & T[telas]
+  end
+  J -- "só no modo Valendo ranking" --> S["servidor<br>sorteia, cronometra e corrige"]
+  S --> B[(banco)]
 ```
 
-<details>
-<summary><b>O que faz cada arquivo</b></summary>
+| Pasta         | O que tem                                                                                        |
+| ------------- | ------------------------------------------------------------------------------------------------ |
+| `src/regras/` | as contas do jogo, sem tela: pontos, alternativas, revisão, bandeira do dia, distância, montagem |
+| `src/pecas/`  | o que aparece em mais de um lugar: ficha, mapa, busca de país, bandeira por partes, céu              |
+| `src/jogo/`   | os modos e o andamento da partida                                                                |
+| `src/telas/`  | uma tela por arquivo                                                                             |
+| `src/base/`   | funções pequenas: criar elementos, salvar no navegador, idioma, chamar o servidor                |
+| `src/idioma/` | os textos dos botões e avisos, em `pt.ts` e `en.ts`                                              |
+| `src/dados/`  | população, contornos, mapa e fontes; os textos ficam em `pt/` e `en/`                            |
+| `servidor/`   | o ranking: partida, placar, apelido e proteções                                                  |
+| `migracoes/`  | as tabelas do banco                                                                              |
+| `public/`     | as 196 bandeiras, o ícone e os cabeçalhos de segurança                                           |
+| `desenhos/`   | as bandeiras redesenhadas aqui: Síria, Quirguistão, Sudão do Sul e Honduras                      |
+| `testes/`     | regras e dados (`unidade`), ranking (`servidor`) e o site inteiro (`navegador`)                  |
 
-| Arquivo | Conteúdo |
-| --- | --- |
-| `index.html`, `style.css` | estrutura e aparência |
-| `js/util.js` | funções pequenas usadas por todos |
-| `js/desenhos.js` | ícones e ilustrações em SVG |
-| `js/progresso.js` | o que fica salvo no navegador |
-| `js/ficha.js` | ficha do país, bandeira por partes e janelas |
-| `js/ceu.js` | mapa das estrelas do Brasil |
-| `js/mapa.js` | mapa-múndi, usado na tela inicial e nos jogos |
-| `js/jogo.js` | modos, pontuação e respostas |
-| `js/explorar.js`, `js/guia.js` | cards, guia e curiosidades |
-| `js/app.js` | navegação e tela inicial |
-| `dados/paises.js`, `geografia.js` | nomes, capitais, população, área e vizinhos |
-| `dados/historias.js`, `fontes.js` | textos e páginas consultadas |
-| `dados/partes.js`, `recortes.js` | explicação e contorno de cada parte da bandeira |
-| `imagens/` | ícone do site e a bandeira nova da Síria |
-| `dados/ceu.js` | estrelas, estados e constelações |
-| `dados/familias.js`, `vexilologia.js` | famílias, guia e perguntas |
-| `dados/mapa.js`, `mapa-ajustes.js` | contornos dos países |
+**Para corrigir um texto:** procure o código do país em `src/dados/pt/historias.json` ou `partes.json` e mude também em `en/`. A página atualiza sozinha.
+
+<details>
+<summary><b>O que faz cada arquivo de configuração</b></summary>
+
+| Arquivo                          | Para que serve                                                                              |
+| -------------------------------- | ------------------------------------------------------------------------------------------- |
+| `package.json`                   | os comandos (`npm run ...`) e a lista de ferramentas                                        |
+| `package-lock.json`              | a versão exata de cada ferramenta; não se edita à mão                                       |
+| `vite.config.ts`                 | liga o Vite ao servidor da Cloudflare, para site e ranking rodarem juntos no seu computador |
+| `tsconfig.json`                  | o quanto o TypeScript é rígido: aqui, no máximo. O do servidor fica em `servidor/`          |
+| `biome.json`                     | o estilo do código: aspas, espaços e erros comuns                                           |
+| `wrangler.jsonc`                 | a publicação na Cloudflare: nome, banco, limites de pedido e a faxina diária                |
+| `vitest.config.ts`               | os testes rápidos: regras e dados no Node, ranking no motor da Cloudflare                   |
+| `playwright.config.ts`           | os testes no navegador: tamanho de tela, tempo máximo e quantos rodam juntos                |
+| `.github/workflows/conferir.yml` | o que o GitHub roda a cada envio                                                            |
+| `.github/dependabot.yml`         | uma vez por mês, o GitHub propõe as versões novas das ferramentas                           |
+| `public/_headers`                | os cabeçalhos de segurança que vão junto com cada página                                    |
 
 </details>
 
-**Onde fica o progresso:** no `localStorage`, a memória do próprio navegador. Nada é enviado. Limpar os dados do navegador apaga tudo.
+## Testes
 
-**Para corrigir um texto:** procure o código do país em `dados/historias.js` ou `dados/partes.js`, mude e recarregue a página.
+| Comando                   | O que confere                                                                                                      | Quando rodar                        |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------ | ----------------------------------- |
+| `npm run conferir`        | estilo, tipos, regras, textos dos 196 países nos dois idiomas e o ranking, com tentativas de trapaça               | antes de cada commit; leva segundos |
+| `npm run teste:navegador` | abre o site e joga: todos os modos, as 736 partes, teclado, acessibilidade e o desenho das telas em cinco larguras | depois de mexer em tela             |
+| `npm run conferir:tudo`   | os dois acima                                                                                                      | o GitHub faz isso a cada envio      |
+
+Na primeira vez, o teste no navegador precisa de `npx playwright install chromium`.
+
+## Segurança e privacidade
+
+No ranking, o navegador só manda a alternativa escolhida: sorteio, relógio e pontos são do servidor. O site não usa cookie, rastreador nem arquivo de fora, e o ranking guarda só apelido, pontos, tempo e data. O que cada proteção faz e o que ela não impede está em [docs/SEGURANCA.md](docs/SEGURANCA.md).
+
+O progresso fica no `localStorage`, a memória do próprio navegador. Limpar os dados do navegador apaga tudo.
+
+<details>
+<summary><b>Publicar e cuidar do ranking</b></summary>
+
+O site cabe no plano gratuito da Cloudflare, e o repositório pode continuar privado.
+
+1. Crie uma conta em [dash.cloudflare.com](https://dash.cloudflare.com/sign-up) e ligue a verificação em duas etapas.
+2. `npx wrangler login` abre o navegador e pede a sua autorização. Nenhuma senha vai para o projeto.
+3. `npx wrangler d1 create atlas` cria o banco e mostra um `database_id`. Se ele perguntar se deve mudar o arquivo de configuração, responda não. Cole o número em `wrangler.jsonc`, no lugar dos zeros. Ele não é segredo.
+4. `npm run publicar` monta o site, cria as tabelas e envia. No fim aparece o endereço, terminado em `.workers.dev`.
+
+Ver os apelidos mais novos:
+
+```
+npx wrangler d1 execute DB --remote --command "SELECT apelido, apelido_norm, datetime(criado_em / 1000, 'unixepoch') AS criado FROM jogadores ORDER BY criado_em DESC LIMIT 20"
+```
+
+Apagar um apelido ofensivo e os pontos dele, trocando `exemplo` pelo `apelido_norm` da lista:
+
+```
+npx wrangler d1 execute DB --remote --command "DELETE FROM placar WHERE apelido_norm = 'exemplo'; DELETE FROM jogadores WHERE apelido_norm = 'exemplo'"
+```
+
+Os dois só funcionam com o login do dono da conta.
+
+</details>
 
 ## Fontes e licenças
 
-Cada ficha tem uma aba com as páginas usadas. O método e os limites estão em [FONTES.md](FONTES.md), e a licença de cada item, em [LICENCAS.md](LICENCAS.md). O que mudou em cada versão está no [CHANGELOG.md](CHANGELOG.md).
+Cada ficha tem uma aba com as páginas usadas. O método, os limites e a licença de cada item estão em [docs/FONTES.md](docs/FONTES.md). O que mudou em cada versão está no [CHANGELOG.md](CHANGELOG.md).
 
 ## Próximos passos
 
 - [ ] Publicar on-line
 - [ ] Testar em mais celulares
+- [ ] Linha do tempo: as bandeiras que cada país já teve
 
 Feito por Jefferson Melo Lima, estudante de ADS na FATEC Indaiatuba, com ajuda de IA no código e nos textos.

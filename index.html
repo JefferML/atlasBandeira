@@ -6,63 +6,46 @@
   <title>Atlas de Bandeiras</title>
   <meta name="description" content="Quiz e atlas das 196 bandeiras do mundo: o que cada cor, estrela e brasão quer dizer.">
   <meta name="theme-color" content="#ffffff">
-  <link rel="icon" href="imagens/icone.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Nunito:wght@400;600;800&display=swap">
-  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="/icone.svg" type="image/svg+xml">
 </head>
 <body>
-  <!-- Contorno do mundo, desenhado uma vez e reaproveitado pelos mapas pequenos -->
+  <a id="pular" class="pular" href="#principal">Pular para o conteúdo</a>
+  <!-- Contorno do mundo, desenhado uma vez e reaproveitado pelos mapas -->
   <svg width="0" height="0" class="so-definicao" aria-hidden="true"><defs><path id="terra"></path></defs></svg>
 
   <header class="topo">
-    <button class="marca" data-tela="inicio">
+    <button type="button" class="marca" id="marca">
       <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 29V3" class="mastro"/><path d="M7 5c6-4 10 4 18 0v13c-8 4-12-4-18 0z" class="pano"/></svg>
-      Atlas de Bandeiras
+      <span id="marca-nome">Atlas de Bandeiras</span>
     </button>
-    <nav id="nav-paginas" aria-label="Páginas"></nav>
-    <button id="voltar-partida" class="botao pequeno" hidden></button>
+    <nav id="nav-paginas"></nav>
+    <button type="button" id="voltar-partida" class="botao pequeno" hidden></button>
+    <button type="button" id="idioma" class="idioma"></button>
   </header>
 
   <div class="corpo">
     <aside class="lateral">
-      <h2>Jogar</h2>
-      <nav id="nav-modos" aria-label="Modos de jogo"></nav>
+      <h2 id="titulo-modos">Jogar</h2>
+      <nav id="nav-modos"></nav>
       <div id="continentes"></div>
     </aside>
-    <main>
+    <main id="principal" tabindex="-1">
       <section id="inicio" class="tela"></section>
       <section id="jogo" class="tela" hidden></section>
+      <section id="diaria" class="tela" hidden></section>
+      <section id="valendo" class="tela" hidden></section>
       <section id="explorar" class="tela" hidden></section>
       <section id="guia" class="tela" hidden></section>
       <section id="curiosidades" class="tela" hidden></section>
+      <section id="comparar" class="tela" hidden></section>
+      <section id="ranking" class="tela" hidden></section>
+      <noscript>O atlas precisa de JavaScript para funcionar. / This atlas needs JavaScript.</noscript>
     </main>
   </div>
 
-  <dialog id="janela" aria-label="Detalhes"></dialog>
+  <dialog id="janela" aria-label="Atlas"></dialog>
   <dialog id="pergunta-sair" aria-labelledby="sair-titulo"></dialog>
 
-  <script src="dados/paises.js"></script>
-  <script src="dados/geografia.js"></script>
-  <script src="dados/historias.js"></script>
-  <script src="dados/partes.js"></script>
-  <script src="dados/recortes.js"></script>
-  <script src="dados/fontes.js"></script>
-  <script src="dados/familias.js"></script>
-  <script src="dados/vexilologia.js"></script>
-  <script src="dados/ceu.js"></script>
-  <script src="dados/mapa.js"></script>
-  <script src="dados/mapa-ajustes.js"></script>
-  <script src="js/util.js"></script>
-  <script src="js/desenhos.js"></script>
-  <script src="js/progresso.js"></script>
-  <script src="js/ceu.js"></script>
-  <script src="js/ficha.js"></script>
-  <script src="js/mapa.js"></script>
-  <script src="js/jogo.js"></script>
-  <script src="js/explorar.js"></script>
-  <script src="js/guia.js"></script>
-  <script src="js/app.js"></script>
+  <script type="module" src="/src/principal.ts"></script>
 </body>
 </html>

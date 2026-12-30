@@ -1,0 +1,20 @@
+# Baixado ou gerado: qualquer um refaz com "npm ci" e "npm run build"
+node_modules/
+dist/
+.vitest/
+
+# Banco local e segredos: nunca vão para o GitHub
+.wrangler/
+.dev.vars*
+.env*
+
+# Resultado dos testes no navegador
+resultados/
+playwright-report/
+test-results/
+
+# Sobras do dia a dia
+*.log
+*.patch
+.DS_Store
+Thumbs.db

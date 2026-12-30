@@ -1,0 +1,44 @@
+# Confere o projeto inteiro a cada envio: estilo, tipos, regras, servidor, site no navegador.
+name: Conferir
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# Só leitura: mesmo que um pacote seja invadido, daqui ele não consegue mexer no repositório.
+permissions:
+  contents: read
+
+concurrency:
+  group: conferir-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      # As ações vão presas ao código exato da versão, e não a um nome que o dono pode trocar.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Falhas de segurança conhecidas nos pacotes
+        run: npm audit --audit-level=high
+      - run: npm run estilo
+      - run: npm run tipos
+      - run: npm run teste
+      - run: npx playwright install --with-deps chromium
+      - run: npm run teste:navegador
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: resultados
+          path: resultados
+          retention-days: 7

@@ -1,0 +1,5 @@
+{
+  "partes": [{"desenho": "tralha"}, {"desenho": "batente"}, {"desenho": "campo"}, {"desenho": "cantao"}, {"desenho": "carga"}, {"desenho": "filete"}],
+  "desenhos": [{"desenho": "bicolor", "exemplos": ["pl", "mc", "ua"]}, {"desenho": "tricolor", "exemplos": ["fr", "nl", "ie"]}, {"desenho": "nordica", "exemplos": ["dk", "se", "is"]}, {"desenho": "aspa", "exemplos": ["jm", "bi"]}, {"desenho": "pala", "exemplos": ["ca", "vc"]}, {"desenho": "triangulo", "exemplos": ["cu", "bs", "cz"]}, {"desenho": "banda", "exemplos": ["tt", "kn", "cg"]}, {"desenho": "esquartelada", "exemplos": ["pa", "do"]}, {"desenho": "disco", "exemplos": ["jp", "bd", "pw"]}, {"desenho": "serrilhada", "exemplos": ["qa", "bh"]}],
+  "principios": [{"exemplos": ["jp"]}, {"exemplos": ["bb"]}, {"exemplos": ["ca"]}, {"exemplos": ["ch"]}, {"exemplos": ["no"]}]
+}

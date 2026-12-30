@@ -1,0 +1,17 @@
+[
+  {"id": "pan-africana", "paises": ["gh", "et", "sn", "ml", "gn", "cm", "bj", "bf", "cg", "gw", "tg", "st"]},
+  {"id": "pan-eslava", "paises": ["ru", "sk", "si", "rs", "hr"]},
+  {"id": "cruz-nordica", "paises": ["dk", "no", "se", "fi", "is"]},
+  {"id": "gra-colombia", "paises": ["co", "ec", "ve"]},
+  {"id": "sol-de-maio", "paises": ["ar", "uy"]},
+  {"id": "pan-arabe", "paises": ["jo", "ps", "sd", "kw", "ae", "sy", "eg", "iq", "ye"]},
+  {"id": "crescente-e-estrela", "paises": ["tr", "pk", "dz", "tn", "my", "az", "uz", "tm", "mr", "km", "ly", "sg"]},
+  {"id": "tricolores-revolucionarias", "paises": ["fr", "it", "ie", "ro"]},
+  {"id": "union-jack-no-cantao", "paises": ["au", "nz", "fj", "tv"]},
+  {"id": "cruzeiro-do-sul", "paises": ["au", "nz", "br", "pg", "ws"]},
+  {"id": "centro-americana", "paises": ["gt", "hn", "sv", "ni"]},
+  {"id": "listras-e-estrelas", "paises": ["us", "lr", "my", "cl"]},
+  {"id": "mapas-disfarcados", "paises": ["nr", "vu", "tv", "gm", "mh", "ba", "er", "cy"]},
+  {"id": "discos-sol-ou-lua", "paises": ["jp", "bd", "pw", "la", "ne"]},
+  {"id": "golfo-persico", "paises": ["bh", "qa", "om"]}
+]
