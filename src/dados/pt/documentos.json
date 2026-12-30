@@ -21,7 +21,7 @@
             "a partida em andamento, por 1 dia."
           ],
           "Os resultados da semana ficam por 8 semanas. O recorde geral fica até você apagar.",
-          "Não use nome completo, telefone, escola nem e-mail como apelido."
+          "Não use nome completo, telefone, e-mail, escola nem endereço como apelido. Se acontecer, o apelido pode ser apagado a qualquer momento."
         ]
       ],
       [
@@ -48,7 +48,7 @@
         "Seus direitos",
         [
           "A base para guardar o apelido é o seu consentimento, e você pode voltar atrás quando quiser: o botão para apagar está em {ranking} e funciona na hora. O uso do IP contra ataques se apoia no legítimo interesse de manter o site de pé.",
-          "Pela Lei Geral de Proteção de Dados (LGPD), você também pode perguntar o que está guardado, corrigir ou pedir a exclusão. Se a resposta não resolver, pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD)."
+          "Pela Lei Geral de Proteção de Dados (LGPD), você também pode perguntar o que está guardado, corrigir ou pedir a exclusão. Se a resposta não resolver, pode reclamar à Agência Nacional de Proteção de Dados (ANPD)."
         ]
       ],
       [
@@ -70,10 +70,11 @@
           "O ranking é uma brincadeira, sem prêmio. Para ele ser justo:",
           [
             "jogue você mesmo, sem robô nem programa que responda no seu lugar;",
-            "não use apelido ofensivo, nem o nome de outra pessoa;",
+            "não use apelido ofensivo nem se passe por outra pessoa;",
+            "não coloque dado pessoal no apelido, seu ou de outra pessoa: nome completo, telefone, e-mail, escola ou endereço;",
             "não tente mudar pontos nem usar o apelido dos outros."
           ],
-          "Resultados e apelidos fora dessas regras podem ser apagados sem aviso. O ranking também pode ser zerado por um problema técnico."
+          "Resultados e apelidos fora dessas regras podem ser apagados na hora, sem aviso. O ranking também pode ser zerado por um problema técnico."
         ]
       ],
       [

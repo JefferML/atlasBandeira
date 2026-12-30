@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="public/icone.svg" width="104" alt="Metade globo, metade bandeira, com o eixo da Terra como mastro">
+
 # Atlas de Bandeiras
 
 **Toda bandeira conta uma história. Este atlas explica as 196, pedaço por pedaço.**
@@ -7,6 +9,8 @@
 ![O atlas em uso: tocar nas partes da bandeira do Brasil, abrir o céu, jogar a bandeira do dia, montar a da África do Sul e comparar Noruega e Islândia](docs/atlas.gif)
 
 196 países &nbsp;|&nbsp; 736 partes de bandeira explicadas &nbsp;|&nbsp; 884 curiosidades &nbsp;|&nbsp; 12 modos de jogo &nbsp;|&nbsp; português e inglês
+
+[![Conferir](https://github.com/JefferML/atlasBandeira/actions/workflows/conferir.yml/badge.svg)](https://github.com/JefferML/atlasBandeira/actions/workflows/conferir.yml)
 
 </div>
 
@@ -27,7 +31,7 @@ Quiz de bandeira costuma ensinar a decorar. Este quer que você entenda: por que
 
 ![O mesmo mapa-múndi dividido ao meio: carta náutica clara de um lado, painel escuro do outro](docs/temas.png)
 
-**Feito para parecer uma mesa de navegação.** De dia, uma carta náutica; à noite, o painel de um navio. A régua em volta do mapa marca latitude e longitude de verdade e muda de escala quando se aproxima. O magenta dos botões é a cor que as cartas náuticas usam para rotas e avisos. A letra dos títulos, B612, foi desenhada para painel de avião.
+**Feito para parecer uma mesa de navegação.** De dia, uma carta náutica; à noite, o painel de um navio. A régua em volta do mapa marca latitude e longitude de verdade e muda de escala quando se aproxima. O magenta dos botões é a cor que as cartas náuticas usam para rotas e avisos. A letra dos títulos, B612, foi desenhada para painel de avião. A marca é metade globo, metade bandeira: o mastro é o eixo da Terra, com os 23,4 graus de inclinação dela.
 
 Também tem ranking por apelido, cards para estudar, guia de vexilologia (o estudo das bandeiras) e busca de curiosidades por assunto.
 
@@ -129,6 +133,7 @@ flowchart LR
 | `npm run conferir`        | estilo, tipos, regras, textos dos 196 países nos dois idiomas e o ranking, com tentativas de trapaça               | antes de cada commit; leva segundos |
 | `npm run teste:navegador` | abre o site e joga: todos os modos, as 736 partes, teclado, acessibilidade e o desenho das telas em cinco larguras | depois de mexer em tela             |
 | `npm run conferir:tudo`   | os dois acima                                                                                                      | o GitHub faz isso a cada envio      |
+| `npm run conferir:site`   | o site publicado: proteções, ranking e prévia do link                                                              | depois de publicar                  |
 
 Na primeira vez, o teste no navegador precisa de `npx playwright install chromium`.
 
@@ -141,13 +146,16 @@ O progresso fica no `localStorage`, a memória do próprio navegador. Limpar os 
 <details>
 <summary><b>Publicar e cuidar do ranking</b></summary>
 
-O site cabe no plano gratuito da Cloudflare, e o repositório pode continuar privado.
+O site cabe no plano gratuito da Cloudflare.
 
-1. Crie uma conta em [dash.cloudflare.com](https://dash.cloudflare.com/sign-up) e ligue a verificação em duas etapas.
+1. Crie uma conta em [dash.cloudflare.com](https://dash.cloudflare.com/sign-up), confirme o e-mail e ligue a verificação em duas etapas.
 2. `npx wrangler login` abre o navegador e pede a sua autorização. Nenhuma senha vai para o projeto.
-3. `npx wrangler d1 create atlas` cria o banco e mostra um `database_id`. Se ele perguntar se deve mudar o arquivo de configuração, responda não. Cole o número em `wrangler.jsonc`, no lugar dos zeros. Ele não é segredo.
-4. `npm run publicar` monta o site, cria as tabelas e envia. No fim aparece o endereço, como `https://atlas-de-bandeiras.SEU-NOME.workers.dev`. O `SEU-NOME` se troca no painel da Cloudflare, em Workers & Pages.
-5. Coloque esse endereço no `package.json`, em uma linha `"homepage": "https://..."`, e publique de novo. É o que faz a imagem aparecer quando o link é colado no LinkedIn.
+3. `npx wrangler d1 create atlas --update-config=false` cria o banco e mostra um `database_id`. Cole o número em `wrangler.jsonc`, no lugar dos zeros. Ele não é segredo.
+4. `npm run publicar` monta o site, cria as tabelas e envia. Na primeira vez, ele pergunta se pode criar as tabelas e qual será o seu nome em `workers.dev`. No fim aparece o endereço: `https://atlas-de-bandeiras.SEU-NOME.workers.dev`.
+5. `npm pkg set homepage=ENDERECO`, com o endereço que apareceu, e `npm run publicar` de novo. É o que faz a imagem aparecer quando o link é colado no LinkedIn.
+6. `npm run conferir:site ENDERECO` testa o site no ar: página, proteções, ranking e prévia do link.
+
+Para ver os erros do servidor ao vivo, use `npx wrangler tail`.
 
 **Endereço próprio.** Com um domínio seu na Cloudflare, dá para barrar excesso de pedidos antes de ele chegar ao servidor:
 

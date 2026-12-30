@@ -21,7 +21,7 @@
             "the game in progress, for 1 day."
           ],
           "Weekly results stay for 8 weeks. The all-time record stays until you delete it.",
-          "Do not use your full name, phone number, school or email as a nickname."
+          "Do not use your full name, phone number, email, school or address as a nickname. If it happens, the nickname can be deleted at any time."
         ]
       ],
       [
@@ -48,7 +48,7 @@
         "Your rights",
         [
           "The basis for storing the nickname is your consent, and you can change your mind at any time: the delete button is in {ranking} and works immediately. Using the IP address against attacks relies on the legitimate interest of keeping the site up.",
-          "Under the Brazilian data protection law (LGPD), you can also ask what is stored, correct it or request its deletion. If the answer does not solve it, you can complain to the Brazilian data protection authority (ANPD)."
+          "Under the Brazilian data protection law (LGPD), you can also ask what is stored, correct it or request its deletion. If the answer does not solve it, you can complain to the Brazilian data protection agency (ANPD)."
         ]
       ],
       [
@@ -70,10 +70,11 @@
           "The ranking is just for fun, with no prize. To keep it fair:",
           [
             "play it yourself, without a bot or a program that answers for you;",
-            "do not use an offensive nickname or another person's name;",
+            "do not use an offensive nickname or pretend to be someone else;",
+            "do not put personal data in the nickname, yours or anyone else's: full name, phone number, email, school or address;",
             "do not try to change points or use other people's nicknames."
           ],
-          "Results and nicknames that break these rules can be deleted without notice. The ranking can also be reset because of a technical problem."
+          "Results and nicknames that break these rules can be deleted right away, without notice. The ranking can also be reset because of a technical problem."
         ]
       ],
       [

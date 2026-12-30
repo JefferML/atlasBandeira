@@ -42,13 +42,12 @@ sequenceDiagram
 | Mandar um pedido gigante sem avisar o tamanho           | o servidor lê em pedaços e corta em 512 bytes                                                                |
 | Gastar a cota do banco                                  | cada pedido grava no máximo uma linha, fora a entrada no ranking; a lista do ranking é lida do banco uma vez a cada 10 segundos |
 
-**O que isso não impede.** As bandeiras são públicas. Um robô que compare a imagem com uma coleção de bandeiras e responda em ritmo de gente passa pela conferência. Uma pessoa com outra aba aberta também. Se acontecer, o próximo passo é o [Turnstile](https://developers.cloudflare.com/turnstile/), a verificação da Cloudflare contra robôs, na abertura da partida.
+**O que isso não impede.** As bandeiras são públicas, então um programa que as reconheça, ou uma pessoa com outra aba aberta, passa pela conferência. O ranking é uma brincadeira sem prêmio, e resultado suspeito pode ser apagado. O próximo passo, se for preciso, é o [Turnstile](https://developers.cloudflare.com/turnstile/), a verificação da Cloudflare contra robôs.
 
 **Outros limites conhecidos**
 
-- **Alguém com um programa em laço consegue tirar o ranking do ar por algumas horas.** O plano grátis aceita [100 mil pedidos por dia](https://developers.cloudflare.com/workers/platform/limits/), e pedido recusado também conta. O resto do site continua: as páginas são arquivos, que [não entram nessa conta](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/). Nada é perdido, não há cobrança, e o ranking volta à meia-noite de Londres (21h em Brasília).
-- Para dificultar isso, é preciso um domínio próprio: nele, a Cloudflare barra o excesso [antes de chegar ao servidor](https://developers.cloudflare.com/waf/rate-limiting-rules/). O passo a passo está no README, em "Endereço próprio".
-- A contagem de pedidos do servidor é [aproximada e separada por região](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/). Serve contra abuso comum, não contra um ataque grande.
+- O plano grátis tem um teto diário. Um ataque de volume pode deixar o ranking fora do ar até o dia seguinte, sem perda de dados e sem cobrança. O resto do site são arquivos e não depende do servidor. Com domínio próprio, a Cloudflare barra o excesso [antes de chegar ao servidor](https://developers.cloudflare.com/waf/rate-limiting-rules/).
+- A contagem de pedidos por visitante é [aproximada e separada por região](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/).
 - A bandeira do dia e os recordes ficam no navegador. Quem abrir as ferramentas do navegador consegue ver ou mudar os próprios. Por isso eles não entram no ranking.
 
 ## O navegador de quem joga

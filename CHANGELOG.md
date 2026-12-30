@@ -1,5 +1,15 @@
 # Histórico de versões
 
+## Versão 12
+
+- Marca nova: metade globo, metade bandeira. O mastro é o eixo da Terra, com a inclinação dela.
+- Tela de abertura com a marca. Antes, as barras e o rodapé apareciam no lugar errado e saltavam enquanto o site carregava.
+- O mapa aparece mais cedo: os contornos das partes, quase metade do peso, chegam logo depois dele.
+- Termos e Privacidade: proibição clara de dado pessoal no apelido e nome atual da ANPD, Agência Nacional de Proteção de Dados.
+- `npm run conferir:site` testa o site publicado.
+- As atualizações automáticas do Playwright voltaram a passar: uma trava antiga deixava metade dele para trás.
+- Código sem uso removido, e os comentários do `index.html` não vão mais para o site.
+
 ## Versão 11
 
 **Visual**

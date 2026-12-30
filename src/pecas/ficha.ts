@@ -11,7 +11,7 @@ import { abrirJanela } from "./janela";
 
 // Abas: mostra um texto por vez em vez de uma página comprida. Setas trocam de aba, como o padrão da web pede.
 let grupos = 0;
-export function abas(itens: [nome: string, conteudo: () => Node | Node[]][], inicial = 0): HTMLElement {
+function abas(itens: [nome: string, conteudo: () => Node | Node[]][], inicial = 0): HTMLElement {
   const grupo = `abas-${++grupos}`;
   const painel = el("div", { classe: "aba-painel", role: "tabpanel", id: `${grupo}-painel`, tabindex: 0 });
   const botoes = itens.map(([nome], i) =>

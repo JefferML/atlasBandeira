@@ -107,6 +107,8 @@ test("qual parte é esta: a certa é a explicação da parte acesa", async ({ pa
   for (let i = 0; i < 3; i++) {
     const codigo = codigoDe(await page.locator(".palco > p").innerText());
     const daqui = (PARTES[codigo] ?? []).map(([, texto]) => texto);
+    // O contorno é desenhado um instante depois da pergunta: sem esperar, às vezes vinha vazio.
+    await expect(page.locator("#jogo .contorno")).toHaveAttribute("d", /^M/);
     const aceso = await page.locator("#jogo .contorno").getAttribute("d");
     const parte = (RECORTES[codigo] ?? []).findIndex(([, d]) => d === aceso);
     await page.locator(".opcao", { hasText: daqui[parte] ?? "?" }).click();

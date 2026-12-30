@@ -68,7 +68,7 @@ function montarFila(modo: Modo): Rodada[] {
   return paises.map(deUmPais);
 }
 
-export function iniciar(modo: Modo) {
+function iniciar(modo: Modo) {
   Object.assign(partida, {
     modo,
     fila: montarFila(modo),

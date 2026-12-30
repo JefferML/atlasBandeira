@@ -22,7 +22,6 @@ export function trocarIdioma(novo: Idioma) {
 }
 
 export const numero = (n: number, casas = 0): string => n.toLocaleString(LOCAL, { maximumFractionDigits: casas });
-export const dataCurta = (d: Date): string => d.toLocaleDateString(LOCAL, { day: "numeric", month: "long" });
 
 export function populacao(n: number): string {
   if (n >= 1e9) return `${numero(n / 1e9, 2)} ${n < 2e9 ? t.numeros.bilhao : t.numeros.bilhoes}`;

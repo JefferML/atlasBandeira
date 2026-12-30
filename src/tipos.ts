@@ -21,7 +21,7 @@ export interface Geografia {
 export type Recorte = [cor: string, caminho: string];
 export type Par = [titulo: string, texto: string];
 
-export interface Historia {
+interface Historia {
   contexto: string;
   origem: string;
   simbolos: string;
@@ -51,13 +51,6 @@ export interface Estrela {
   tamanho: number;
 }
 
-/** Duas bandeiras fáceis de confundir e como separar uma da outra. */
-export interface Dupla {
-  a: string;
-  b: string;
-  texto: string;
-}
-
 export interface Textos {
   paises: Record<string, { nome: string; capital: string; outros?: string[]; apelidos?: string[] }>;
   historias: Record<string, Historia>;
@@ -72,7 +65,7 @@ export interface Textos {
 }
 
 /** Página de texto. Cada parte tem um título e blocos: um parágrafo ou uma lista. */
-export interface Documento {
+interface Documento {
   titulo: string;
   data: string;
   resumo: string;

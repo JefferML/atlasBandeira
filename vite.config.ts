@@ -7,7 +7,8 @@ import pacote from "./package.json" with { type: "json" };
 const endereco = ("homepage" in pacote ? String(pacote.homepage) : "").replace(/\/$/, "");
 const previaDoLink: Plugin = {
   name: "previa-do-link",
-  transformIndexHtml: (html) => html.replaceAll("%ENDERECO%", endereco),
+  // Os comentários explicam o código para quem lê o projeto. Quem visita o site não precisa baixá-los.
+  transformIndexHtml: (html) => html.replaceAll("%ENDERECO%", endereco).replace(/\s*<!--.*?-->/gs, ""),
 };
 
 // Com --host, o site abre no celular, e também para qualquer um no mesmo Wi-Fi. A Cloudflare inclui um painel

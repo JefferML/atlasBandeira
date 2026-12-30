@@ -10,7 +10,6 @@ import guiaBase from "../dados/guia.json";
 import mapaBase from "../dados/mapa.json";
 import paisesBase from "../dados/paises.json";
 import proporcoesBase from "../dados/proporcoes.json";
-import recortesBase from "../dados/recortes.json";
 import type { Contorno, Estrela, Familia, Geografia, Pais, Par, Recorte, Textos } from "../tipos";
 import { idioma } from "./idioma";
 
@@ -37,7 +36,13 @@ export function pais(codigo: string): Pais {
 export const EM_ORDEM = [...PAISES].sort((a, b) => a.nome.localeCompare(b.nome, idioma));
 
 export const GEOGRAFIA = geografiaBase as Record<string, Geografia>;
-export const RECORTES = recortesBase as unknown as Record<string, Recorte[]>;
+
+/** O contorno de cada parte das bandeiras. É quase metade do peso do site e a tela inicial não usa: chega depois dela. */
+export const RECORTES: Record<string, Recorte[]> = {};
+export async function carregarRecortes(): Promise<void> {
+  Object.assign(RECORTES, (await import("../dados/recortes.json")).default);
+}
+
 export const PROPORCOES = proporcoesBase as Record<string, number>;
 export const FONTES = fontesBase as unknown as Record<string, Par[]>;
 export const MAPA = mapaBase as unknown as {

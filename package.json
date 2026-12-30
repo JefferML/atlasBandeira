@@ -1,6 +1,6 @@
 {
   "name": "atlas-de-bandeiras",
-  "version": "11.0.0",
+  "version": "12.0.0",
   "private": true,
   "description": "Quiz e atlas das 196 bandeiras do mundo",
   "license": "MIT",
@@ -21,6 +21,7 @@
     "teste:navegador": "playwright test",
     "conferir": "npm run estilo && npm run tipos && npm run teste",
     "conferir:tudo": "npm run conferir && npm run teste:navegador",
+    "conferir:site": "node testes/publicado.mjs",
     "banco:local": "wrangler d1 migrations apply DB --local --force",
     "banco:remoto": "wrangler d1 migrations apply DB --remote",
     "publicar": "npm run build && npm run banco:remoto && wrangler deploy"
@@ -37,9 +38,6 @@
     "vite": "^8.4.6",
     "vitest": "^5.1.2",
     "wrangler": "^4.177.0"
-  },
-  "overrides": {
-    "playwright-core": "1.63.0"
   },
   "dependencies": {
     "@fontsource-variable/source-serif-4": "^6.0.2",

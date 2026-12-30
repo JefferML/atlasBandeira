@@ -19,7 +19,7 @@ const VAZIAS = new Set(
   ).split(" "),
 );
 /** As raízes das palavras com sentido: "sangue", "natur"... Cinco letras juntam singular, plural e parecidas. */
-export function raizes(texto: string): Set<string> {
+function raizes(texto: string): Set<string> {
   return new Set(
     normalizar(texto)
       .split(" ")

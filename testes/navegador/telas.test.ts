@@ -70,6 +70,32 @@ test("mapa pelo teclado: setas, zoom e Enter abrem o país da mira", async ({ pa
   await expect(page.locator("#janela")).toBeHidden();
 });
 
+test("abre sem nada pular de lugar, e avisa quando a conexão cai no meio", async ({ page, vigia }) => {
+  await page.addInitScript(() => {
+    const conta = window as unknown as { pulo: number };
+    conta.pulo = 0;
+    new PerformanceObserver((lista) => {
+      for (const e of lista.getEntries()) conta.pulo += (e as unknown as { value: number }).value;
+    }).observe({ type: "layout-shift", buffered: true });
+  });
+  // O programa demora: é nessa hora que a página incompleta aparecia e depois saltava.
+  await page.route("**/assets/index-*.js", async (rota) => {
+    await new Promise((segue) => setTimeout(segue, 600));
+    await rota.continue();
+  });
+  await page.goto("/", { waitUntil: "commit" });
+  await expect(page.locator("#abertura svg")).toBeVisible();
+  await expect(page.locator("#rodape")).toBeHidden();
+  await expect(page.locator("#inicio h1")).toBeVisible();
+  await expect(page.locator("#abertura")).toHaveCount(0);
+  expect(await page.evaluate(() => (window as unknown as { pulo: number }).pulo)).toBeLessThan(0.05);
+
+  await page.route("**/assets/recortes-*.js", (rota) => rota.abort());
+  await page.reload();
+  await expect(page.locator("#abertura-aviso")).toContainText("Recarregue a página");
+  vigia.length = 0; // a queda foi de propósito
+});
+
 test("tema: segue o aparelho, troca no botão e abre certo na próxima visita", async ({ page, vigia }) => {
   await page.emulateMedia({ colorScheme: "dark" });
   await page.goto("/");

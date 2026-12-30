@@ -2,7 +2,7 @@ import { test as base, expect, type Page } from "@playwright/test";
 import paisesBase from "../../src/dados/paises.json" with { type: "json" };
 import nomesPt from "../../src/dados/pt/paises.json" with { type: "json" };
 
-export const NOMES = nomesPt as Record<string, { nome: string }>;
+const NOMES = nomesPt as Record<string, { nome: string }>;
 export const CODIGOS = paisesBase.map((p) => p.codigo);
 export const nomeDe = (codigo: string) => NOMES[codigo]?.nome ?? "";
 export const codigoDe = (nome: string) => CODIGOS.find((c) => nomeDe(c) === nome) ?? "";

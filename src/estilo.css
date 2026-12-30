@@ -141,6 +141,41 @@ button {
   stroke-linejoin: round;
 }
 
+/* Enquanto o programa baixa: só a marca, no meio. Nada aparece para depois sair do lugar. */
+.abertura-do-site {
+  display: none;
+}
+.carregando > * {
+  visibility: hidden;
+}
+.carregando > .abertura-do-site {
+  visibility: visible;
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 18px;
+  padding: 24px;
+  background: var(--casco);
+  color: var(--sobre-casco);
+  font: 400 1rem / 1.5 var(--titulo);
+  text-align: center;
+}
+.abertura-do-site svg {
+  width: 112px;
+  animation: respirar 1.6s ease-in-out infinite alternate;
+}
+.falhou svg {
+  animation: none;
+}
+@keyframes respirar {
+  to {
+    opacity: 0.45;
+  }
+}
+
 /* Estrutura: cabeçalho de ponta a ponta, modos à esquerda, conteúdo à direita */
 .topo {
   position: sticky;
@@ -166,17 +201,18 @@ button {
 .marca svg {
   width: 36px;
 }
+/* A marca: metade globo, metade bandeira. O mastro é o eixo da Terra, com a inclinação dela: 23,4 graus. */
 .m1 {
-  fill: #2f7f8c;
+  fill: #93bac6;
 }
 .m2 {
-  fill: #dfe7da;
+  fill: #cf5195;
 }
 .m3 {
-  fill: #a83470;
-}
-.m4 {
-  fill: #12323b;
+  fill: none;
+  stroke: #dfe7da;
+  stroke-width: 2.6;
+  stroke-linecap: round;
 }
 #nav-paginas {
   display: flex;
@@ -416,12 +452,6 @@ input::placeholder {
   stroke-width: 3;
   vector-effect: non-scaling-stroke;
 }
-.conquistado {
-  fill: var(--verde);
-  stroke: var(--terra);
-  stroke-width: 1;
-  vector-effect: non-scaling-stroke;
-}
 .mapa-caixa {
   display: block;
   aspect-ratio: 1.6;
@@ -535,6 +565,7 @@ input::placeholder {
   cursor: grab;
   touch-action: pan-y;
   user-select: none;
+  outline: 0; /* em foco, quem aparece é a mira e a borda do quadro */
 }
 .mundo:active {
   cursor: grabbing;
@@ -1783,9 +1814,6 @@ h1:focus,
 }
 
 /* Mira do mapa: só quando ele está em foco pelo teclado */
-.mundo {
-  outline: 0;
-}
 .mira {
   position: absolute;
   left: 50%;
@@ -2396,7 +2424,7 @@ table.ranking {
   margin-top: 30px;
 }
 .documento h2 {
-  font-size: 1.2rem;
+  font-size: 1.3rem;
 }
 .documento ul {
   display: grid;

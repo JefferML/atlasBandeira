@@ -29,6 +29,7 @@ export const en: TextosDaTela = {
     apagarNao: "Keep",
   },
   fechar: "Close",
+  naoAbriu: "The connection dropped along the way. Reload the page.",
   bandeiraDe: (nome) => `Flag: ${nome}`,
   mapaDe: (nome) => `Map: ${nome}`,
   numeros: { mil: "thousand", milhao: "million", milhoes: "million", bilhao: "billion", bilhoes: "billion" },
@@ -297,7 +298,7 @@ export const en: TextosDaTela = {
     apelido: "Nickname",
     salvar: "Save",
     aviso:
-      "3 to 16 letters or numbers. Everyone will see it: do not use your full name, phone or email. You can delete it at any time.",
+      "3 to 16 letters or numbers. Everyone will see it: do not use your full name, phone, email or school. You can delete it at any time.",
     concordo: "By saving, you accept the {termos} and the {privacidade}.",
     posicao: (n) => `You are ${ordinal(n)} this week`,
     novoRecorde: "This is your best game of the week.",

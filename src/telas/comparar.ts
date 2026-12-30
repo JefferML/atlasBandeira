@@ -130,7 +130,7 @@ function teste(): HTMLElement {
   return caixa;
 }
 
-export function compararPaises(x: string, y: string) {
+function compararPaises(x: string, y: string) {
   [a, b] = [x, y];
   desenharComparar();
 }

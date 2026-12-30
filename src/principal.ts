@@ -4,7 +4,7 @@ import "@fontsource/b612/700.css";
 import "@fontsource-variable/source-serif-4/wght.css";
 import "@fontsource-variable/source-serif-4/wght-italic.css";
 import "./estilo.css";
-import { PAISES, TODA_TERRA } from "./base/dados";
+import { carregarRecortes, PAISES, TODA_TERRA } from "./base/dados";
 import { el, porId, svg } from "./base/dom";
 import { idioma, t, trocarIdioma } from "./base/idioma";
 import {
@@ -190,5 +190,24 @@ window.addEventListener("hashchange", () => {
   const tela = telaDoEndereco();
   if (tela) irPara(tela);
 });
-irPara(telaDoEndereco() ?? "inicio");
-atualizarLateral();
+
+// O mapa aparece assim que pode. A página só aceita clique quando os contornos chegam, logo em seguida:
+// uma ficha aberta antes disso viria sem as partes. Quem abre um link direto espera os dois.
+const pedida = telaDoEndereco();
+const abrir = (tela: Tela) => {
+  irPara(tela);
+  atualizarLateral();
+  document.body.classList.remove("carregando");
+};
+document.body.inert = true;
+if (!pedida) abrir("inicio");
+try {
+  await carregarRecortes();
+  document.body.inert = false;
+  if (pedida) abrir(pedida);
+  porId("abertura").remove();
+} catch {
+  document.body.classList.add("carregando", "falhou");
+  document.body.inert = false;
+  porId("abertura-aviso").textContent = t.naoAbriu;
+}

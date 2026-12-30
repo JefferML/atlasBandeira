@@ -23,6 +23,7 @@ export const pt = {
     apagarNao: "Manter",
   },
   fechar: "Fechar",
+  naoAbriu: "A conexão caiu no meio do caminho. Recarregue a página.",
   bandeiraDe: (nome: string) => `Bandeira: ${nome}`,
   mapaDe: (nome: string) => `Mapa: ${nome}`,
   numeros: { mil: "mil", milhao: "milhão", milhoes: "milhões", bilhao: "bilhão", bilhoes: "bilhões" },
@@ -318,7 +319,7 @@ export const pt = {
     apelido: "Apelido",
     salvar: "Salvar",
     aviso:
-      "De 3 a 16 letras ou números. Todo mundo vai ver: não use nome completo, telefone nem e-mail. Dá para apagar quando quiser.",
+      "De 3 a 16 letras ou números. Todo mundo vai ver: não use nome completo, telefone, e-mail nem escola. Dá para apagar quando quiser.",
     concordo: "Ao salvar, você aceita os {termos} e a {privacidade}.",
     posicao: (n: number) => `Você está em ${n}º nesta semana`,
     novoRecorde: "É a sua melhor partida da semana.",

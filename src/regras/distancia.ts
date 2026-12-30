@@ -3,7 +3,7 @@ export interface Ponto {
   x: number;
   y: number;
 }
-export const DIRECOES = ["n", "ne", "l", "se", "s", "so", "o", "no"] as const;
+const DIRECOES = ["n", "ne", "l", "se", "s", "so", "o", "no"] as const;
 export type Direcao = (typeof DIRECOES)[number];
 
 const rad = (graus: number) => (graus * Math.PI) / 180;

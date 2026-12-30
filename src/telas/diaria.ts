@@ -38,7 +38,7 @@ export const hojeNoDesafio = () => {
   const acertou = palpites.includes(codigo);
   return { dia, codigo, palpites, acertou, acabou: acertou || palpites.length >= PALPITES };
 };
-export const estatisticaDiaria = () => ler<Estatistica>("atlas-dia-total", SEM_JOGOS);
+const estatisticaDiaria = () => ler<Estatistica>("atlas-dia-total", SEM_JOGOS);
 
 function linhaDoPalpite(palpite: string, certo: string) {
   const acertou = palpite === certo;

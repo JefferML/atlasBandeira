@@ -22,7 +22,6 @@ import { comLigacoes } from "./documentos";
 let emJogo = false;
 let relogio = 0;
 
-export const valendoAtivo = () => emJogo;
 const palco = () => porId("valendo");
 const mensagem = (falha: unknown) => t.erros[falha instanceof FalhaDaApi ? falha.codigo : "indisponivel"];
 
