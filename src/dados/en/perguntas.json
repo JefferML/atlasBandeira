@@ -40,5 +40,6 @@
   {"pergunta": "The yellow Y on the flag of Vanuatu is:", "certa": "The shape of the archipelago", "erradas": ["The country's initial", "A slingshot", "Two rivers"], "explicacao": "The islands form that letter on the map."},
   {"pergunta": "The dragon on the flag of Bhutan stands for:", "certa": "Thunder", "erradas": ["Fire", "The emperor of China", "A river"], "explicacao": "It is the Druk, the thunder dragon. The country calls itself Druk Yul."},
   {"pergunta": "Which of these flags has the lion of the last king of Kandy?", "certa": "Sri Lanka", "erradas": ["Cambodia", "Thailand", "Myanmar"], "explicacao": "The standard stayed in London after 1815."},
-  {"pergunta": "What do the 12 points of Nauru's star stand for?", "certa": "The original tribes", "erradas": ["The months", "The islands", "The apostles"], "explicacao": "The yellow line is the equator."}
+  {"pergunta": "What do the 12 points of Naoero's star stand for?", "certa": "The original tribes", "erradas": ["The months", "The islands", "The apostles"], "explicacao": "The yellow line is the equator."},
+  {"pergunta": "Which country shortened its own flag in 2026, for the first time in 78 years?", "certa": "North Korea", "erradas": ["Cuba", "Laos", "Vietnam"], "explicacao": "The ratio went from 1:2 to 1:1.65, which no other country uses."}
 ]

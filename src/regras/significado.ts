@@ -18,13 +18,17 @@ const VAZIAS = new Set(
     "colours country countries flag band stripe part people into over under between also"
   ).split(" "),
 );
+/** A primeira frase da explicação diz o sentido. As outras contam mais, e só aparecem na ficha. */
+export const sentido = (texto: string): string => texto.split(/(?<=[.!?])\s/)[0] ?? texto;
+
 /** As raízes das palavras com sentido: "sangue", "natur"... Cinco letras juntam singular, plural e parecidas. */
 function raizes(texto: string): Set<string> {
   return new Set(
     normalizar(texto)
       .split(" ")
       .filter((p) => p.length > 2 && !VAZIAS.has(p))
-      .map((p) => p.slice(0, 5)),
+      // União, unidade e unido dizem a mesma coisa (em inglês também), mas se separam já na quarta letra.
+      .map((p) => (p.startsWith("uni") ? "uni" : p.slice(0, 5))),
   );
 }
 
@@ -42,22 +46,22 @@ export function perguntaDeParte(
   partes: Record<string, Par[]>,
   acaso: Acaso = Math.random,
 ): PerguntaDeParte | null {
-  const daqui = partes[codigo] ?? [];
+  const daqui = (partes[codigo] ?? []).map(([, texto]) => sentido(texto));
   for (const parte of embaralhar(
     daqui.map((_, i) => i),
     acaso,
   )) {
-    const certa = daqui[parte]?.[1] ?? "";
+    const certa = daqui[parte] ?? "";
     if (!certa || certa.length > TAMANHO_MAXIMO || !raizes(certa).size) continue;
     // Se outra parte da mesma bandeira diz algo parecido, a pergunta teria duas respostas.
-    if (daqui.some(([, texto], i) => i !== parte && parecidas(texto, certa))) continue;
+    if (daqui.some((texto, i) => i !== parte && parecidas(texto, certa))) continue;
     const erradas: string[] = [];
     const cabe = (texto: string) =>
       texto.length <= TAMANHO_MAXIMO &&
       raizes(texto).size > 0 &&
       [certa, ...erradas].every((outra) => !parecidas(outra, texto));
     // Primeiro as outras partes da mesma bandeira: são as mais enganosas. Depois, de qualquer lugar.
-    for (const [, texto] of embaralhar(
+    for (const texto of embaralhar(
       daqui.filter((_, i) => i !== parte),
       acaso,
     )) {
@@ -66,7 +70,7 @@ export function perguntaDeParte(
     const outros = Object.keys(partes).filter((c) => c !== codigo);
     for (let i = 0; erradas.length < 3 && i < 400; i++) {
       const dali: Par[] = partes[sortear(outros, acaso)] ?? [];
-      const texto = sortear(dali, acaso)[1];
+      const texto = sentido(sortear(dali, acaso)[1]);
       if (cabe(texto)) erradas.push(texto);
     }
     if (erradas.length < 3) continue;

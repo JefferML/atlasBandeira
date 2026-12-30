@@ -6,7 +6,8 @@
   <title>Atlas de Bandeiras</title>
   <meta name="description" content="Quiz e atlas das 196 bandeiras do mundo: o que cada cor, estrela e brasão quer dizer.">
   <meta name="theme-color" content="#12323b">
-  <script src="/tema.js"></script>
+  <link rel="stylesheet" href="/src/estilo.css">
+  <script src="/antes.js"></script>
   <link rel="icon" href="/icone.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/icone-180.png">
   <!-- O cartão que aparece ao colar o link no LinkedIn ou no WhatsApp. %ENDERECO% vem de "homepage", no package.json. -->
@@ -23,11 +24,11 @@
   <meta name="twitter:card" content="summary_large_image">
 </head>
 <body class="carregando">
-  <!-- Aparece enquanto o programa baixa. A marca entra desenhada, sem esperar nada. -->
-  <div id="abertura" class="abertura-do-site">
-    <svg viewBox="-14 -16 33 32" aria-hidden="true"><g transform="rotate(23.4)"><path class="m1" d="M-1.95 -11.20L-1.95 -11.20A5.08 11.2 0 0 0 -7.02 -0.62L-1.95 -0.62zM-1.95 -11.20L-1.95 -11.20A11.20 11.2 0 0 0 -13.13 -0.62L-8.26 -0.62A6.32 11.2 0 0 1 -1.95 -11.20zM-1.95 0.62L-7.02 0.62A5.08 11.2 0 0 0 -1.95 11.20L-1.95 11.20zM-8.26 0.62L-13.13 0.62A11.20 11.2 0 0 0 -1.95 11.20L-1.95 11.20A6.32 11.2 0 0 1 -8.26 0.62z"/><path class="m2" d="M1.95 -11.2C5.8 -13.7 8.6 -8.7 15.5 -11L12.1 -4.7L15.5 1.7C8.6 4 5.8 -1 1.95 1.5z"/><path class="m3" d="M0 -14.8V14.2"/></g></svg>
-    <p id="abertura-aviso" role="status"></p>
-    <noscript>O atlas precisa de JavaScript para funcionar. / This atlas needs JavaScript.</noscript>
+  <!-- A página pré-desenhada (src/esqueleto.ts). Fica por cima até a de verdade estar pronta. -->
+  <div id="abertura" class="previa-da-pagina">
+    <div aria-hidden="true" inert>%ESQUELETO%</div>
+    <p id="abertura-aviso" class="abertura-aviso" role="status" data-pt="%AVISO_PT%" data-en="%AVISO_EN%"></p>
+    <noscript><p class="abertura-aviso">O atlas precisa de JavaScript para funcionar. / This atlas needs JavaScript.</p></noscript>
   </div>
   <a id="pular" class="pular" href="#principal">Pular para o conteúdo</a>
   <!-- Contorno do mundo, desenhado uma vez e reaproveitado pelos mapas -->
@@ -35,10 +36,10 @@
 
   <header class="topo">
     <button type="button" class="marca" id="marca">
-      <svg viewBox="-14 -16 33 32" aria-hidden="true"><g transform="rotate(23.4)"><path class="m1" d="M-1.95 -11.20L-1.95 -11.20A5.08 11.2 0 0 0 -7.02 -0.62L-1.95 -0.62zM-1.95 -11.20L-1.95 -11.20A11.20 11.2 0 0 0 -13.13 -0.62L-8.26 -0.62A6.32 11.2 0 0 1 -1.95 -11.20zM-1.95 0.62L-7.02 0.62A5.08 11.2 0 0 0 -1.95 11.20L-1.95 11.20zM-8.26 0.62L-13.13 0.62A11.20 11.2 0 0 0 -1.95 11.20L-1.95 11.20A6.32 11.2 0 0 1 -8.26 0.62z"/><path class="m2" d="M1.95 -11.2C5.8 -13.7 8.6 -8.7 15.5 -11L12.1 -4.7L15.5 1.7C8.6 4 5.8 -1 1.95 1.5z"/><path class="m3" d="M0 -14.8V14.2"/></g></svg>
+      %MARCA%
       <span id="marca-nome">Atlas de Bandeiras</span>
     </button>
-    <nav id="nav-paginas"></nav>
+    <nav id="nav-paginas" class="paginas"></nav>
     <button type="button" id="voltar-partida" class="botao pequeno" hidden></button>
     <button type="button" id="tema" class="idioma"></button>
     <button type="button" id="idioma" class="idioma"></button>
@@ -46,11 +47,11 @@
 
   <div class="corpo">
     <aside class="lateral">
-      <h2 id="titulo-modos">Jogar</h2>
-      <nav id="nav-modos"></nav>
-      <div id="continentes"></div>
+      <h2 id="titulo-modos" class="titulo-lateral">Jogar</h2>
+      <nav id="nav-modos" class="modos"></nav>
+      <div id="continentes" class="progresso"></div>
     </aside>
-    <main id="principal" tabindex="-1">
+    <main id="principal" class="conteudo" tabindex="-1">
       <section id="inicio" class="tela"></section>
       <section id="jogo" class="tela" hidden></section>
       <section id="diaria" class="tela" hidden></section>

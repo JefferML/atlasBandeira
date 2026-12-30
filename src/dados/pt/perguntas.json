@@ -40,5 +40,6 @@
   {"pergunta": "O Y amarelo da bandeira de Vanuatu é:", "certa": "O formato do arquipélago", "erradas": ["A inicial do país", "Um estilingue", "Dois rios"], "explicacao": "As ilhas formam essa letra no mapa."},
   {"pergunta": "O dragão da bandeira do Butão representa:", "certa": "O trovão", "erradas": ["O fogo", "O imperador da China", "Um rio"], "explicacao": "É o Druk, dragão do trovão. O país se chama Druk Yul."},
   {"pergunta": "Qual destas bandeiras tem o leão do último rei de Kandy?", "certa": "Sri Lanka", "erradas": ["Camboja", "Tailândia", "Mianmar"], "explicacao": "O estandarte ficou em Londres depois de 1815."},
-  {"pergunta": "O que as 12 pontas da estrela de Nauru representam?", "certa": "As tribos originais", "erradas": ["Os meses", "As ilhas", "Os apóstolos"], "explicacao": "A linha amarela é o equador."}
+  {"pergunta": "O que as 12 pontas da estrela de Naoero representam?", "certa": "As tribos originais", "erradas": ["Os meses", "As ilhas", "Os apóstolos"], "explicacao": "A linha amarela é o equador."},
+  {"pergunta": "Que país encurtou a própria bandeira em 2026, pela primeira vez em 78 anos?", "certa": "Coreia do Norte", "erradas": ["Cuba", "Laos", "Vietnã"], "explicacao": "A proporção passou de 1:2 para 1:1,65, que nenhum outro país usa."}
 ]

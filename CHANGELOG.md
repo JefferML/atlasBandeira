@@ -1,5 +1,34 @@
 # Histórico de versões
 
+## Versão 13
+
+**Países**
+
+- 308 curiosidades a mais, em 180 países: agora são 1.192, com pelo menos cinco em cada um. Antes, 112 países tinham menos de cinco.
+- 376 explicações de partes da bandeira aprofundadas. Antes, 304 das 736 tinham até cinco palavras, como "A paz.".
+- Símbolos reescritos em 113 países e origem em 20.
+- Um teste impede que um país volte a ficar raso.
+
+**O que mudou no mundo em 2026**
+
+- Coreia do Norte: bandeira nova, mais curta (1:1,65) e com filetes mais grossos.
+- Nauru agora se chama Naoero. Quem digitar o nome antigo também acerta.
+- Guiné Equatorial: a capital passou a ser Ciudad de la Paz.
+
+**Visual**
+
+- Marca nova: uma bandeira em rabo de andorinha que levanta voo.
+- A página aparece desenhada antes de o programa chegar: cabeçalho, menu e mapa no lugar certo, em vez da tela só com a marca.
+- Cabeçalho numa linha só, com um traço de rota que corre até a página aberta.
+- No celular, as abas da ficha viraram um quadro de células iguais. Antes, "Fontes" caía sozinha na segunda linha.
+
+**Correções**
+
+- Cada tela e cada modo têm o próprio endereço. Antes, ele ficava preso em `/privacidade` depois de voltar ao mapa. Os botões voltar e avançar do navegador agora funcionam.
+- Em `npm run dev`, a página abria sem estilo por um instante.
+- Se a conexão cai ao abrir, o aviso aparece sempre. Às vezes ele sumia e a tela ficava vazia.
+- Em "Qual parte é esta?", as alternativas ficaram do mesmo tamanho: vai só o sentido, e o resto da explicação aparece depois da resposta.
+
 ## Versão 12
 
 - Marca nova: metade globo, metade bandeira. O mastro é o eixo da Terra, com a inclinação dela.

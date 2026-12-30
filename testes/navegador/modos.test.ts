@@ -106,7 +106,8 @@ test("qual parte é esta: a certa é a explicação da parte acesa", async ({ pa
   await comecar(page, "parte");
   for (let i = 0; i < 3; i++) {
     const codigo = codigoDe(await page.locator(".palco > p").innerText());
-    const daqui = (PARTES[codigo] ?? []).map(([, texto]) => texto);
+    // Na pergunta vai só a primeira frase, a do sentido. O resto da explicação aparece depois da resposta.
+    const daqui = (PARTES[codigo] ?? []).map(([, texto]) => texto.split(/(?<=[.!?])\s/)[0]);
     // O contorno é desenhado um instante depois da pergunta: sem esperar, às vezes vinha vazio.
     await expect(page.locator("#jogo .contorno")).toHaveAttribute("d", /^M/);
     const aceso = await page.locator("#jogo .contorno").getAttribute("d");
@@ -114,6 +115,7 @@ test("qual parte é esta: a certa é a explicação da parte acesa", async ({ pa
     await page.locator(".opcao", { hasText: daqui[parte] ?? "?" }).click();
     await acertou(page);
     await expect(page.locator(".nome-parte[aria-pressed=true]")).toHaveText(PARTES[codigo]?.[parte]?.[0] ?? "?");
+    await expect(page.locator(".parte-texto")).toContainText(PARTES[codigo]?.[parte]?.[1] ?? "?");
     await seguir(page);
   }
 });

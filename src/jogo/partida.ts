@@ -78,12 +78,12 @@ function iniciar(modo: Modo) {
     travada: false,
     ativa: true,
   });
-  mostrarTela("jogo");
+  mostrarTela("jogo", partida.modo);
   proxima();
 }
 
 export async function jogar(modo: Modo) {
-  if (partida.ativa && partida.modo === modo) return mostrarTela("jogo");
+  if (partida.ativa && partida.modo === modo) return mostrarTela("jogo", partida.modo);
   // Só vale perguntar quando há algo a perder.
   if (partida.ativa && partida.modo !== "revisao" && partida.acertos >= 3) {
     const sair = await perguntar({
@@ -92,7 +92,7 @@ export async function jogar(modo: Modo) {
       nao: t.jogo.continuarPartida,
       sim: t.jogo.trocarDeModo,
     });
-    if (!sair) return mostrarTela("jogo");
+    if (!sair) return mostrarTela("jogo", partida.modo);
   }
   iniciar(modo);
 }

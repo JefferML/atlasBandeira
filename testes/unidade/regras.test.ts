@@ -24,7 +24,7 @@ import { direcao, quilometros } from "../../src/regras/distancia";
 import { criarPecas, daParaMontar, distanciaDeCor, encaixa } from "../../src/regras/montagem";
 import { pontosDaBandeira } from "../../src/regras/pontuacao";
 import { aoAcertar, aoErrar, INTERVALOS, venceu } from "../../src/regras/revisao";
-import { parecidas, perguntaDeParte } from "../../src/regras/significado";
+import { parecidas, perguntaDeParte, sentido } from "../../src/regras/significado";
 import type { Par, Recorte } from "../../src/tipos";
 
 const CODIGOS = paises.map((p) => p.codigo);
@@ -132,7 +132,7 @@ describe("qual parte é esta", () => {
         const textos = p.opcoes.map((o) => o.texto);
         expect(p.opcoes.filter((o) => o.certa)).toHaveLength(1);
         expect(new Set(textos).size).toBe(4);
-        expect(p.opcoes.find((o) => o.certa)?.texto).toBe(tabela[codigo]?.[p.parte]?.[1]);
+        expect(p.opcoes.find((o) => o.certa)?.texto).toBe(sentido(tabela[codigo]?.[p.parte]?.[1] ?? ""));
         for (const a of textos)
           for (const b of textos) if (a !== b) expect(parecidas(a, b), `${codigo}: ${a} / ${b}`).toBe(false);
       }
@@ -141,6 +141,7 @@ describe("qual parte é esta", () => {
   });
   it("percebe explicações que dizem a mesma coisa", () => {
     expect(parecidas("O sangue da luta pela liberdade.", "O sangue dos heróis.")).toBe(true);
+    expect(parecidas("A união do povo.", "A unidade do país.")).toBe(true);
     expect(parecidas("As florestas.", "A paz.")).toBe(false);
   });
 });

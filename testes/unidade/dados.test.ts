@@ -114,6 +114,26 @@ describe.each([
       expect(x.partes[c]?.length, c).toBe(R[c]?.length);
     }
   });
+  it("nenhum país fica raso: pelo menos cinco curiosidades, sem título repetido, e nada de explicação solta", () => {
+    const palavras = (texto = "") => texto.split(/\s+/).length;
+    for (const c of CODIGOS) {
+      const h = x.historias[c];
+      const titulos = (h?.detalhes ?? []).map(([titulo]) => titulo);
+      expect(titulos.length + 1, `curiosidades: ${c}`).toBeGreaterThanOrEqual(5);
+      expect(new Set(titulos).size, `título repetido: ${c}`).toBe(titulos.length);
+      const tudo = [
+        h?.contexto,
+        h?.origem,
+        h?.simbolos,
+        h?.curiosidade,
+        ...(h?.detalhes ?? []).map(([, texto]) => texto),
+      ];
+      expect(palavras(tudo.join(" ")), `tamanho: ${c}`).toBeGreaterThan(130);
+      expect(palavras(h?.simbolos), `símbolos: ${c}`).toBeGreaterThanOrEqual(10);
+      for (const [parte, texto] of x.partes[c] ?? [])
+        expect(palavras(texto), `${c}, ${parte}`).toBeGreaterThanOrEqual(3);
+    }
+  });
   it("não há dois países que se confundam ao digitar", () => {
     const nomes = CODIGOS.flatMap((c) =>
       [x.paises[c]?.nome ?? "", ...(x.paises[c]?.apelidos ?? [])].map((n) => normalizar(n)),

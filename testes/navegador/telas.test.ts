@@ -84,7 +84,8 @@ test("abre sem nada pular de lugar, e avisa quando a conexão cai no meio", asyn
     await rota.continue();
   });
   await page.goto("/", { waitUntil: "commit" });
-  await expect(page.locator("#abertura svg")).toBeVisible();
+  // A página pré-desenhada já traz o cabeçalho, o menu e o mapa.
+  await expect(page.locator("#abertura .quadro:visible")).toHaveCount(1);
   await expect(page.locator("#rodape")).toBeHidden();
   await expect(page.locator("#inicio h1")).toBeVisible();
   await expect(page.locator("#abertura")).toHaveCount(0);
@@ -93,7 +94,93 @@ test("abre sem nada pular de lugar, e avisa quando a conexão cai no meio", asyn
   await page.route("**/assets/recortes-*.js", (rota) => rota.abort());
   await page.reload();
   await expect(page.locator("#abertura-aviso")).toContainText("Recarregue a página");
+  await page.unroute("**/assets/recortes-*.js");
+  // E quando nem o programa chega.
+  await page.unroute("**/assets/index-*.js");
+  await page.route("**/assets/index-*.js", (rota) => rota.abort());
+  await page.reload();
+  await expect(page.locator("#abertura-aviso")).toContainText("Recarregue a página");
+  await page.unroute("**/assets/index-*.js");
+  await page.reload();
+  await expect(page.locator("#abertura")).toHaveCount(0);
   vigia.length = 0; // a queda foi de propósito
+});
+
+for (const idioma of ["pt-BR", "en-GB"])
+  test(`a página pré-desenhada fica no mesmo lugar da de verdade, em ${idioma}`, async ({
+    browser,
+    isMobile,
+  }, info) => {
+    const { viewport, baseURL } = info.project.use;
+    const contexto = await browser.newContext({ viewport, baseURL, isMobile, locale: idioma });
+    const page = await contexto.newPage();
+    let soltar = () => {};
+    const espera = new Promise<void>((segue) => {
+      soltar = segue;
+    });
+    await page.route("**/assets/index-*.js", async (rota) => {
+      await espera;
+      await rota.continue();
+    });
+    // As letras chegam antes da medida: com outra letra, tudo teria outro tamanho.
+    const lugares = (raiz: string) =>
+      page.evaluate(async (onde) => {
+        await document.fonts.ready;
+        return Object.fromEntries(
+          [
+            ".topo",
+            ".marca",
+            ".marca svg",
+            ".aba-pagina",
+            ".item-modo",
+            ":is(.titulo-grande, #inicio h1)",
+            ".quadro",
+          ].map((nome) => {
+            const todos = [...document.querySelectorAll(`${onde} ${nome}`)].filter((e) => e.getClientRects().length);
+            const { x, y, width, height } = todos.at(-1)?.getBoundingClientRect() ?? new DOMRect();
+            return [nome, [todos.length, x, y, width, height].map(Math.round)];
+          }),
+        );
+      }, raiz);
+    await page.goto("/", { waitUntil: "commit" });
+    await expect(page.locator("#abertura .quadro:visible")).toHaveCount(1);
+    const antes = await lugares("#abertura");
+    soltar();
+    await expect(page.locator("#abertura")).toHaveCount(0);
+    const depois = await lugares("body");
+    for (const [nome, medidas] of Object.entries(antes))
+      for (const [i, valor] of medidas.entries())
+        expect(Math.abs(valor - (depois[nome]?.[i] ?? 0)), `${nome}: ${medidas} e ${depois[nome]}`).toBeLessThanOrEqual(
+          2,
+        );
+    await contexto.close();
+  });
+
+test("endereço: cada tela tem o seu, e os botões voltar e avançar funcionam", async ({ page }) => {
+  const endereco = () => page.evaluate(() => location.pathname + location.hash);
+  await page.goto("/");
+  await page.locator("#rodape").getByRole("link", { name: "Privacidade" }).click();
+  await expect(page.locator("#privacidade h1")).toBeVisible();
+  expect(await endereco()).toBe("/#/privacidade");
+  await expect(page).toHaveTitle("Privacidade | Atlas de Bandeiras");
+  // Era aqui que o endereço ficava preso em /privacidade.
+  await page.locator("#marca").click();
+  await expect(page.locator("#inicio h1")).toBeVisible();
+  expect(await endereco()).toBe("/");
+  await expect(page).toHaveTitle("Atlas de Bandeiras");
+  await page.goBack();
+  await expect(page.locator("#privacidade h1")).toBeVisible();
+  await page.goForward();
+  await expect(page.locator("#inicio h1")).toBeVisible();
+  await page.locator("[data-modo=localizar]").click();
+  await expect(page.locator("#jogo")).toBeVisible();
+  expect(await endereco()).toBe("/#/localizar");
+  await page.reload();
+  await expect(page.locator("#pergunta")).toContainText("Ache no mapa");
+  // Endereço que não existe abre o mapa.
+  await page.goto("/#/nao-existe");
+  await page.reload();
+  await expect(page.locator("#inicio h1")).toBeVisible();
 });
 
 test("tema: segue o aparelho, troca no botão e abre certo na próxima visita", async ({ page, vigia }) => {

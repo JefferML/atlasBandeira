@@ -1,17 +1,12 @@
 // Ponto de partida: monta o cabeçalho e a barra lateral e abre a primeira tela.
-import "@fontsource/b612/400.css";
-import "@fontsource/b612/700.css";
-import "@fontsource-variable/source-serif-4/wght.css";
-import "@fontsource-variable/source-serif-4/wght-italic.css";
-import "./estilo.css";
 import { carregarRecortes, PAISES, TODA_TERRA } from "./base/dados";
 import { el, porId, svg } from "./base/dom";
 import { idioma, t, trocarIdioma } from "./base/idioma";
 import {
   aoAtualizarLateral,
-  atualizarLateral,
   irPara,
   mostrarTela,
+  moverRota,
   naTela,
   registrarTela,
   TELAS,
@@ -25,6 +20,7 @@ import { jogar, partida } from "./jogo/partida";
 import { ligarTeclas } from "./jogo/respostas";
 import { ICONES, traco } from "./pecas/desenhos";
 import { prepararJanela } from "./pecas/janela";
+import { ITENS, type Item, PAGINAS } from "./pecas/menu";
 import { numeroDoDesafio } from "./regras/diaria";
 import { desenharComparar } from "./telas/comparar";
 import { abrirCuriosidades } from "./telas/curiosidades";
@@ -36,15 +32,6 @@ import { desenharInicio, Mapa } from "./telas/inicio";
 import { desenharRanking } from "./telas/ranking";
 import { desenharValendo } from "./telas/valendo";
 import type { Continente } from "./tipos";
-
-const PAGINAS = {
-  inicio: "M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14",
-  explorar: "M4 6h11v14H4zM8 3h12v14",
-  comparar: "M3 6h7v12H3zM14 6h7v12h-7zM12 3v18",
-  guia: "M5 21V4M5 5c5-3 8 3 14 0v9c-6 3-9-3-14 0",
-  curiosidades: "M9 18h6M10 21h4M8 15a6 6 0 1 1 8 0z",
-  ranking: "M5 20v-7h4v7M10 20V5h4v15M15 20v-10h4v10M3 20h18",
-} as const;
 
 const SOL = traco(
   "M12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5",
@@ -61,10 +48,6 @@ registrarTela("privacidade", () => desenharDocumento("privacidade"));
 registrarTela("termos", () => desenharDocumento("termos"));
 registrarTela("diaria", desenharDiaria);
 registrarTela("valendo", desenharValendo);
-
-// A barra lateral junta os dois modos com tela própria e os que rodam na partida local.
-type Item = "diaria" | "valendo" | Modo;
-const ITENS: Item[] = ["diaria", "valendo", ...(Object.keys(PESOS) as Modo[])];
 
 function legendaDoModo(id: Item): string {
   if (id === "diaria") {
@@ -93,7 +76,7 @@ aoAtualizarLateral(() => {
 
   const certos = new Set(Progresso.acertados());
   porId("continentes").replaceChildren(
-    el("h2", {}, t.lateral.progresso),
+    el("h2", { classe: "titulo-lateral" }, t.lateral.progresso),
     ...(Object.keys(t.continentes) as Continente[]).map((id) => {
       const daqui = PAISES.filter((p) => p.continente === id);
       const feitos = daqui.filter((p) => certos.has(p.codigo)).length;
@@ -128,17 +111,22 @@ function montarPagina() {
     ...Object.entries(PAGINAS).map(([id, forma]) =>
       el(
         "button",
-        { "data-tela": id, onclick: () => irPara(id as Tela) },
+        { classe: "aba-pagina", "data-tela": id, onclick: () => irPara(id as Tela) },
         svg(traco(forma)),
         t.paginas[id as keyof typeof PAGINAS],
       ),
     ),
+    el("i", { classe: "rota sumida", "aria-hidden": "true" }),
   );
   porId("nav-modos").append(
     ...ITENS.map((id) =>
       el(
         "button",
-        { "data-modo": id, onclick: () => (id === "diaria" || id === "valendo" ? irPara(id) : jogar(id)) },
+        {
+          classe: "item-modo",
+          "data-modo": id,
+          onclick: () => (id === "diaria" || id === "valendo" ? irPara(id) : jogar(id)),
+        },
         svg(ICONES[id] ?? "", "modo-icone"),
         el("span", {}, t.modos[id][0], el("small", {})),
       ),
@@ -175,7 +163,8 @@ function montarPagina() {
       el("a", { href: SITE.repositorio, rel: "noopener" }, t.rodape.codigo),
     ),
   );
-  porId("voltar-partida").onclick = () => mostrarTela("jogo");
+  porId("voltar-partida").onclick = () => mostrarTela("jogo", partida.modo);
+  new ResizeObserver(moverRota).observe(porId("nav-paginas"));
   porId("marca").onclick = () => irPara("inicio");
 }
 
@@ -184,30 +173,40 @@ prepararJanela();
 ligarSetas();
 ligarTeclas(() => (naTela("jogo") ? porId("jogo") : naTela("valendo") ? porId("valendo") : null));
 
-// O endereço pode abrir direto em uma tela, como /#/diaria: é o link que vai junto ao compartilhar.
-const telaDoEndereco = () => TELAS.find((tela) => tela !== "jogo" && `#/${tela}` === location.hash);
-window.addEventListener("hashchange", () => {
-  const tela = telaDoEndereco();
-  if (tela) irPara(tela);
-});
+// O endereço manda: vale para o link colado, para o botão voltar e para os links do rodapé.
+function seguirEndereco() {
+  const lugar = location.hash.replace(/^#\/?/, "");
+  if (lugar in PESOS) return jogar(lugar as Modo);
+  const tela = TELAS.find((nome) => nome === lugar && nome !== "jogo" && nome !== "inicio");
+  if (!tela && lugar) history.replaceState(null, "", location.pathname); // endereço que não existe vira o do mapa
+  irPara(tela ?? "inicio");
+}
+window.addEventListener("hashchange", seguirEndereco);
 
-// O mapa aparece assim que pode. A página só aceita clique quando os contornos chegam, logo em seguida:
-// uma ficha aberta antes disso viria sem as partes. Quem abre um link direto espera os dois.
-const pedida = telaDoEndereco();
-const abrir = (tela: Tela) => {
-  irPara(tela);
-  atualizarLateral();
+// A página pré-desenhada sai quando a de verdade está pronta por baixo. O mapa não espera os contornos das partes,
+// que pesam e chegam logo em seguida; até lá, a página ainda não aceita clique. As outras telas esperam.
+const abertura = porId("abertura");
+let saida = 0;
+function revelar() {
+  seguirEndereco();
   document.body.classList.remove("carregando");
-};
+  abertura.classList.add("saindo");
+  saida = window.setTimeout(() => abertura.remove(), 260);
+}
+const contornos = carregarRecortes();
 document.body.inert = true;
-if (!pedida) abrir("inicio");
+const noMapa = !location.hash || location.hash === "#/inicio";
 try {
-  await carregarRecortes();
+  if (noMapa) revelar();
+  await contornos;
   document.body.inert = false;
-  if (pedida) abrir(pedida);
-  porId("abertura").remove();
+  if (!noMapa) revelar();
 } catch {
-  document.body.classList.add("carregando", "falhou");
+  // A queda pode vir antes de a pré-desenhada terminar de sair: sem isto, o aviso sumiria junto com ela.
+  clearTimeout(saida);
   document.body.inert = false;
+  document.body.classList.add("carregando");
+  abertura.classList.remove("saindo");
+  document.body.prepend(abertura);
   porId("abertura-aviso").textContent = t.naoAbriu;
 }

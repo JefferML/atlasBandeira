@@ -10,6 +10,7 @@ Cada ficha do jogo mostra as páginas usadas naquele país. A lista completa fic
 - **Datas de adoção:** comparadas com a [lista da Wikipedia](https://en.wikipedia.org/wiki/List_of_sovereign_states_by_date_of_current_flag_adoption) nos países da Europa e em boa parte dos demais.
 - **Céu da bandeira do Brasil:** Lei 5.700/1971, atualizada pela Lei 8.421/1992.
 - **Autores, lendas e curiosidades:** pontos escolhidos foram conferidos em sites de governos e parlamentos, Wikipedia, Flag Institute e Flags of the World.
+- **Mudanças recentes:** a lista de bandeiras, nomes e capitais foi conferida em dezembro de 2026. As quatro mudanças do ano (bandeiras da Coreia do Norte e de Honduras, nome de Naoero, capital da Guiné Equatorial) têm a notícia na ficha do país.
 
 ## Conferência automática
 
@@ -25,6 +26,7 @@ Estes testes rodam sozinhos a cada mudança, com `npm run conferir`.
 
 - Nem toda frase tem uma página própria na lista. Alguns nomes, anos e detalhes vêm de conhecimento geral. Se for citar um dado em trabalho, confira antes na fonte da ficha.
 - A população é uma estimativa da CIA e pode diferir do número oficial de cada país.
+- A constituição da Coreia do Norte diz só a proporção da bandeira nova, 1:1,65. A largura dos filetes não foi publicada: aqui eles têm um terço da faixa azul, como nas imagens oficiais que a NK News descreveu.
 - Lendas aparecem como lendas, com "conta-se" ou "diz a lenda". Hipóteses aparecem com "pode vir de".
 
 ## Critérios
@@ -58,7 +60,7 @@ As ferramentas de montar e testar (Vite, TypeScript, Vitest, Playwright, axe, Bi
 
 ### Desenhos e código
 
-A licença MIT, no arquivo [LICENSE](../LICENSE), vale para o código e para os textos. Ícones, marca, ilustrações, a moldura do mapa, as bandeiras de Síria, Quirguistão, Sudão do Sul e Honduras em `desenhos/` e o código foram feitos para este projeto. O quiz do JetPunk foi só referência de ideia: nenhum texto, imagem ou código veio de lá.
+A licença MIT, no arquivo [LICENSE](../LICENSE), vale para o código e para os textos. Ícones, marca, ilustrações, a moldura do mapa, as bandeiras de Coreia do Norte, Honduras, Quirguistão, Síria e Sudão do Sul em `desenhos/` e o código foram feitos para este projeto. O quiz do JetPunk foi só referência de ideia: nenhum texto, imagem ou código veio de lá.
 
 ### O que saiu na versão 6
 

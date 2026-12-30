@@ -1,14 +1,16 @@
 <div align="center">
 
-<img src="public/icone.svg" width="104" alt="Metade globo, metade bandeira, com o eixo da Terra como mastro">
+<img src="public/icone.svg" width="104" alt="Uma bandeira de duas faixas que é também uma andorinha em voo">
 
 # Atlas de Bandeiras
 
 **Toda bandeira conta uma história. Este atlas explica as 196, pedaço por pedaço.**
 
+### [Abrir o atlas](https://atlas-de-bandeiras.jefferml.workers.dev)
+
 ![O atlas em uso: tocar nas partes da bandeira do Brasil, abrir o céu, jogar a bandeira do dia, montar a da África do Sul e comparar Noruega e Islândia](docs/atlas.gif)
 
-196 países &nbsp;|&nbsp; 736 partes de bandeira explicadas &nbsp;|&nbsp; 884 curiosidades &nbsp;|&nbsp; 12 modos de jogo &nbsp;|&nbsp; português e inglês
+196 países &nbsp;|&nbsp; 736 partes de bandeira explicadas &nbsp;|&nbsp; 1.192 curiosidades &nbsp;|&nbsp; 12 modos de jogo &nbsp;|&nbsp; português e inglês
 
 [![Conferir](https://github.com/JefferML/atlasBandeira/actions/workflows/conferir.yml/badge.svg)](https://github.com/JefferML/atlasBandeira/actions/workflows/conferir.yml)
 
@@ -31,7 +33,9 @@ Quiz de bandeira costuma ensinar a decorar. Este quer que você entenda: por que
 
 ![O mesmo mapa-múndi dividido ao meio: carta náutica clara de um lado, painel escuro do outro](docs/temas.png)
 
-**Feito para parecer uma mesa de navegação.** De dia, uma carta náutica; à noite, o painel de um navio. A régua em volta do mapa marca latitude e longitude de verdade e muda de escala quando se aproxima. O magenta dos botões é a cor que as cartas náuticas usam para rotas e avisos. A letra dos títulos, B612, foi desenhada para painel de avião. A marca é metade globo, metade bandeira: o mastro é o eixo da Terra, com os 23,4 graus de inclinação dela.
+**Feito para parecer uma mesa de navegação.** De dia, uma carta náutica; à noite, o painel de um navio. A régua em volta do mapa marca latitude e longitude de verdade e muda de escala quando se aproxima. O magenta dos botões é a cor que as cartas náuticas usam para rotas e avisos. A letra dos títulos, B612, foi desenhada para painel de avião. A marca é uma bandeira que virou andorinha: o corte em V na ponta de uma bandeira se chama mesmo rabo de andorinha, e a ave, símbolo dos marinheiros, troca de continente todo ano.
+
+**Atualizado com o mundo.** Em 2026, a Coreia do Norte encurtou a bandeira, Honduras voltou ao azul-escuro, Nauru virou Naoero e a Guiné Equatorial mudou de capital. Tudo isso já está aqui.
 
 Também tem ranking por apelido, cards para estudar, guia de vexilologia (o estudo das bandeiras) e busca de curiosidades por assunto.
 
@@ -98,8 +102,9 @@ flowchart LR
 | `src/dados/`  | população, contornos, mapa e fontes; os textos ficam em `pt/` e `en/`                            |
 | `servidor/`   | o ranking: partida, placar, apelido e proteções                                                  |
 | `migracoes/`  | as tabelas do banco                                                                              |
+| `src/esqueleto.ts` | a página pré-desenhada, que aparece antes de o programa chegar                              |
 | `public/`     | as 196 bandeiras, o ícone, a imagem de prévia e os cabeçalhos de segurança                       |
-| `desenhos/`   | as bandeiras redesenhadas aqui: Síria, Quirguistão, Sudão do Sul e Honduras                      |
+| `desenhos/`   | as bandeiras redesenhadas aqui: Coreia do Norte, Honduras, Quirguistão, Síria e Sudão do Sul     |
 | `testes/`     | regras e dados (`unidade`), ranking (`servidor`) e o site inteiro (`navegador`)                  |
 
 **Para corrigir um texto:** procure o código do país em `src/dados/pt/historias.json` ou `partes.json` e mude também em `en/`. A página atualiza sozinha.
@@ -114,7 +119,7 @@ flowchart LR
 | `package.json`                   | os comandos (`npm run ...`) e a lista de ferramentas                                        |
 | `package-lock.json`              | a versão exata de cada ferramenta; não se edita à mão                                       |
 | `.npmrc`                         | proíbe que pacote baixado rode programa ao instalar                                         |
-| `vite.config.ts`                 | liga o Vite ao servidor da Cloudflare, para site e ranking rodarem juntos no seu computador |
+| `vite.config.ts`                 | junta o site e o servidor da Cloudflare no seu computador e monta a página pré-desenhada    |
 | `tsconfig.json`                  | o quanto o TypeScript é rígido: aqui, no máximo. O do servidor fica em `servidor/`          |
 | `biome.json`                     | o estilo do código: aspas, espaços e erros comuns                                           |
 | `wrangler.jsonc`                 | a publicação na Cloudflare: nome, banco, limites de pedido e a faxina diária                |
@@ -187,7 +192,7 @@ Código e textos sob a [licença MIT](LICENSE): pode usar, mudar e distribuir, m
 
 ## Próximos passos
 
-- [ ] Publicar on-line
+- [x] Publicar on-line
 - [ ] Testar em mais celulares
 - [ ] Linha do tempo: as bandeiras que cada país já teve
 

@@ -1,4 +1,4 @@
-// Tema claro ou escuro. Sem escolha, vale a preferência do aparelho; public/tema.js aplica a escolha antes do primeiro desenho.
+// Tema claro ou escuro. Sem escolha, vale a preferência do aparelho; public/antes.js aplica a escolha antes do primeiro desenho.
 import { salvar } from "./armazem";
 
 export type Tema = "claro" | "escuro";
