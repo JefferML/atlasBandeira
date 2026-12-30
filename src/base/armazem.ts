@@ -8,6 +8,15 @@ export function ler<T>(chave: string, padrao: T): T {
   }
 }
 
+/** Apaga tudo o que o atlas guardou aqui. */
+export function apagarTudo(): void {
+  try {
+    for (const chave of Object.keys(localStorage)) if (chave.startsWith("atlas-")) localStorage.removeItem(chave);
+  } catch {
+    /* sem armazenamento */
+  }
+}
+
 export function salvar(chave: string, valor: unknown): void {
   try {
     if (valor === null) localStorage.removeItem(chave);

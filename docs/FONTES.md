@@ -42,8 +42,8 @@ Tudo o que o projeto usa de fora é gratuito e permite este uso. Nada exige paga
 | Imagens das bandeiras, estrelas do Brasil, contorno das partes e proporção | [svg-country-flags](https://github.com/hampusborgos/country-flags)                                                     | domínio público                          | nada                                               |
 | Contornos dos países                                                       | [Natural Earth](https://www.naturalearthdata.com/), pelo pacote [world-atlas](https://github.com/topojson/world-atlas) | dados em domínio público, pacote ISC     | nada; o crédito é cortesia                         |
 | População, área e fronteiras                                               | [CIA World Factbook](https://github.com/factbook/factbook.json)                                                        | domínio público, obra do governo dos EUA | nada; o crédito é cortesia                         |
-| Letra Bricolage Grotesque                                                  | [ateliertriay/bricolage](https://github.com/ateliertriay/bricolage), pelo pacote [Fontsource](https://fontsource.org)  | SIL Open Font License 1.1                | levar a licença junto e não vender a fonte sozinha |
-| Letra Nunito                                                               | [googlefonts/nunito](https://github.com/googlefonts/nunito), pelo pacote [Fontsource](https://fontsource.org)          | SIL Open Font License 1.1                | levar a licença junto e não vender a fonte sozinha |
+| Letra B612                                                                 | [polarsys/b612](https://github.com/polarsys/b612), pelo pacote [Fontsource](https://fontsource.org)                    | SIL Open Font License 1.1                | levar a licença junto e não vender a fonte sozinha |
+| Letra Source Serif 4                                                       | [adobe-fonts/source-serif](https://github.com/adobe-fonts/source-serif), pelo pacote [Fontsource](https://fontsource.org) | SIL Open Font License 1.1             | levar a licença junto e não vender a fonte sozinha |
 
 As letras agora ficam no projeto, por isso o texto da licença delas vai junto, em `public/licenca-letras.txt`.
 
@@ -58,7 +58,7 @@ As ferramentas de montar e testar (Vite, TypeScript, Vitest, Playwright, axe, Bi
 
 ### Desenhos e código
 
-Ícones, ilustrações, as bandeiras de Síria, Quirguistão, Sudão do Sul e Honduras em `desenhos/` e o código foram feitos para este projeto. O quiz do JetPunk foi só referência de ideia: nenhum texto, imagem ou código veio de lá.
+A licença MIT, no arquivo [LICENSE](../LICENSE), vale para o código e para os textos. Ícones, marca, ilustrações, a moldura do mapa, as bandeiras de Síria, Quirguistão, Sudão do Sul e Honduras em `desenhos/` e o código foram feitos para este projeto. O quiz do JetPunk foi só referência de ideia: nenhum texto, imagem ou código veio de lá.
 
 ### O que saiu na versão 6
 

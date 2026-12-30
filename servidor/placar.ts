@@ -80,6 +80,7 @@ export async function registrarNoRanking(
   );
   const valores = [norm, partida.pontos, partida.acertos, partida.duracao, agora] as const;
   const [daSemana] = await env.DB.batch([gravar.bind(semana, ...valores), gravar.bind("geral", ...valores)]);
+  esquecerRanking(); // quem acabou de entrar quer se ver na lista
   const posicao = await env.DB.prepare(
     `SELECT 1 + COUNT(*) AS n FROM placar AS outros, placar AS eu
      WHERE eu.periodo = ?1 AND eu.apelido_norm = ?2 AND outros.periodo = ?1
@@ -90,14 +91,24 @@ export async function registrarNoRanking(
   return { posicao: posicao ?? 1, recorde: daSemana?.meta.changes === 1, ...(chave && { chave }) };
 }
 
+/** A última lista de cada período, por alguns segundos: mil pessoas olhando juntas custam uma leitura no banco. */
+const GUARDAR_POR = 10_000;
+const guardado = new Map<string, { ate: number; linhas: LinhaDoRanking[] }>();
+export const esquecerRanking = () => guardado.clear();
+
 export async function lerRanking(env: Env, periodo: Periodo, agora: number): Promise<{ linhas: LinhaDoRanking[] }> {
+  const qual = periodo === "geral" ? "geral" : semanaDe(agora);
+  const pronto = guardado.get(qual);
+  if (pronto && pronto.ate > agora) return { linhas: pronto.linhas };
   const { results } = await env.DB.prepare(
     `SELECT j.apelido, p.pontos, p.acertos, CAST(ROUND(p.duracao / 1000.0) AS INTEGER) AS segundos
      FROM placar AS p JOIN jogadores AS j USING (apelido_norm)
      WHERE p.periodo = ? ORDER BY p.pontos DESC, p.duracao, p.feito_em LIMIT ?`,
   )
-    .bind(periodo === "geral" ? "geral" : semanaDe(agora), LINHAS)
+    .bind(qual, LINHAS)
     .all<LinhaDoRanking>();
+  guardado.clear(); // a semana passada não fica ocupando memória
+  guardado.set(qual, { ate: agora + GUARDAR_POR, linhas: results });
   return { linhas: results };
 }
 
@@ -112,6 +123,7 @@ export async function apagarJogador(env: Env, corpo: Record<string, unknown>): P
     env.DB.prepare("DELETE FROM jogadores WHERE apelido_norm = ?1 AND chave_hash = ?2").bind(norm, hash),
   ]);
   if (apagado?.meta.changes !== 1) throw new Recusa("apelido-em-uso", 403);
+  esquecerRanking();
 }
 
 const SEMANAS_GUARDADAS = 8;

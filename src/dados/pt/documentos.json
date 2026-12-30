@@ -1,0 +1,113 @@
+{
+  "privacidade": {
+    "titulo": "Privacidade",
+    "data": "Última mudança: dezembro de 2026",
+    "resumo": "Dá para usar o site inteiro sem cadastro. Só o ranking guarda algo no servidor, e só se você decidir entrar nele.",
+    "partes": [
+      [
+        "O que fica só no seu navegador",
+        [
+          "Idioma, tema, recordes, bandeiras acertadas, agenda de revisão e palpites do dia. Isso não sai do seu aparelho, e ninguém além de você vê.",
+          "Não são cookies. Some tudo quando você limpa os dados do navegador ou usa o botão no fim desta página."
+        ]
+      ],
+      [
+        "O que o ranking guarda",
+        [
+          "Quando você escolhe um apelido e salva uma partida, o servidor guarda:",
+          [
+            "o apelido, os pontos, os acertos, o tempo e a data, que qualquer pessoa pode ver;",
+            "um código que confere a chave do apelido, sem guardar a chave;",
+            "a partida em andamento, por 1 dia."
+          ],
+          "Os resultados da semana ficam por 8 semanas. O recorde geral fica até você apagar.",
+          "Não use nome completo, telefone, escola nem e-mail como apelido."
+        ]
+      ],
+      [
+        "O endereço IP",
+        [
+          "Todo site recebe o endereço IP de quem acessa. Aqui ele serve só para contar os pedidos do último minuto e barrar ataques. Ele não é gravado no banco do jogo.",
+          "O site fica hospedado na Cloudflare, que também trata esse endereço para entregar e proteger as páginas, em servidores que podem estar fora do Brasil."
+        ]
+      ],
+      [
+        "O que não existe aqui",
+        [
+          "Anúncio, rastreador, cookie, medição de visitas, compra, conversa entre jogadores e venda de dados."
+        ]
+      ],
+      [
+        "Crianças e adolescentes",
+        [
+          "O conteúdo é para todas as idades, e o ranking é opcional. Quem tem menos de 12 anos deve chamar um responsável antes de entrar nele.",
+          "Responsáveis podem pedir a retirada de um apelido pelo contato abaixo, mesmo sem a chave."
+        ]
+      ],
+      [
+        "Seus direitos",
+        [
+          "A base para guardar o apelido é o seu consentimento, e você pode voltar atrás quando quiser: o botão para apagar está em {ranking} e funciona na hora. O uso do IP contra ataques se apoia no legítimo interesse de manter o site de pé.",
+          "Pela Lei Geral de Proteção de Dados (LGPD), você também pode perguntar o que está guardado, corrigir ou pedir a exclusão. Se a resposta não resolver, pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD)."
+        ]
+      ],
+      [
+        "Quem cuida disso",
+        [
+          "Jefferson Melo Lima, estudante, que fez e mantém o site. Contato: {contato}."
+        ]
+      ]
+    ]
+  },
+  "termos": {
+    "titulo": "Termos de uso",
+    "data": "Última mudança: dezembro de 2026",
+    "resumo": "O Atlas de Bandeiras é um projeto de estudo, gratuito e sem fins lucrativos. Ao usar o site, você concorda com as regras abaixo.",
+    "partes": [
+      [
+        "O ranking",
+        [
+          "O ranking é uma brincadeira, sem prêmio. Para ele ser justo:",
+          [
+            "jogue você mesmo, sem robô nem programa que responda no seu lugar;",
+            "não use apelido ofensivo, nem o nome de outra pessoa;",
+            "não tente mudar pontos nem usar o apelido dos outros."
+          ],
+          "Resultados e apelidos fora dessas regras podem ser apagados sem aviso. O ranking também pode ser zerado por um problema técnico."
+        ]
+      ],
+      [
+        "O servidor",
+        [
+          "Não sobrecarregue o site de propósito nem tente entrar onde não deve. Se achar uma falha, conte em particular: o caminho está no arquivo SECURITY.md do {codigo}."
+        ]
+      ],
+      [
+        "O conteúdo",
+        [
+          "Os textos foram escritos para este site e conferidos nas fontes listadas em cada ficha. Mesmo assim, pode haver erro. Para um trabalho, confira o dado na fonte.",
+          "A lista tem os 193 membros da ONU, mais Vaticano, Palestina e Taiwan. A lista, os nomes e as fronteiras do mapa servem ao jogo e não são uma posição política.",
+          "O site não tem ligação com governo, embaixada ou organização internacional."
+        ]
+      ],
+      [
+        "O que você pode reaproveitar",
+        [
+          "O código e os textos têm licença MIT: pode usar, mudar e distribuir, desde que mantenha o aviso de autoria. As imagens das bandeiras são de domínio público. As letras têm licença própria, a SIL Open Font License."
+        ]
+      ],
+      [
+        "Sem garantia",
+        [
+          "O site é oferecido como está. Ele pode mudar, ficar fora do ar ou acabar. Nada aqui tira direitos que a lei brasileira garante a você."
+        ]
+      ],
+      [
+        "Mudanças",
+        [
+          "Se estas regras mudarem, a data no alto muda junto, e a versão antiga continua no histórico do {codigo}. Como os seus dados são tratados está em {privacidade}."
+        ]
+      ]
+    ]
+  }
+}

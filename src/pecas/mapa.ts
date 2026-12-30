@@ -8,6 +8,7 @@ import { sortear } from "../base/sorteio";
 import type { Continente } from "../tipos";
 import { buscaDePais } from "./busca";
 import { type Caixa, enquadrar } from "./contornos";
+import { coordenada, criarMares, criarRegua } from "./graus";
 
 interface Vista {
   x: number;
@@ -51,6 +52,9 @@ export function criarMapa({ completo, aoEscolher, situacao }: Opcoes) {
   tela.setAttribute("aria-label", completo ? t.mapa.rotulo : t.mapa.rotuloDoJogo);
   const dica = el("div", { classe: "dica", hidden: true });
   const aviso = el("p", { classe: "aviso", "aria-live": "polite" });
+  const posicao = el("p", { classe: "posicao", "aria-hidden": "true", hidden: true });
+  const regua = criarRegua();
+  const mares = criarMares();
 
   const proporcao = () => (tela.clientWidth || 800) / (tela.clientHeight || 400);
 
@@ -75,6 +79,10 @@ export function criarMapa({ completo, aoEscolher, situacao }: Opcoes) {
     const unidade = v.l / (tela.clientWidth || 800); // quanto vale 1 pixel no mapa
     for (const { ponto } of formas.values()) ponto?.setAttribute("r", String(unidade * raio));
     tela.classList.toggle("perto", v.l < MUNDO.l * 0.8);
+    if (!tela.clientWidth) return;
+    mares.medir(unidade, tela.clientWidth);
+    const [dentro, fora] = [tela.getBoundingClientRect(), regua.elemento.getBoundingClientRect()];
+    regua.desenhar(v, tela.clientWidth, tela.clientHeight, { x: dentro.left - fora.left, y: dentro.top - fora.top });
   }
 
   function irPara(destino: Vista) {
@@ -150,7 +158,16 @@ export function criarMapa({ completo, aoEscolher, situacao }: Opcoes) {
       }
       formas.set(codigo, forma);
     }
-    tela.append(noSvg("use", { href: "#terra", class: "terra-fundo" }), camada, pontos);
+    // De baixo para cima: água funda, duas faixas de água rasa em volta da costa, linhas e nomes, terra.
+    const [fora, dentro] = MAPA.raso;
+    tela.append(
+      noSvg("path", { d: fora, class: "raso fora" }),
+      noSvg("path", { d: dentro, class: "raso" }),
+      mares.elemento,
+      noSvg("use", { href: "#terra", class: "terra-fundo" }),
+      camada,
+      pontos,
+    );
     const legenda = completo
       ? el(
           "ul",
@@ -167,18 +184,24 @@ export function criarMapa({ completo, aoEscolher, situacao }: Opcoes) {
       el(
         "div",
         { classe: "quadro" },
-        tela,
-        el("span", { classe: "mira", "aria-hidden": "true" }),
-        dica,
         el(
           "div",
-          { classe: "zoom" },
-          el("button", { "aria-label": t.mapa.aproximar, onclick: () => irPara(comZoom(0.55)) }, "+"),
-          el("button", { "aria-label": t.mapa.afastar, onclick: () => irPara(comZoom(1.8)) }, "−"),
+          { classe: "agua" },
+          tela,
+          el("span", { classe: "mira", "aria-hidden": "true" }),
+          dica,
+          el(
+            "div",
+            { classe: "zoom" },
+            el("button", { "aria-label": t.mapa.aproximar, onclick: () => irPara(comZoom(0.55)) }, "+"),
+            el("button", { "aria-label": t.mapa.afastar, onclick: () => irPara(comZoom(1.8)) }, "−"),
+          ),
+          completo && aviso,
+          completo && posicao,
         ),
-        completo && aviso,
-        legenda,
+        regua.elemento,
       ),
+      legenda,
     );
     ouvir();
     return novo;
@@ -269,6 +292,11 @@ export function criarMapa({ completo, aoEscolher, situacao }: Opcoes) {
     return (no as SVGElement | undefined)?.dataset.codigo;
   }
 
+  function mostrarPosicao(x: number, y: number) {
+    posicao.hidden = false;
+    posicao.textContent = coordenada(x, y);
+  }
+
   function teclado(e: KeyboardEvent) {
     const anda = vista.l * 0.06;
     const passos: Record<string, () => Vista> = {
@@ -289,6 +317,7 @@ export function criarMapa({ completo, aoEscolher, situacao }: Opcoes) {
       if (completo) {
         const codigo = naMira();
         aviso.textContent = codigo ? pais(codigo).nome : t.mapa.mar;
+        mostrarPosicao(vista.x + vista.l / 2, vista.y + vista.a / 2);
       }
     } else if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
@@ -337,6 +366,10 @@ export function criarMapa({ completo, aoEscolher, situacao }: Opcoes) {
       const codigo =
         completo && e.pointerType === "mouse" && !dedos.size && tela.contains(alvo) ? alvo.dataset.codigo : undefined;
       dica.hidden = !codigo;
+      if (completo && e.pointerType === "mouse") {
+        if (tela.contains(alvo)) mostrarPosicao(...noMapa(e.clientX, e.clientY));
+        else posicao.hidden = true;
+      }
       if (codigo) {
         const r = tela.getBoundingClientRect();
         dica.textContent = pais(codigo).nome;

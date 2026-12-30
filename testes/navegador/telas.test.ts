@@ -70,6 +70,89 @@ test("mapa pelo teclado: setas, zoom e Enter abrem o país da mira", async ({ pa
   await expect(page.locator("#janela")).toBeHidden();
 });
 
+test("tema: segue o aparelho, troca no botão e abre certo na próxima visita", async ({ page, vigia }) => {
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.goto("/");
+  const fundo = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  const noite = await fundo();
+  await page.getByRole("button", { name: "Usar o tema claro" }).click();
+  const dia = await fundo();
+  expect(dia).not.toBe(noite);
+  // Na volta, a cor já está certa antes de o programa principal rodar: a página não pisca.
+  await page.route("**/assets/*.js", (rota) => rota.abort());
+  await page.goto("/", { waitUntil: "commit" });
+  await expect(page.locator("html")).toHaveAttribute("data-tema", "claro");
+  await page.waitForLoadState();
+  vigia.length = 0; // os arquivos barrados aqui são de propósito
+  await page.unroute("**/assets/*.js");
+  await page.reload();
+  expect(await fundo()).toBe(dia);
+  await expect(page.getByRole("button", { name: "Usar o tema escuro" })).toBeVisible();
+});
+
+test("privacidade e termos: abrem pelo rodapé, e o botão apaga o que está no navegador", async ({ page }) => {
+  await page.goto("/");
+  await page.evaluate(() => {
+    localStorage.setItem("atlas-acertados", '["br","ar"]');
+    localStorage.setItem("de-outro-site", "fica");
+  });
+  await page.reload();
+  await expect(page.locator("#inicio")).toContainText("2 de 196");
+  await page.locator("#rodape").getByRole("link", { name: "Termos de uso" }).click();
+  await expect(page.locator("#termos h1")).toHaveText("Termos de uso");
+  await page.locator("#termos").getByRole("link", { name: "Privacidade" }).click();
+  await expect(page.locator("#privacidade h1")).toHaveText("Privacidade");
+  await expect(page.locator("#privacidade, #termos").filter({ hasText: /\{\w+\}/ })).toHaveCount(0);
+  await page.locator("#apagar-local").click();
+  await page.locator("#ficar").click();
+  expect(await page.evaluate(() => localStorage.getItem("atlas-acertados"))).toBeTruthy();
+  await page.locator("#apagar-local").click();
+  await page.locator("#sair").click();
+  await expect.poll(() => page.evaluate(() => Object.keys(localStorage))).toEqual(["de-outro-site"]);
+});
+
+test("dado estragado no navegador não impede o site de abrir", async ({ page }) => {
+  await page.goto("/");
+  for (const lixo of ['"texto"', "123", "[null,1,{}]", '{"br":null,"ar":{"etapa":"x"}}', "{quebrado", '{"dia":"x"}']) {
+    await page.evaluate((valor) => {
+      const nomes = ["acertados", "revisao", "dia", "dia-total", "apelido", "idioma", "tema", "recorde-opcoes"];
+      for (const nome of nomes) localStorage.setItem(`atlas-${nome}`, valor);
+    }, lixo);
+    for (const tela of ["inicio", "diaria", "ranking", "valendo"]) {
+      await page.goto(`/#/${tela}`);
+      await page.reload();
+      await expect(page.locator(`#${tela} h1`), `${tela} com ${lixo}`).toBeVisible();
+    }
+    await page.locator("[data-modo=opcoes]").click();
+    await expect(page.locator("#jogo .opcao").first()).toBeVisible();
+  }
+});
+
+test("a régua e a coordenada do mapa batem com o ponto do cursor", async ({ page, isMobile }) => {
+  test.skip(isMobile, "a coordenada segue o mouse");
+  await page.goto("/");
+  const mapa = page.locator("#inicio .mundo");
+  const caixa = await mapa.boundingBox();
+  if (!caixa) throw new Error("sem mapa");
+  await expect(page.locator("#inicio .regua")).toContainText("0°");
+  // O traço da régua que diz 40°O e o cursor na mesma vertical precisam dar a mesma longitude.
+  const marca = await page.locator("#inicio .regua text", { hasText: /^40°O$/ }).boundingBox();
+  if (!marca) throw new Error("sem a marca de 40°O");
+  await page.mouse.move(marca.x + marca.width / 2, caixa.y + caixa.height / 2);
+  await expect(page.locator("#inicio .posicao")).toHaveText(/ 40°O$/);
+});
+
+test("o cartão do link traz imagem, título e texto", async ({ page, request }) => {
+  await page.goto("/");
+  const meta = (nome: string) => page.locator(`meta[property="og:${nome}"]`).getAttribute("content");
+  expect(await meta("title")).toContain("196 bandeiras");
+  expect(await meta("image")).toMatch(/^(https:\/\/[^/]+)?\/previa\.png$/);
+  const imagem = await request.get("/previa.png");
+  expect(imagem.headers()["content-type"]).toBe("image/png");
+  const bytes = await imagem.body();
+  expect([bytes.readUInt32BE(16), bytes.readUInt32BE(20)]).toEqual([1200, 630]);
+});
+
 test("a CSP e os Trusted Types barram código injetado", async ({ page, vigia }) => {
   const resposta = await page.goto("/");
   const csp = resposta?.headers()["content-security-policy"] ?? "";

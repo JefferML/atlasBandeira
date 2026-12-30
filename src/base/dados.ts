@@ -40,7 +40,12 @@ export const GEOGRAFIA = geografiaBase as Record<string, Geografia>;
 export const RECORTES = recortesBase as unknown as Record<string, Recorte[]>;
 export const PROPORCOES = proporcoesBase as Record<string, number>;
 export const FONTES = fontesBase as unknown as Record<string, Par[]>;
-export const MAPA = mapaBase as unknown as { outras: string; paises: Record<string, Contorno> };
+export const MAPA = mapaBase as unknown as {
+  outras: string;
+  /** Água rasa em volta de toda a terra: a faixa de fora e a de dentro */
+  raso: [string, string];
+  paises: Record<string, Contorno>;
+};
 export const TODA_TERRA =
   MAPA.outras +
   Object.values(MAPA.paises)

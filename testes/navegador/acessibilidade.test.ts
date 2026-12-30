@@ -3,7 +3,18 @@ import { AxeBuilder } from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
 import { expect, test } from "./apoio";
 
-const TELAS = ["inicio", "diaria", "valendo", "explorar", "comparar", "guia", "curiosidades", "ranking"];
+const TELAS = [
+  "inicio",
+  "diaria",
+  "valendo",
+  "explorar",
+  "comparar",
+  "guia",
+  "curiosidades",
+  "ranking",
+  "privacidade",
+  "termos",
+];
 const MODOS = [
   "opcoes",
   "digitar",
@@ -16,7 +27,6 @@ const MODOS = [
   "vexilologia",
   "revisao",
 ];
-test.use({ contextOptions: { reducedMotion: "reduce" } });
 
 async function conferir(page: Page, onde: string, dentroDe = "body") {
   await page.waitForTimeout(350); // fim das trocas de cor: no meio delas, o contraste lido é outro
@@ -34,36 +44,42 @@ async function conferir(page: Page, onde: string, dentroDe = "body") {
   expect.soft(resumo, onde).toEqual([]);
 }
 
-test("todas as telas passam", async ({ page }) => {
-  test.setTimeout(90_000);
-  await page.goto("/");
-  for (const tela of TELAS) {
-    await page.goto(`/#/${tela}`);
-    await expect(page.locator(`#${tela} h1`)).toBeVisible();
-    expect.soft(await page.evaluate(() => scrollY), `${tela} abre no topo`).toBe(0);
-    await conferir(page, tela);
-  }
-});
+// De dia e de noite: cada tema tem as próprias cores, e o contraste precisa valer nos dois.
+for (const colorScheme of ["light", "dark"] as const) {
+  test.describe(colorScheme === "light" ? "tema claro" : "tema escuro", () => {
+    test.use({ colorScheme, contextOptions: { reducedMotion: "reduce" } });
+    test("todas as telas passam", async ({ page }) => {
+      test.setTimeout(90_000);
+      await page.goto("/");
+      for (const tela of TELAS) {
+        await page.goto(`/#/${tela}`);
+        await expect(page.locator(`#${tela} h1`)).toBeVisible();
+        expect.soft(await page.evaluate(() => scrollY), `${tela} abre no topo`).toBe(0);
+        await conferir(page, tela);
+      }
+    });
 
-test("todos os modos passam", async ({ page }) => {
-  test.setTimeout(90_000);
-  await page.goto("/");
-  for (const modo of MODOS) {
-    await page.locator(`[data-modo=${modo}]`).click();
-    await expect(page.locator("#jogo :is(h1, h2)").first()).toBeVisible();
-    await conferir(page, modo);
-  }
-});
+    test("todos os modos passam", async ({ page }) => {
+      test.setTimeout(90_000);
+      await page.goto("/");
+      for (const modo of MODOS) {
+        await page.locator(`[data-modo=${modo}]`).click();
+        await expect(page.locator("#jogo :is(h1, h2)").first()).toBeVisible();
+        await conferir(page, modo);
+      }
+    });
 
-test("a ficha e a lista de busca aberta passam", async ({ page }) => {
-  test.setTimeout(60_000);
-  await page.goto("/");
-  await page.getByRole("combobox", { name: "Buscar país no mapa" }).pressSequentially("bra");
-  await conferir(page, "busca aberta", ".atlas-barra");
-  await page.keyboard.press("Enter");
-  await expect(page.locator("#janela").getByRole("heading", { name: "Brasil" })).toBeVisible();
-  for (const aba of await page.locator("#janela").getByRole("tab").all()) {
-    await aba.click();
-    await conferir(page, `ficha, aba ${await aba.innerText()}`, "#janela");
-  }
-});
+    test("a ficha e a lista de busca aberta passam", async ({ page }) => {
+      test.setTimeout(60_000);
+      await page.goto("/");
+      await page.getByRole("combobox", { name: "Buscar país no mapa" }).pressSequentially("bra");
+      await conferir(page, "busca aberta", ".atlas-barra");
+      await page.keyboard.press("Enter");
+      await expect(page.locator("#janela").getByRole("heading", { name: "Brasil" })).toBeVisible();
+      for (const aba of await page.locator("#janela").getByRole("tab").all()) {
+        await aba.click();
+        await conferir(page, `ficha, aba ${await aba.innerText()}`, "#janela");
+      }
+    });
+  });
+}

@@ -2,7 +2,18 @@
 import type { Page } from "@playwright/test";
 import { expect, sobraDeLargura, test } from "./apoio";
 
-const TELAS = ["inicio", "explorar", "guia", "curiosidades", "ranking", "valendo", "diaria", "comparar"];
+const TELAS = [
+  "inicio",
+  "explorar",
+  "guia",
+  "curiosidades",
+  "ranking",
+  "valendo",
+  "diaria",
+  "comparar",
+  "privacidade",
+  "termos",
+];
 const MODOS = [
   "opcoes",
   "digitar",
@@ -32,12 +43,14 @@ const problemas = (page: Page) =>
       const solto = /absolute|fixed|sticky/.test(s.position) || e.tagName === "LI";
       return (
         !solto &&
-        Number.parseFloat(s.borderTopLeftRadius) >= 14 &&
+        Number.parseFloat(s.borderTopLeftRadius) >= 10 &&
         s.backgroundColor !== "rgba(0, 0, 0, 0)" &&
         r.height > 60 &&
         r.width > 90
       );
     });
+    if (!cartoes.length && !raiz.querySelector(".quadro, .abertura"))
+      achados.push("nenhum cartão encontrado: o teste não mediu nada");
     cartoes.forEach((a, i) => {
       for (const b of cartoes.slice(i + 1)) {
         if (a.contains(b) || b.contains(a)) continue;

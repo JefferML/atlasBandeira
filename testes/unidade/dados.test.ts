@@ -85,7 +85,7 @@ describe("dados comuns", () => {
     const deFora = arquivos.filter((f) =>
       /https?:\/\/(?!www\.w3\.org\/2000\/svg)/.test(readFileSync(`src/${f}`, "utf8")),
     );
-    expect(deFora).toEqual([]);
+    expect(deFora).toEqual(["base/site.ts"]); // só os links do rodapé e dos documentos
     expect(existsSync("public/_headers")).toBe(true);
   });
 });
@@ -144,9 +144,29 @@ describe("instalação", () => {
       expect(nomes, sistema).toContain(`@rolldown/binding-${sistema}`);
     }
   });
+  it("todo pacote tem o resumo que confere o download e vem do registro oficial", () => {
+    const { packages } = JSON.parse(readFileSync("package-lock.json", "utf8")) as {
+      packages: Record<string, { integrity?: string; resolved?: string }>;
+    };
+    const suspeitos = Object.entries(packages)
+      .filter(([nome]) => nome !== "") // o primeiro item é o próprio projeto
+      .filter(([, p]) => !p.integrity?.startsWith("sha512-") || !p.resolved?.startsWith("https://registry.npmjs.org/"));
+    expect(suspeitos.map(([nome]) => nome)).toEqual([]);
+  });
 });
 
 describe("as duas línguas", () => {
+  it("privacidade e termos têm as mesmas partes, e todo link entre chaves existe", () => {
+    const forma = (textos: typeof pt) =>
+      Object.values(textos.documentos).map(({ partes }) =>
+        partes.map(([, blocos]) => blocos.map((b) => (typeof b === "string" ? "texto" : b.length))),
+      );
+    expect(forma(en)).toEqual(forma(pt));
+    for (const textos of [pt, en]) {
+      const links = JSON.stringify(textos.documentos).match(/\{\w+\}/g) ?? [];
+      expect(new Set(links)).toEqual(new Set(["{ranking}", "{contato}", "{codigo}", "{privacidade}"]));
+    }
+  });
   it("têm o mesmo número de curiosidades e de partes em cada país", () => {
     for (const c of CODIGOS) {
       expect(en.historias[c]?.detalhes.length, c).toBe(pt.historias[c]?.detalhes.length);

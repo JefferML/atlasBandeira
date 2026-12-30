@@ -34,11 +34,28 @@ export function conferirOrigem(pedido: Request) {
 
 const TAMANHO_MAXIMO = 512; // o maior pedido de verdade tem perto de 120 letras
 
+/** Lê em pedaços e desiste no primeiro excesso. O tamanho que o pedido diz ter não vale nada: quem ataca não conta. */
+async function lerAte(pedido: Request, limite: number): Promise<string> {
+  const leitor = pedido.body?.getReader();
+  if (!leitor) return "";
+  const letras = new TextDecoder();
+  let texto = "";
+  let lidos = 0;
+  for (;;) {
+    const { done, value } = await leitor.read();
+    if (done) return texto + letras.decode();
+    lidos += value.byteLength;
+    if (lidos > limite) {
+      await leitor.cancel();
+      throw new Recusa("pedido-invalido", 413);
+    }
+    texto += letras.decode(value, { stream: true });
+  }
+}
+
 export async function lerCorpo(pedido: Request): Promise<Record<string, unknown>> {
   if (!pedido.headers.get("content-type")?.startsWith("application/json")) throw new Recusa("pedido-invalido", 415);
-  if (Number(pedido.headers.get("content-length") ?? 0) > TAMANHO_MAXIMO) throw new Recusa("pedido-invalido", 413);
-  const texto = await pedido.text();
-  if (texto.length > TAMANHO_MAXIMO) throw new Recusa("pedido-invalido", 413);
+  const texto = await lerAte(pedido, TAMANHO_MAXIMO);
   try {
     const corpo: unknown = JSON.parse(texto);
     if (corpo && typeof corpo === "object" && !Array.isArray(corpo)) return corpo as Record<string, unknown>;

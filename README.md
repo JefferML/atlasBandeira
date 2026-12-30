@@ -4,7 +4,7 @@
 
 **Toda bandeira conta uma história. Este atlas explica as 196, pedaço por pedaço.**
 
-![O atlas em uso: tocar nas partes da bandeira do Brasil, abrir o céu, jogar a bandeira do dia, montar a da Jamaica e comparar Noruega e Islândia](docs/atlas.gif)
+![O atlas em uso: tocar nas partes da bandeira do Brasil, abrir o céu, jogar a bandeira do dia, montar a da África do Sul e comparar Noruega e Islândia](docs/atlas.gif)
 
 196 países &nbsp;|&nbsp; 736 partes de bandeira explicadas &nbsp;|&nbsp; 884 curiosidades &nbsp;|&nbsp; 12 modos de jogo &nbsp;|&nbsp; português e inglês
 
@@ -19,11 +19,15 @@ Quiz de bandeira costuma ensinar a decorar. Este quer que você entenda: por que
 |                                                                                 |                                                                                                                                                                                                     |
 | ------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | ![Bandeira da Coreia do Sul com o sinal do céu aceso](docs/ficha.png)           | **Bandeira por partes.** A bandeira abre limpa. Toque numa cor, estrela ou brasão: só ela acende, o resto clareia e o texto explica. Ao lado ficam a história, as curiosidades, o mapa e as fontes. |
-| ![Bandeira do dia com três partes à mostra e a lista de países filtrada](docs/diaria.png)    | **Bandeira do dia.** A mesma para o mundo inteiro. Cada erro mostra mais um pedaço e diz a distância e a direção do país certo.                                                                     |
-| ![Bandeira da Jamaica pela metade, com as peças ao lado](docs/montar.png) | **Monte a bandeira.** Cada cor e cada figura no seu lugar, com duas peças que sobram.                                                                                                               |
+| ![Bandeira do dia coberta em parte e a lista de países filtrada](docs/diaria.png)    | **Bandeira do dia.** A mesma para o mundo inteiro. Cada erro mostra mais um pedaço e diz a distância e a direção do país certo.                                                                     |
+| ![Bandeira da África do Sul pela metade, com as peças ao lado](docs/montar.png) | **Monte a bandeira.** Cada cor e cada figura no seu lugar, com duas peças que sobram.                                                                                                               |
 | ![Noruega e Islândia lado a lado, com as outras duplas em cima](docs/comparar.png)  | **Comparar.** 24 duplas que confundem, uma cortina para passar de uma à outra e a dica para nunca mais trocar.                                                                                      |
 | ![Modo Onde fica, com o mapa sem nomes](docs/onde.png)                          | **Jogos no mapa.** Ache o país pedido, ou diga o nome e a bandeira do que está em verde.                                                                                                            |
 | ![Globo do Brasil com a estrela do Pará escolhida](docs/ceu.png)                | **O céu do Brasil.** As 27 estrelas são clicáveis e mostram o estado e a constelação.                                                                                                               |
+
+![O mesmo mapa-múndi dividido ao meio: carta náutica clara de um lado, painel escuro do outro](docs/temas.png)
+
+**Feito para parecer uma mesa de navegação.** De dia, uma carta náutica; à noite, o painel de um navio. A régua em volta do mapa marca latitude e longitude de verdade e muda de escala quando se aproxima. O magenta dos botões é a cor que as cartas náuticas usam para rotas e avisos. A letra dos títulos, B612, foi desenhada para painel de avião.
 
 Também tem ranking por apelido, cards para estudar, guia de vexilologia (o estudo das bandeiras) e busca de curiosidades por assunto.
 
@@ -37,6 +41,8 @@ npm run dev
 ```
 
 `npm ci` instala exatamente as versões testadas. Abra o endereço que aparecer, em geral `http://localhost:5173`. O ranking funciona ali também, com um banco local só seu.
+
+**No celular:** com o computador e o celular no mesmo Wi-Fi, rode `npm run celular` e abra no celular o endereço que aparece em `Network`. Se o Windows perguntar, permita o acesso em redes privadas. Copiar o resultado do dia só funciona no site publicado, porque o navegador exige conexão segura.
 
 ## Modos de jogo
 
@@ -88,11 +94,13 @@ flowchart LR
 | `src/dados/`  | população, contornos, mapa e fontes; os textos ficam em `pt/` e `en/`                            |
 | `servidor/`   | o ranking: partida, placar, apelido e proteções                                                  |
 | `migracoes/`  | as tabelas do banco                                                                              |
-| `public/`     | as 196 bandeiras, o ícone e os cabeçalhos de segurança                                           |
+| `public/`     | as 196 bandeiras, o ícone, a imagem de prévia e os cabeçalhos de segurança                       |
 | `desenhos/`   | as bandeiras redesenhadas aqui: Síria, Quirguistão, Sudão do Sul e Honduras                      |
 | `testes/`     | regras e dados (`unidade`), ranking (`servidor`) e o site inteiro (`navegador`)                  |
 
 **Para corrigir um texto:** procure o código do país em `src/dados/pt/historias.json` ou `partes.json` e mude também em `en/`. A página atualiza sozinha.
+
+**Para mudar uma cor:** todas estão no começo de `src/estilo.css`, em pares: `light-dark(de dia, à noite)`.
 
 <details>
 <summary><b>O que faz cada arquivo de configuração</b></summary>
@@ -101,6 +109,7 @@ flowchart LR
 | -------------------------------- | ------------------------------------------------------------------------------------------- |
 | `package.json`                   | os comandos (`npm run ...`) e a lista de ferramentas                                        |
 | `package-lock.json`              | a versão exata de cada ferramenta; não se edita à mão                                       |
+| `.npmrc`                         | proíbe que pacote baixado rode programa ao instalar                                         |
 | `vite.config.ts`                 | liga o Vite ao servidor da Cloudflare, para site e ranking rodarem juntos no seu computador |
 | `tsconfig.json`                  | o quanto o TypeScript é rígido: aqui, no máximo. O do servidor fica em `servidor/`          |
 | `biome.json`                     | o estilo do código: aspas, espaços e erros comuns                                           |
@@ -125,9 +134,9 @@ Na primeira vez, o teste no navegador precisa de `npx playwright install chromiu
 
 ## Segurança e privacidade
 
-No ranking, o navegador só manda a alternativa escolhida: sorteio, relógio e pontos são do servidor. O site não usa cookie, rastreador nem arquivo de fora, e o ranking guarda só apelido, pontos, tempo e data. O que cada proteção faz e o que ela não impede está em [docs/SEGURANCA.md](docs/SEGURANCA.md).
+No ranking, o navegador só manda a alternativa escolhida: sorteio, relógio e pontos são do servidor. O site não usa cookie, rastreador nem arquivo de fora, e o ranking guarda só apelido, pontos, tempo e data. O que cada proteção faz e o que ela não impede está em [SECURITY.md](SECURITY.md).
 
-O progresso fica no `localStorage`, a memória do próprio navegador. Limpar os dados do navegador apaga tudo.
+O progresso fica no `localStorage`, a memória do próprio navegador. Limpar os dados do navegador apaga tudo. As páginas Privacidade e Termos de uso, no rodapé do site, dizem isso a quem joga.
 
 <details>
 <summary><b>Publicar e cuidar do ranking</b></summary>
@@ -137,7 +146,14 @@ O site cabe no plano gratuito da Cloudflare, e o repositório pode continuar pri
 1. Crie uma conta em [dash.cloudflare.com](https://dash.cloudflare.com/sign-up) e ligue a verificação em duas etapas.
 2. `npx wrangler login` abre o navegador e pede a sua autorização. Nenhuma senha vai para o projeto.
 3. `npx wrangler d1 create atlas` cria o banco e mostra um `database_id`. Se ele perguntar se deve mudar o arquivo de configuração, responda não. Cole o número em `wrangler.jsonc`, no lugar dos zeros. Ele não é segredo.
-4. `npm run publicar` monta o site, cria as tabelas e envia. No fim aparece o endereço, terminado em `.workers.dev`.
+4. `npm run publicar` monta o site, cria as tabelas e envia. No fim aparece o endereço, como `https://atlas-de-bandeiras.SEU-NOME.workers.dev`. O `SEU-NOME` se troca no painel da Cloudflare, em Workers & Pages.
+5. Coloque esse endereço no `package.json`, em uma linha `"homepage": "https://..."`, e publique de novo. É o que faz a imagem aparecer quando o link é colado no LinkedIn.
+
+**Endereço próprio.** Com um domínio seu na Cloudflare, dá para barrar excesso de pedidos antes de ele chegar ao servidor:
+
+1. Em `wrangler.jsonc`, acrescente `"routes": [{ "pattern": "seudominio.com.br", "custom_domain": true }]` e mude `"workers_dev"` para `false`. Sem isso, o endereço antigo continuaria aberto e sem a proteção.
+2. No painel do domínio, em Security, crie a regra de limite do plano grátis: caminho que começa com `/api/`, mais de 20 pedidos em 10 segundos, bloquear.
+3. Atualize o `homepage` e publique.
 
 Ver os apelidos mais novos:
 
@@ -158,6 +174,8 @@ Os dois só funcionam com o login do dono da conta.
 ## Fontes e licenças
 
 Cada ficha tem uma aba com as páginas usadas. O método, os limites e a licença de cada item estão em [docs/FONTES.md](docs/FONTES.md). O que mudou em cada versão está no [CHANGELOG.md](CHANGELOG.md).
+
+Código e textos sob a [licença MIT](LICENSE): pode usar, mudar e distribuir, mantendo o aviso de autoria. As bandeiras são de domínio público, e as letras seguem a SIL Open Font License.
 
 ## Próximos passos
 

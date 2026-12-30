@@ -7,8 +7,14 @@ export interface Recorde {
   acertos: number;
 }
 
-const acertados = new Set(ler<string[]>("atlas-acertados", []));
-const agenda = ler<Record<string, Cartao>>("atlas-revisao", {});
+// O que está salvo pode ter sido mexido ou estragado: um item torto é ignorado, em vez de impedir o site de abrir.
+const salvos = ler<unknown>("atlas-acertados", []);
+const acertados = new Set(Array.isArray(salvos) ? salvos.filter((c) => typeof c === "string") : []);
+const agenda = Object.fromEntries(
+  Object.entries(ler<Record<string, Cartao | null>>("atlas-revisao", {})).filter(
+    (par): par is [string, Cartao] => Number.isFinite(par[1]?.vence) && Number.isFinite(par[1]?.etapa),
+  ),
+);
 const hoje = () => diaLocal(new Date());
 
 export const Progresso = {

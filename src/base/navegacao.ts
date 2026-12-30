@@ -8,6 +8,8 @@ export const TELAS = [
   "curiosidades",
   "comparar",
   "ranking",
+  "privacidade",
+  "termos",
   "diaria",
   "valendo",
   "jogo",

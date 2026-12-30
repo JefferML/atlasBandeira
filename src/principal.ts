@@ -1,6 +1,8 @@
 // Ponto de partida: monta o cabeçalho e a barra lateral e abre a primeira tela.
-import "@fontsource-variable/bricolage-grotesque";
-import "@fontsource-variable/nunito";
+import "@fontsource/b612/400.css";
+import "@fontsource/b612/700.css";
+import "@fontsource-variable/source-serif-4/wght.css";
+import "@fontsource-variable/source-serif-4/wght-italic.css";
 import "./estilo.css";
 import { PAISES, TODA_TERRA } from "./base/dados";
 import { el, porId, svg } from "./base/dom";
@@ -16,6 +18,8 @@ import {
   type Tela,
 } from "./base/navegacao";
 import { Progresso } from "./base/progresso";
+import { SITE } from "./base/site";
+import { aoMudarNoAparelho, temaAtual, trocarTema } from "./base/tema";
 import { type Modo, PESOS } from "./jogo/modos";
 import { jogar, partida } from "./jogo/partida";
 import { ligarTeclas } from "./jogo/respostas";
@@ -25,6 +29,7 @@ import { numeroDoDesafio } from "./regras/diaria";
 import { desenharComparar } from "./telas/comparar";
 import { abrirCuriosidades } from "./telas/curiosidades";
 import { desenharDiaria, hojeNoDesafio } from "./telas/diaria";
+import { desenharDocumento } from "./telas/documentos";
 import { abrirExplorar, ligarSetas } from "./telas/explorar";
 import { abrirGuia } from "./telas/guia";
 import { desenharInicio, Mapa } from "./telas/inicio";
@@ -41,12 +46,19 @@ const PAGINAS = {
   ranking: "M5 20v-7h4v7M10 20V5h4v15M15 20v-10h4v10M3 20h18",
 } as const;
 
+const SOL = traco(
+  "M12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5",
+);
+const LUA = traco("M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z");
+
 registrarTela("inicio", desenharInicio);
 registrarTela("explorar", () => abrirExplorar());
 registrarTela("guia", () => abrirGuia());
 registrarTela("curiosidades", abrirCuriosidades);
 registrarTela("comparar", desenharComparar);
 registrarTela("ranking", desenharRanking);
+registrarTela("privacidade", () => desenharDocumento("privacidade"));
+registrarTela("termos", () => desenharDocumento("termos"));
 registrarTela("diaria", desenharDiaria);
 registrarTela("valendo", desenharValendo);
 
@@ -138,6 +150,31 @@ function montarPagina() {
   // O nome lido em voz alta começa pelo que está escrito no botão.
   trocar.setAttribute("aria-label", `${outro.toUpperCase()}: ${t.trocarIdioma}`);
   trocar.onclick = () => trocarIdioma(outro);
+
+  const tema = porId("tema");
+  const mostrarTema = () => {
+    const outroTema = temaAtual() === "claro" ? "escuro" : "claro";
+    tema.replaceChildren(svg(outroTema === "escuro" ? LUA : SOL));
+    tema.setAttribute("aria-label", t.tema[outroTema]);
+    tema.title = t.tema[outroTema];
+  };
+  tema.onclick = () => {
+    trocarTema();
+    mostrarTema();
+  };
+  aoMudarNoAparelho(mostrarTema);
+  mostrarTema();
+
+  porId("rodape").append(
+    el("p", {}, t.rodape.feitoPor),
+    el(
+      "nav",
+      { "aria-label": t.rodape.rotulo },
+      el("a", { href: "#/privacidade" }, t.paginas.privacidade),
+      el("a", { href: "#/termos" }, t.paginas.termos),
+      el("a", { href: SITE.repositorio, rel: "noopener" }, t.rodape.codigo),
+    ),
+  );
   porId("voltar-partida").onclick = () => mostrarTela("jogo");
   porId("marca").onclick = () => irPara("inicio");
 }

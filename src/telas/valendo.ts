@@ -17,6 +17,7 @@ import {
   type PerguntaServida,
   SEGUNDOS_POR_BANDEIRA,
 } from "../regras/ranking";
+import { comLigacoes } from "./documentos";
 
 let emJogo = false;
 let relogio = 0;
@@ -193,6 +194,7 @@ function formulario(ficha: string): HTMLElement {
     forma,
     recado,
     el("p", { classe: "apoio", id: "aviso-apelido" }, t.valendo.aviso),
+    el("p", { classe: "apoio" }, comLigacoes(t.valendo.concordo)),
   );
   return caixa;
 }

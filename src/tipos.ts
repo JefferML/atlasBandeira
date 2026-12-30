@@ -68,6 +68,15 @@ export interface Textos {
   ceu: { constelacoes: Record<string, Par>; estrelas: Par[] };
   duplas: Record<string, string>;
   fontes: Record<string, string>;
+  documentos: Record<"privacidade" | "termos", Documento>;
+}
+
+/** Página de texto. Cada parte tem um título e blocos: um parágrafo ou uma lista. */
+export interface Documento {
+  titulo: string;
+  data: string;
+  resumo: string;
+  partes: [string, (string | string[])[]][];
 }
 
 export interface Contorno {

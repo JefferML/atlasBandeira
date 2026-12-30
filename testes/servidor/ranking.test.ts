@@ -3,8 +3,8 @@ import { env, SELF } from "cloudflare:test";
 import { beforeEach, describe, expect, it } from "vitest";
 import { conferirApelido, normalizarApelido } from "../../servidor/apelido";
 import { julgar, type Partida } from "../../servidor/partida";
-import { limpar, semanaDe } from "../../servidor/placar";
-import { visitante } from "../../servidor/protecao";
+import { esquecerRanking, limpar, semanaDe } from "../../servidor/placar";
+import { lerCorpo, visitante } from "../../servidor/protecao";
 import type { Abertura, LinhaDoRanking, Registro, Veredito } from "../../src/regras/ranking";
 
 const SITE = "https://atlas.teste";
@@ -12,6 +12,7 @@ let ip = 0;
 // Cada teste começa com o banco vazio e um endereço novo, para um não atrapalhar o outro.
 beforeEach(async () => {
   ip++;
+  esquecerRanking();
   await env.DB.batch(["partidas", "placar", "jogadores"].map((tabela) => env.DB.prepare(`DELETE FROM ${tabela}`)));
 });
 
@@ -37,9 +38,7 @@ async function pedir(
 }
 const comecar = async () => (await pedir("POST", "partidas", {})).corpo as Abertura;
 const noBanco = async () =>
-  (await env.DB.prepare(
-    "SELECT * FROM partidas ORDER BY criada_em DESC, rowid DESC LIMIT 1",
-  ).first<Partida>()) as Partida;
+  (await env.DB.prepare("SELECT * FROM partidas ORDER BY criada_em DESC LIMIT 1").first<Partida>()) as Partida;
 /** Finge que a bandeira foi mostrada há "ms": os testes não precisam esperar de verdade. */
 const voltarRelogio = (ms: number) =>
   env.DB.prepare("UPDATE partidas SET servida_em = servida_em - ? WHERE estado = 'aberta'").bind(ms).run();
@@ -207,6 +206,37 @@ describe("proteção das rotas", () => {
       (await pedir("POST", "partidas", "a=1", undefined, { "content-type": "application/x-www-form-urlencoded" }))
         .status,
     ).toBe(415);
+  });
+  it("corta o pedido gigante que não diz o tamanho, sem ler tudo", async () => {
+    let enviados = 0;
+    const gigante = new ReadableStream({
+      pull(fio) {
+        enviados += 65_536;
+        if (enviados > 50e6) fio.close();
+        else fio.enqueue(new Uint8Array(65_536).fill(97));
+      },
+    });
+    const pedido = new Request(`${SITE}/api/partidas`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: gigante,
+    });
+    await expect(lerCorpo(pedido)).rejects.toMatchObject({ status: 413 });
+    expect(enviados).toBeLessThan(1e6);
+  });
+  it("cada pedido custa no máximo uma gravação no banco", async () => {
+    const abrir = await env.DB.prepare(
+      "INSERT INTO partidas (ficha_hash, numero, codigo, opcoes, usadas, servida_em, criada_em) VALUES ('a', 1, 'br', 'br', 'br', 1, 1)",
+    ).run();
+    expect(abrir.meta.rows_written).toBe(1);
+  });
+  it("muita gente vendo o ranking lê o banco uma vez só, e quem entra aparece na hora", async () => {
+    await registrar(await jogar(1), "Ana");
+    expect(await ranking()).toHaveLength(1);
+    await env.DB.exec("DELETE FROM placar"); // por fora: se a segunda leitura fosse ao banco, viria vazia
+    expect(await ranking()).toHaveLength(1);
+    await registrar(await jogar(2), "Beto");
+    expect((await ranking()).map((l) => l.apelido)).toEqual(["Beto"]);
   });
   it("limita quantas partidas cada visitante abre por minuto", async () => {
     const respostas = [];

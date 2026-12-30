@@ -1,5 +1,34 @@
 # Histórico de versões
 
+## Versão 11
+
+**Visual**
+
+- Estética de mesa de navegação: carta náutica de dia, painel de navio à noite. Nenhum fundo é branco puro.
+- Tema claro e escuro. Segue o aparelho, e o botão no alto troca.
+- O mapa ganhou moldura graduada com latitude e longitude, faixas de água rasa, nome dos oceanos, equador e a coordenada do cursor.
+- Marca nova: um mapa dobrado que também é uma bandeira. Letras novas: B612, feita para painel de avião, e Source Serif, para leitura.
+- Imagem de prévia quando o link é colado no LinkedIn ou no WhatsApp.
+
+**Segurança**
+
+- Pedido gigante que não diz o tamanho agora é cortado em 512 bytes. Antes, o servidor lia tudo para só depois recusar.
+- Abrir uma partida grava uma linha no banco, e não três. A lista do ranking fica na memória por 10 segundos.
+- `package-lock.json` completo: 139 dos 247 pacotes estavam sem o resumo que confere o download.
+- Pacote baixado não roda programa ao instalar.
+- Dado estragado no navegador não impede mais o site de abrir.
+- O painel do banco de teste não responde a outros aparelhos do Wi-Fi.
+
+**Regras e licença**
+
+- Licença MIT.
+- Páginas de Privacidade e Termos de uso, em português e inglês, e um botão que apaga tudo o que o site guardou no navegador.
+
+**Por dentro**
+
+- `npm run celular` abre o site no celular pelo Wi-Fi de casa.
+- A acessibilidade é testada nos dois temas.
+
 ## Versão 10
 
 **Jogos novos**

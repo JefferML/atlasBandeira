@@ -1,14 +1,17 @@
 {
   "name": "atlas-de-bandeiras",
-  "version": "10.0.0",
+  "version": "11.0.0",
   "private": true,
   "description": "Quiz e atlas das 196 bandeiras do mundo",
+  "license": "MIT",
+  "author": "Jefferson Melo Lima",
   "type": "module",
   "engines": {
     "node": ">=22.19"
   },
   "scripts": {
     "dev": "npm run banco:local && vite",
+    "celular": "npm run previa -- --host",
     "build": "npm run tipos && vite build",
     "previa": "npm run build && npm run banco:local && vite preview",
     "tipos": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p servidor/tsconfig.json",
@@ -21,10 +24,6 @@
     "banco:local": "wrangler d1 migrations apply DB --local --force",
     "banco:remoto": "wrangler d1 migrations apply DB --remote",
     "publicar": "npm run build && npm run banco:remoto && wrangler deploy"
-  },
-  "dependencies": {
-    "@fontsource-variable/bricolage-grotesque": "^6.0.2",
-    "@fontsource-variable/nunito": "^6.0.1"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
@@ -41,5 +40,9 @@
   },
   "overrides": {
     "playwright-core": "1.63.0"
+  },
+  "dependencies": {
+    "@fontsource-variable/source-serif-4": "^6.0.2",
+    "@fontsource/b612": "^6.0.0"
   }
 }

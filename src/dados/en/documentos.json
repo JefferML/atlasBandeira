@@ -1,0 +1,113 @@
+{
+  "privacidade": {
+    "titulo": "Privacy",
+    "data": "Last changed: December 2026",
+    "resumo": "You can use the whole site without signing up. Only the ranking stores anything on the server, and only if you decide to join it.",
+    "partes": [
+      [
+        "What stays in your browser",
+        [
+          "Language, theme, records, flags you got right, review schedule and daily guesses. This never leaves your device, and nobody but you sees it.",
+          "These are not cookies. Everything goes away when you clear your browser data or use the button at the end of this page."
+        ]
+      ],
+      [
+        "What the ranking stores",
+        [
+          "When you choose a nickname and save a game, the server stores:",
+          [
+            "the nickname, points, correct answers, time and date, which anyone can see;",
+            "a code that checks the nickname key, without storing the key itself;",
+            "the game in progress, for 1 day."
+          ],
+          "Weekly results stay for 8 weeks. The all-time record stays until you delete it.",
+          "Do not use your full name, phone number, school or email as a nickname."
+        ]
+      ],
+      [
+        "Your IP address",
+        [
+          "Every website receives the IP address of its visitors. Here it is used only to count the requests of the last minute and block attacks. It is not written to the game database.",
+          "The site is hosted by Cloudflare, which also handles that address to deliver and protect the pages, on servers that may be outside Brazil."
+        ]
+      ],
+      [
+        "What you will not find here",
+        [
+          "Ads, trackers, cookies, visit statistics, purchases, chat between players or the sale of data."
+        ]
+      ],
+      [
+        "Children and teenagers",
+        [
+          "The content is for all ages, and the ranking is optional. Anyone under 12 should call a parent or guardian before joining it.",
+          "Parents and guardians can ask for a nickname to be removed through the contact below, even without the key."
+        ]
+      ],
+      [
+        "Your rights",
+        [
+          "The basis for storing the nickname is your consent, and you can change your mind at any time: the delete button is in {ranking} and works immediately. Using the IP address against attacks relies on the legitimate interest of keeping the site up.",
+          "Under the Brazilian data protection law (LGPD), you can also ask what is stored, correct it or request its deletion. If the answer does not solve it, you can complain to the Brazilian data protection authority (ANPD)."
+        ]
+      ],
+      [
+        "Who looks after this",
+        [
+          "Jefferson Melo Lima, the student who built and maintains the site. Contact: {contato}."
+        ]
+      ]
+    ]
+  },
+  "termos": {
+    "titulo": "Terms of use",
+    "data": "Last changed: December 2026",
+    "resumo": "The Atlas of Flags is a free, non-profit study project. By using the site, you agree to the rules below.",
+    "partes": [
+      [
+        "The ranking",
+        [
+          "The ranking is just for fun, with no prize. To keep it fair:",
+          [
+            "play it yourself, without a bot or a program that answers for you;",
+            "do not use an offensive nickname or another person's name;",
+            "do not try to change points or use other people's nicknames."
+          ],
+          "Results and nicknames that break these rules can be deleted without notice. The ranking can also be reset because of a technical problem."
+        ]
+      ],
+      [
+        "The server",
+        [
+          "Do not overload the site on purpose or try to get in where you should not. If you find a flaw, report it privately: the SECURITY.md file in the {codigo} explains how."
+        ]
+      ],
+      [
+        "The content",
+        [
+          "The texts were written for this site and checked against the sources listed for each country. There may still be mistakes. For school or work, check the fact at its source.",
+          "The list has the 193 UN members, plus Vatican City, Palestine and Taiwan. The list, the names and the borders on the map serve the game and are not a political position.",
+          "The site has no ties to any government, embassy or international organisation."
+        ]
+      ],
+      [
+        "What you can reuse",
+        [
+          "The code and the texts are under the MIT licence: you can use, change and share them as long as you keep the credit notice. The flag images are in the public domain. The typefaces have their own licence, the SIL Open Font License."
+        ]
+      ],
+      [
+        "No warranty",
+        [
+          "The site is offered as is. It may change, go offline or come to an end. Nothing here takes away rights that Brazilian law gives you."
+        ]
+      ],
+      [
+        "Changes",
+        [
+          "If these rules change, the date at the top changes too, and the old version stays in the history of the {codigo}. How your data is handled is explained in {privacidade}."
+        ]
+      ]
+    ]
+  }
+}

@@ -5,8 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Atlas de Bandeiras</title>
   <meta name="description" content="Quiz e atlas das 196 bandeiras do mundo: o que cada cor, estrela e brasão quer dizer.">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#12323b">
+  <script src="/tema.js"></script>
   <link rel="icon" href="/icone.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icone-180.png">
+  <!-- O cartão que aparece ao colar o link no LinkedIn ou no WhatsApp. %ENDERECO% vem de "homepage", no package.json. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Atlas de Bandeiras">
+  <meta property="og:title" content="Atlas de Bandeiras: quiz e atlas das 196 bandeiras do mundo">
+  <meta property="og:description" content="Doze jeitos de jogar, um mapa que se pinta e o que cada cor, estrela e brasão quer dizer.">
+  <meta property="og:url" content="%ENDERECO%/">
+  <meta property="og:image" content="%ENDERECO%/previa.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mapa-múndi em estilo de carta náutica, com países pintados e o nome Atlas de Bandeiras.">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
   <a id="pular" class="pular" href="#principal">Pular para o conteúdo</a>
@@ -15,11 +29,12 @@
 
   <header class="topo">
     <button type="button" class="marca" id="marca">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 29V3" class="mastro"/><path d="M7 5c6-4 10 4 18 0v13c-8 4-12-4-18 0z" class="pano"/></svg>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path class="m1" d="M2 8l9-3.5v20L2 28z"/><path class="m2" d="M11 4.5L21 8v20l-10-3.5z"/><path class="m3" d="M21 8l9-3.5v20L21 28z"/><path class="m4" d="M16 9.500l1.700 5.100 4.800 1.700-4.800 1.700L16 23.100l-1.700-5.100-4.800-1.700 4.800-1.700z"/></svg>
       <span id="marca-nome">Atlas de Bandeiras</span>
     </button>
     <nav id="nav-paginas"></nav>
     <button type="button" id="voltar-partida" class="botao pequeno" hidden></button>
+    <button type="button" id="tema" class="idioma"></button>
     <button type="button" id="idioma" class="idioma"></button>
   </header>
 
@@ -39,6 +54,9 @@
       <section id="curiosidades" class="tela" hidden></section>
       <section id="comparar" class="tela" hidden></section>
       <section id="ranking" class="tela" hidden></section>
+      <section id="privacidade" class="tela" hidden></section>
+      <section id="termos" class="tela" hidden></section>
+      <footer id="rodape" class="rodape"></footer>
       <noscript>O atlas precisa de JavaScript para funcionar. / This atlas needs JavaScript.</noscript>
     </main>
   </div>
