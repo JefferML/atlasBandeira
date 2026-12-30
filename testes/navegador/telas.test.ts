@@ -15,6 +15,47 @@ test("ranking cheio: cabe na largura, mesmo com apelido comprido", async ({ page
   await expect(page.locator("#ranking tbody tr").nth(2)).toContainText("3s");
 });
 
+test("valendo: o relógio e as quatro alternativas cabem na tela, sem rolar", async ({ page, isMobile }) => {
+  await page.route("**/api/partidas", (rota) =>
+    rota.fulfill({
+      status: 201,
+      json: {
+        ficha: "f".repeat(64),
+        // Os nomes mais compridos, que ocupam mais linhas
+        pergunta: {
+          numero: 25,
+          segundos: 6,
+          efeito: "semCor",
+          opcoes: ["vc", "cd", "ba", "st"],
+          imagem: "/bandeiras/vc.webp",
+        },
+      },
+    }),
+  );
+  const tamanhos = isMobile
+    ? [
+        [390, 760],
+        [360, 560],
+      ]
+    : [[1366, 660]]; // já sem as barras do navegador
+  for (const [width = 0, height = 0] of tamanhos) {
+    await page.setViewportSize({ width, height });
+    await page.goto("/#/valendo");
+    await page.reload();
+    await page.locator("#valendo-comecar").click();
+    const [cabecalho, relogio, ultima, barra] = await Promise.all(
+      ["#marca", "#valendo .tempo", "#valendo .opcao:last-child", "#nav-paginas"].map((s) =>
+        page.locator(s).boundingBox(),
+      ),
+    );
+    const fim = isMobile ? (barra?.y ?? 0) : height;
+    const quando = `${width}x${height}`;
+    expect(relogio?.y, quando).toBeGreaterThan((cabecalho?.y ?? 0) + (cabecalho?.height ?? 0));
+    expect((ultima?.y ?? 0) + (ultima?.height ?? 0), quando).toBeLessThanOrEqual(fim);
+    expect(await sobraDeLargura(page)).toBe(0);
+  }
+});
+
 test("troca para inglês e lembra da escolha", async ({ page }) => {
   await page.goto("/");
   await page.locator("#idioma").click();

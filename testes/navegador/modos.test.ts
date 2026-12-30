@@ -1,10 +1,12 @@
 import type { Page } from "@playwright/test";
 import partes from "../../src/dados/pt/partes.json" with { type: "json" };
 import recortes from "../../src/dados/recortes.json" with { type: "json" };
+import medidas from "../../src/dados/rivais.json" with { type: "json" };
 import { bandeiraNaTela, codigoDe, expect, nomeDe, test } from "./apoio";
 
 const PARTES = partes as unknown as Record<string, [string, string][]>;
 const RECORTES = recortes as unknown as Record<string, [string, string][]>;
+const RIVAIS = medidas.rivais as Record<string, Record<string, string>>;
 const naPergunta = async (page: Page) => bandeiraNaTela(await page.locator("#jogo .moldura img").getAttribute("src"));
 const comecar = async (page: Page, modo: string) => {
   await page.goto("/");
@@ -169,4 +171,28 @@ test("trocar de modo no meio de uma sequência pergunta antes, com a janela do j
   await page.locator("[data-tela=guia]").click();
   await page.locator("#voltar-partida").click();
   await expect(page.locator("#placar")).toContainText("Seguidas3");
+});
+
+test("distorcida: a bandeira muda, e as alternativas dão para separar", async ({ page }) => {
+  const FILTROS: Record<string, [string, RegExp]> = {
+    espelhada: ["transform", /matrix\(-1/],
+    semCor: ["filter", /grayscale/],
+    desfocada: ["filter", /blur/],
+    coresTrocadas: ["filter", /hue-rotate/],
+  };
+  await comecar(page, "distorcida");
+  for (let i = 0; i < 5; i++) {
+    const img = page.locator("#jogo .moldura img");
+    const codigo = await naPergunta(page);
+    const efeito = (await img.getAttribute("class"))?.match(/efeito-(\w+)/)?.[1] ?? "";
+    const [propriedade, valor] = FILTROS[efeito] ?? ["filter", /nunca/];
+    await expect(img).toHaveCSS(propriedade, valor);
+    const podem = RIVAIS[codigo]?.[efeito]?.split(" ").map(nomeDe) ?? [];
+    const nomes = await page.locator("#jogo .opcao span").allTextContents();
+    expect(nomes).toHaveLength(4);
+    expect(nomes.filter((n) => n !== nomeDe(codigo) && !podem.includes(n))).toEqual([]);
+    await page.getByRole("button", { name: nomeDe(codigo), exact: true }).click();
+    await acertou(page);
+    await seguir(page);
+  }
 });

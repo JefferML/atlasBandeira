@@ -157,19 +157,13 @@ export const pt = {
     fontes: "Páginas usadas para conferir estes textos:",
     estimativa: (ano: number) => `A população é uma estimativa de ${ano}.`,
   },
-  andorinhas: [
-    "A andorinha-azul passa o verão no interior de São Paulo e volta para a América do Norte para fazer ninho: são uns 8 mil km de cada vez.",
-    "Marinheiros tatuavam uma andorinha a cada 5 mil milhas navegadas, uns 9 mil km. Duas no peito eram sinal de veterano.",
-    "Ver uma andorinha queria dizer terra perto. Por isso ela virou sinal de boa viagem, e é a marca deste atlas.",
-    "Andorinhas bebem água e tomam banho sem pousar: passam rente ao lago com o bico aberto.",
-    'Uma bandeira com duas pontas na ponta de fora, como a de Ohio, é chamada de "rabo de andorinha".',
-    "Clicou na andorinha certa! Agora experimente cinco cliques seguidos na do cabeçalho.",
-  ],
   ceu: { globo: "Globo da bandeira do Brasil", toque: "Toque em uma estrela ou escolha uma constelação." },
   busca: {
     nenhum: "Nenhum lugar com esse nome.",
     cafe: "Café? Só perguntando ao bule.",
     cha: "Chá? O bule está logo ali.",
+    /** O que a pessoa pode escrever para chegar ao bule, sem acento */
+    bebidas: { cafe: ["cafe", "coffee", "bule", "418"], cha: ["cha", "tea"] },
     total: (n: number) => (n === 1 ? "1 lugar" : `${n} lugares`),
   },
   jogo: {
@@ -323,11 +317,13 @@ export const pt = {
     comecar: "Começar",
     verRanking: "Ver o ranking",
     resumo: "Uma bandeira por vez, das fáceis às difíceis. O servidor confere cada resposta.",
-    regras: (s: number) => [
-      `Você tem ${s} segundos por bandeira.`,
+    regras: (tempo: { inicial: number; minimo: number; encolheACada: number }, distorcida: number) => [
+      `Você começa com ${tempo.inicial} segundos por bandeira. A cada ${tempo.encolheACada} acertos, perde 1, até ficar com ${tempo.minimo}.`,
+      `Da ${distorcida}ª em diante, a bandeira vem distorcida: espelhada, sem cor, desfocada ou com as cores trocadas.`,
       "O primeiro erro encerra a partida.",
-      "Vale 10, 20 ou 30 pontos, conforme a dificuldade. No empate, ganha quem respondeu mais rápido.",
+      "Vale 10, 20 ou 30 pontos, conforme a dificuldade, e o dobro se vier distorcida. No empate, ganha quem respondeu mais rápido.",
     ],
+    vaiDistorcer: "A próxima já vem distorcida e vale o dobro.",
     regraTeclado: "As teclas 1 a 4 também respondem.",
     tempo: "Tempo restante",
     motivos: {

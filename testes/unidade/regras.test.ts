@@ -1,12 +1,14 @@
 import { describe, expect, it } from "vitest";
+import { assinatura } from "../../ferramentas/assinatura";
 import { comSemente, embaralhar } from "../../src/base/sorteio";
 import { normalizar } from "../../src/base/texto";
 import partesEn from "../../src/dados/en/partes.json";
 import paises from "../../src/dados/paises.json";
 import partes from "../../src/dados/pt/partes.json";
 import recortes from "../../src/dados/recortes.json";
+import gravados from "../../src/dados/rivais.json";
 import territorios from "../../src/dados/territorios.json";
-import { alternativas, PARECIDAS } from "../../src/regras/alternativas";
+import { alternativas } from "../../src/regras/alternativas";
 import { area } from "../../src/regras/area";
 import { procurar, trecho } from "../../src/regras/busca";
 import {
@@ -22,8 +24,11 @@ import {
   somarResultado,
 } from "../../src/regras/diaria";
 import { direcao, quilometros } from "../../src/regras/distancia";
+import { distorcer, EFEITOS, efeitosDe, type Rivais } from "../../src/regras/distorcao";
 import { criarPecas, daParaMontar, distanciaDeCor, encaixa } from "../../src/regras/montagem";
+import { PARECIDAS } from "../../src/regras/parecidas";
 import { pontosDaBandeira } from "../../src/regras/pontuacao";
+import { segundosDe, vemDistorcida } from "../../src/regras/ranking";
 import { aoAcertar, aoErrar, INTERVALOS, venceu } from "../../src/regras/revisao";
 import { parecidas, perguntaDeParte, sentido } from "../../src/regras/significado";
 import { ponto as pontoDoVoo } from "../../src/regras/voo";
@@ -109,11 +114,9 @@ describe("distância e direção", () => {
 describe("alternativas", () => {
   it("são quatro, diferentes, com a certa no meio delas", () => {
     for (const certo of paises) {
-      for (const comParecidas of [true, false]) {
-        const codigos = alternativas(certo, paises, Math.random, comParecidas).map((p) => p.codigo);
-        expect(new Set(codigos).size, certo.codigo).toBe(4);
-        expect(codigos).toContain(certo.codigo);
-      }
+      const codigos = alternativas(certo, paises).map((p) => p.codigo);
+      expect(new Set(codigos).size, certo.codigo).toBe(4);
+      expect(codigos).toContain(certo.codigo);
     }
   });
   it("nos territórios e em tudo junto também", () => {
@@ -129,6 +132,66 @@ describe("alternativas", () => {
   it("as parecidas existem no atlas", () => {
     const existem = TODOS.map((p) => p.codigo);
     expect(PARECIDAS.flat().filter((c) => !existem.includes(c))).toEqual([]);
+  });
+});
+
+describe("bandeira distorcida", () => {
+  const rivais: Rivais = gravados.rivais;
+  const paraJogar = territorios.filter((p) => p.codigo !== "mf"); // usa a bandeira da França e fica fora dos jogos
+  const juntas = (a: string, b: string) =>
+    EFEITOS.filter((e) => rivais[a]?.[e]?.split(" ").includes(b) || rivais[b]?.[e]?.split(" ").includes(a));
+
+  it("são quatro alternativas, em cada grupo de bandeiras e em cada efeito", () => {
+    for (const lista of [paises, paraJogar, [...paises, ...paraJogar]]) {
+      for (const certo of lista) {
+        const efeitos = efeitosDe(certo.codigo, rivais);
+        expect(efeitos.length, certo.codigo).toBeGreaterThan(0);
+        for (const e of efeitos) {
+          const { efeito, opcoes } = distorcer(certo, lista, { [certo.codigo]: { [e]: rivais[certo.codigo]?.[e] } });
+          expect(efeito).toBe(e);
+          expect(new Set(opcoes.map((p) => p.codigo)).size, `${certo.codigo} ${e}`).toBe(4);
+          expect(opcoes).toContain(certo);
+        }
+      }
+    }
+  });
+  it("bandeiras que só a cor separa nunca concorrem quando a cor some ou muda", () => {
+    const pares = ["ro td", "fr it", "id pl", "no is", "ml gn", "ie ci", "sl hu", "ee ru", "et bo", "be ro", "at lv"];
+    for (const par of pares) {
+      const [a = "", b = ""] = par.split(" ");
+      expect(juntas(a, b), par).not.toContain("semCor");
+      expect(juntas(a, b), par).not.toContain("coresTrocadas");
+    }
+  });
+  it("a que vira outra no espelho não concorre com ela", () => {
+    for (const [a, b] of [
+      ["ie", "ci"],
+      ["ml", "gn"],
+    ] as const)
+      expect(juntas(a, b)).not.toContain("espelhada");
+  });
+  it("as que já confundem sem distorção também ficam de fora", () => {
+    for (const grupo of PARECIDAS)
+      for (const a of grupo) for (const b of grupo) if (a !== b) expect(juntas(a, b), `${a} ${b}`).toEqual([]);
+  });
+  it("não usa efeito que deixa a bandeira igual ou lisa", () => {
+    expect(efeitosDe("jp", rivais)).not.toContain("espelhada");
+    expect(efeitosDe("bd", rivais)).not.toContain("semCor");
+  });
+  it("foi medida com as imagens que estão no projeto: se este falhar, rode npm run rivais", () => {
+    expect(gravados.imagens).toBe(assinatura([...paises, ...paraJogar].map((p) => p.codigo)));
+  });
+});
+
+describe("ranking", () => {
+  it("o tempo encurta a cada três bandeiras e para em 6 segundos", () => {
+    const tempos = Array.from({ length: 196 }, (_, i) => segundosDe(i + 1));
+    expect(tempos.slice(0, 7)).toEqual([14, 14, 14, 13, 13, 13, 12]);
+    expect(tempos[23]).toBe(7);
+    expect(new Set(tempos.slice(24))).toEqual(new Set([6]));
+  });
+  it("a distorção entra na 16ª", () => {
+    expect([1, 15, 16, 196].map(vemDistorcida)).toEqual([false, false, true, true]);
   });
 });
 

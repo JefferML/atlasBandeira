@@ -31,7 +31,7 @@ sequenceDiagram
 | Mandar uma pontuação inventada                          | não existe campo de pontos em nenhum pedido                                                                  |
 | Ler a resposta no código da página                      | a imagem vai dentro da mensagem, sem nome de arquivo nem código do país                                      |
 | Mandar as quatro alternativas ao mesmo tempo            | a gravação só vale se a pergunta ainda for a mesma; as outras três são recusadas                             |
-| Parar o relógio                                         | o tempo é contado no servidor: 15 segundos, com 3 de folga para a rede                                       |
+| Parar o relógio                                         | o tempo é contado no servidor: de 14 a 6 segundos, conforme a bandeira, com 3 de folga para a rede           |
 | Reenviar a mesma partida, ou com outro apelido          | ela muda para "registrada" e não entra de novo                                                               |
 | Prever o sorteio                                        | o sorteio usa o gerador seguro do sistema                                                                    |
 | Pegar o apelido de alguém                               | o apelido fica preso a uma chave de 256 bits, guardada só no navegador do dono                               |
@@ -42,7 +42,7 @@ sequenceDiagram
 | Mandar um pedido gigante sem avisar o tamanho           | o servidor lê em pedaços e corta em 512 bytes                                                                |
 | Gastar a cota do banco                                  | cada pedido grava no máximo uma linha, fora a entrada no ranking; a lista do ranking é lida do banco uma vez a cada 10 segundos |
 
-**O que isso não impede.** As bandeiras são públicas, então um programa que as reconheça, ou uma pessoa com outra aba aberta, passa pela conferência. O ranking é uma brincadeira sem prêmio, e resultado suspeito pode ser apagado. O próximo passo, se for preciso, é o [Turnstile](https://developers.cloudflare.com/turnstile/), a verificação da Cloudflare contra robôs.
+**O que isso não impede.** As bandeiras são públicas, então um programa que as reconheça, ou uma pessoa com outra aba aberta, passa pela conferência. A distorção é aplicada na tela: quem abrir as ferramentas do navegador vê a bandeira normal. O ranking é uma brincadeira sem prêmio, e resultado suspeito pode ser apagado. O próximo passo, se for preciso, é o [Turnstile](https://developers.cloudflare.com/turnstile/), a verificação da Cloudflare contra robôs.
 
 **Outros limites conhecidos**
 

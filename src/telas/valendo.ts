@@ -7,6 +7,7 @@ import { t } from "../base/idioma";
 import { irPara, naTela } from "../base/navegacao";
 import { selo } from "../jogo/partida";
 import { marcarOpcoes } from "../jogo/respostas";
+import { naMoldura } from "../pecas/bandeira";
 import { ICONES } from "../pecas/desenhos";
 import { ficha as fichaDoPais } from "../pecas/ficha";
 import {
@@ -15,7 +16,8 @@ import {
   type Motivo,
   PAUSA_ENTRE,
   type PerguntaServida,
-  SEGUNDOS_POR_BANDEIRA,
+  PRIMEIRA_DISTORCIDA,
+  TEMPO,
 } from "../regras/ranking";
 import { comLigacoes } from "./documentos";
 
@@ -50,7 +52,7 @@ export function desenharValendo() {
       el(
         "ul",
         { classe: "regras" },
-        t.valendo.regras(SEGUNDOS_POR_BANDEIRA).map((r) => el("li", {}, r)),
+        t.valendo.regras(TEMPO, PRIMEIRA_DISTORCIDA).map((r) => el("li", {}, r)),
         el("li", { classe: "so-teclado" }, t.valendo.regraTeclado),
       ),
       el(
@@ -97,22 +99,26 @@ function perguntar(ficha: string, pergunta: PerguntaServida, acertos: number, po
       el(
         "div",
         { classe: "palco" },
-        el(
-          "div",
-          { classe: "moldura" },
+        naMoldura(
           el("img", { src: pergunta.imagem, alt: t.jogo.identificar, classe: "bandeira grande" }),
+          pergunta.efeito,
         ),
+        pergunta.numero === PRIMEIRA_DISTORCIDA - 1 && el("p", { classe: "apoio" }, t.valendo.vaiDistorcer),
       ),
       el("div", { classe: "resposta" }, enunciado, el("div", { classe: "opcoes" }, botoes)),
     ),
   );
-  if (naTela("valendo")) enunciado.focus({ preventScroll: true });
+  if (naTela("valendo")) {
+    enunciado.focus({ preventScroll: true });
+    palco().scrollIntoView(); // no celular, a pessoa rolou as regras para achar o Começar
+  }
 
-  const fim = performance.now() + SEGUNDOS_POR_BANDEIRA * 1000;
+  const total = pergunta.segundos * 1000;
+  const fim = performance.now() + total;
   clearInterval(relogio);
   const contar = () => {
     const falta = Math.max(0, fim - performance.now());
-    barra.style.width = `${(falta / (SEGUNDOS_POR_BANDEIRA * 10)).toFixed(1)}%`;
+    barra.style.width = `${((falta / total) * 100).toFixed(1)}%`;
     segundos.textContent = String(Math.ceil(falta / 1000));
     if (falta === 0) responder(null);
   };

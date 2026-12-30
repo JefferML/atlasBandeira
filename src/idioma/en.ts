@@ -149,19 +149,13 @@ export const en: TextosDaTela = {
     fontes: "Pages used to check what is written here:",
     estimativa: (ano) => `Population is an estimate from ${ano}.`,
   },
-  andorinhas: [
-    "The purple martin, a swallow, spends its winter in Brazil and flies back to North America to nest: some 8,000 km each way.",
-    "Sailors got a swallow tattoo for every 5,000 miles at sea, some 9,000 km. Two on the chest marked a veteran.",
-    "Seeing a swallow meant land was near. That is why it became a sign of a good voyage, and the mark of this atlas.",
-    "Swallows drink and bathe without landing: they skim the lake with their beak open.",
-    'A flag with two points at its free end, like Ohio\'s, is said to be "swallow-tailed".',
-    "You clicked the right swallow! Now try five quick clicks on the one in the header.",
-  ],
   ceu: { globo: "Globe on the flag of Brazil", toque: "Tap a star or choose a constellation." },
   busca: {
     nenhum: "No place with that name.",
     cafe: "Coffee? You will have to ask the teapot.",
     cha: "Tea? The teapot is right over there.",
+    // Sem "cha": em inglês, é o começo de Chad.
+    bebidas: { cafe: ["coffee", "cafe", "teapot", "418"], cha: ["tea"] },
     total: (n) => (n === 1 ? "1 place" : `${n} places`),
   },
   jogo: {
@@ -307,11 +301,13 @@ export const en: TextosDaTela = {
     comecar: "Start",
     verRanking: "See the ranking",
     resumo: "One flag at a time, from easy to hard. The server checks every answer.",
-    regras: (s) => [
-      `You have ${s} seconds per flag.`,
+    regras: (tempo, distorcida) => [
+      `You start with ${tempo.inicial} seconds per flag and lose 1 every ${tempo.encolheACada} correct answers, down to ${tempo.minimo}.`,
+      `From the ${ordinal(distorcida)} on, the flag comes distorted: mirrored, without colour, blurred or with swapped colours.`,
       "The first mistake ends the game.",
-      "Each flag is worth 10, 20 or 30 points, depending on difficulty. Ties go to whoever answered faster.",
+      "Each flag is worth 10, 20 or 30 points, depending on difficulty, and double if distorted. Ties go to whoever answered faster.",
     ],
+    vaiDistorcer: "The next one comes distorted and counts double.",
     regraTeclado: "Keys 1 to 4 work too.",
     tempo: "Time left",
     motivos: { errou: "Wrong", tempo: "Time is up", rapido: "Too fast to count", completou: "You got them all!" },

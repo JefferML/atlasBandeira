@@ -30,6 +30,29 @@ test("a lista filtra sem acento, obedece ao teclado e não abre Níger no meio d
   await expect(campo).toHaveAttribute("aria-expanded", "false");
 });
 
+test("chá e café levam ao bule, mesmo com o Chade começando igual", async ({ page, vigia }) => {
+  await page.goto("/");
+  const campo = page.locator("#busca-mapa");
+  const itens = page.locator("#busca-mapa-lista [role=option]");
+  const bule = page.locator("#inicio .busca-vazia a");
+  await campo.fill("chá");
+  await expect(bule).toHaveText("Chá? O bule está logo ali.");
+  await expect(itens.first()).toHaveText("Chade"); // quem queria o país ainda encontra
+  await campo.press("Enter");
+  await expect(page).toHaveURL(/\/cha$/);
+  await page.goBack();
+  await campo.fill("chad");
+  await expect(bule).toHaveCount(0);
+  await campo.press("Enter");
+  await expect(page.locator("#janela h2")).toHaveText("Chade");
+  await page.keyboard.press("Escape");
+  await campo.fill("café");
+  await bule.click();
+  await expect(page).toHaveURL(/\/cafe$/);
+  // O 418 aparece no console como erro, e é de propósito.
+  expect(vigia.splice(0).filter((p) => !p.includes("418"))).toEqual([]);
+});
+
 test("no palpite do dia, a lista não mostra bandeira, preenche o campo e só envia no segundo Enter", async ({
   page,
 }) => {

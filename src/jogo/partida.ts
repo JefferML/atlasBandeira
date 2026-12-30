@@ -1,20 +1,21 @@
 // Regras do jogo local. Cada modo tem um multiplicador de pontos e um recorde próprio.
 
 import { ler, salvar } from "../base/armazem";
-import { ehTerritorio, FAMILIAS, familiasDe, GRUPOS, pais, RECORTES, TEXTOS } from "../base/dados";
+import { ehTerritorio, FAMILIAS, familiasDe, GRUPOS, pais, RECORTES, RIVAIS, TEXTOS } from "../base/dados";
 import { el, porId, svg } from "../base/dom";
 import { t } from "../base/idioma";
 import { atualizarLateral, mostrarTela, naTela } from "../base/navegacao";
 import { Progresso } from "../base/progresso";
-import { embaralhar, sortear } from "../base/sorteio";
+import { embaralhar } from "../base/sorteio";
 import { parteAcesa } from "../pecas/anatomia";
-import { bandeira, urlBandeira } from "../pecas/bandeira";
+import { bandeira, naMoldura, urlBandeira } from "../pecas/bandeira";
 import { choverBandeiras, ehMarco } from "../pecas/chuva";
 import { ICONES } from "../pecas/desenhos";
 import { ficha } from "../pecas/ficha";
 import { perguntar } from "../pecas/janela";
 import { criarMapa } from "../pecas/mapa";
 import { alternativas } from "../regras/alternativas";
+import { distorcer, type Efeito } from "../regras/distorcao";
 import { daParaMontar } from "../regras/montagem";
 import { pontosDaBandeira } from "../regras/pontuacao";
 import { type PerguntaDeParte, perguntaDeParte } from "../regras/significado";
@@ -31,12 +32,6 @@ interface Rodada {
 }
 
 const PAUSA = 850; // tempo para ver o verde ou o vermelho antes da ficha
-const EFEITOS = [
-  ["espelhada", "transform", "scaleX(-1)"],
-  ["semCor", "filter", "grayscale(1)"],
-  ["desfocada", "filter", "blur(9px)"],
-  ["coresTrocadas", "filter", "hue-rotate(150deg)"],
-] as const;
 
 const NOMES_DOS_GRUPOS = Object.keys(GRUPOS) as Grupo[];
 const salvo = ler<string>("atlas-grupo", "paises");
@@ -187,7 +182,12 @@ function desenharPergunta(atual: Rodada): HTMLElement {
     return rodada([], pergunta, botoesDeOpcao(opcoes, responder), "so-pergunta");
   }
   const p = atual.pais as Pais;
-  const daBandeira = () => el("div", { classe: "moldura" }, bandeira(p.codigo, "grande", t.jogo.identificar));
+  const daBandeira = (efeito?: Efeito) => naMoldura(bandeira(p.codigo, "grande", t.jogo.identificar), efeito);
+  const deNomes = (paises: Pais[]) =>
+    botoesDeOpcao(
+      paises.map((q) => ({ texto: q.nome, certa: q === p, pais: q })),
+      responder,
+    );
 
   if (atual.parte) {
     return rodada(
@@ -220,24 +220,16 @@ function desenharPergunta(atual: Rodada): HTMLElement {
     // Uma bandeira pode ter duas famílias: nenhuma delas entra como errada.
     const erradas = embaralhar(FAMILIAS.filter((f) => !f.paises.includes(p.codigo))).slice(0, 3);
     const opcoes = embaralhar([certa, ...erradas]).map((f) => ({ texto: f?.nome, certa: f === certa }));
-    return rodada([daBandeira()], t.jogo.qualFamilia, botoesDeOpcao(opcoes, responder));
+    return rodada(daBandeira(), t.jogo.qualFamilia, botoesDeOpcao(opcoes, responder));
   }
-  if (modo === "digitar") return rodada([daBandeira()], t.jogo.deOnde, campoDeTexto(p, responder));
-  if (modo === "completar") return rodada([daBandeira()], t.jogo.digiteLetras, lacunas(p, responder));
+  if (modo === "digitar") return rodada(daBandeira(), t.jogo.deOnde, campoDeTexto(p, responder));
+  if (modo === "completar") return rodada(daBandeira(), t.jogo.digiteLetras, lacunas(p, responder));
 
-  const opcoes = alternativas(p, concorrentes(p), Math.random, modo !== "distorcida").map((q) => ({
-    texto: q.nome,
-    certa: q === p,
-    pais: q,
-  }));
-  const palco: Node[] = [daBandeira()];
   if (modo === "distorcida") {
-    const [nome, prop, valor] = sortear(EFEITOS);
-    const img = (palco[0] as HTMLElement).firstElementChild as HTMLElement;
-    img.style[prop] = valor;
-    palco.push(el("p", { classe: "apoio" }, t.efeitos[nome]));
+    const { efeito, opcoes } = distorcer(p, concorrentes(p), RIVAIS);
+    return rodada(daBandeira(efeito), t.jogo.deOnde, deNomes(opcoes));
   }
-  return rodada(palco, t.jogo.deOnde, botoesDeOpcao(opcoes, responder));
+  return rodada(daBandeira(), t.jogo.deOnde, deNomes(alternativas(p, concorrentes(p))));
 }
 
 function prepararMapa(p: Pais) {

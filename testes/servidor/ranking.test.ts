@@ -5,6 +5,8 @@ import { conferirApelido, normalizarApelido } from "../../servidor/apelido";
 import { julgar, type Partida } from "../../servidor/partida";
 import { esquecerRanking, limpar, semanaDe } from "../../servidor/placar";
 import { lerCorpo, visitante } from "../../servidor/protecao";
+import rivais from "../../src/dados/rivais.json";
+import { efeitosDe } from "../../src/regras/distorcao";
 import type { Abertura, LinhaDoRanking, Registro, Veredito } from "../../src/regras/ranking";
 
 const SITE = "https://atlas.teste";
@@ -94,9 +96,36 @@ describe("uma partida honesta", () => {
 
   it("a mensagem da pergunta não entrega a resposta", async () => {
     const { pergunta } = await comecar();
-    expect(Object.keys(pergunta).sort()).toEqual(["imagem", "numero", "opcoes"]);
+    expect(Object.keys(pergunta).sort()).toEqual(["imagem", "numero", "opcoes", "segundos"]);
     expect(pergunta.opcoes).toHaveLength(4);
     expect(pergunta.imagem.startsWith("data:image/webp;base64,")).toBe(true);
+  });
+});
+
+describe("a partida vai apertando", () => {
+  it("o tempo encurta e, da 16ª em diante, a bandeira vem distorcida, com alternativas justas e o dobro de pontos", async () => {
+    const { ficha, pergunta } = await comecar();
+    let atual = pergunta;
+    let pontos = 0;
+    for (let i = 1; i <= 40; i++) {
+      expect(atual.numero).toBe(i);
+      expect(atual.segundos).toBe(Math.max(6, 14 - Math.floor((i - 1) / 3)));
+      await voltarRelogio(3500);
+      const { codigo } = await noBanco();
+      if (i < 16) expect(atual.efeito).toBeUndefined();
+      else {
+        const efeito = atual.efeito as NonNullable<typeof atual.efeito>;
+        expect(efeitosDe(codigo, rivais.rivais)).toContain(efeito);
+        const podem = (rivais.rivais as Record<string, Record<string, string>>)[codigo]?.[efeito]?.split(" ");
+        expect(atual.opcoes.filter((o) => o !== codigo && !podem?.includes(o))).toEqual([]);
+      }
+      expect(new Set(atual.opcoes).size).toBe(4);
+      const v = (await responder(ficha, i, codigo)).corpo as Veredito;
+      const valeu = v.pontos - pontos;
+      expect(i < 16 ? [10] : i <= 27 ? [20] : [40]).toContain(valeu); // são 27 fáceis; depois vêm as médias
+      pontos = v.pontos;
+      atual = v.proxima as typeof atual;
+    }
   });
 });
 
@@ -151,7 +180,11 @@ describe("tentativas de trapaça", () => {
     const base = { numero: 2, servida_em: 100_000, codigo: "br" } as Partida;
     expect(julgar(base, "br", 100_000 + 1200 + 100)).toMatchObject({ motivo: "rapido" });
     expect(julgar(base, "br", 100_000 + 1200 + 900)).toEqual({ tempo: 900 });
-    expect(julgar(base, "br", 100_000 + 1200 + 18_500)).toMatchObject({ motivo: "tempo" });
+    // 14 segundos na segunda bandeira e 6 na 25ª, com 3 de folga para a rede
+    expect(julgar(base, "br", 100_000 + 1200 + 16_900)).toEqual({ tempo: 16_900 });
+    expect(julgar(base, "br", 100_000 + 1200 + 17_100)).toMatchObject({ motivo: "tempo" });
+    expect(julgar({ ...base, numero: 25 }, "br", 100_000 + 1200 + 8900)).toEqual({ tempo: 8900 });
+    expect(julgar({ ...base, numero: 25 }, "br", 100_000 + 1200 + 9100)).toMatchObject({ motivo: "tempo" });
     expect(julgar(base, null, 100_000 + 5000)).toMatchObject({ motivo: "tempo" });
     expect(julgar({ ...base, numero: 1 }, "ar", 103_000)).toMatchObject({ motivo: "errou" });
     const { ficha } = await comecar();

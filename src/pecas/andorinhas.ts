@@ -1,7 +1,6 @@
 // As andorinhas do atlas. A da marca voa quando alguém clica nela. Um bando cruza o mapa de vez em quando:
-// foge do mouse e, se alguém acertar o clique, conta uma curiosidade. Nada disso roda para quem pede menos movimento.
+// foge do mouse. Nada disso roda para quem pede menos movimento.
 import { el, porId, svg } from "../base/dom";
-import { t } from "../base/idioma";
 import { ponto } from "../regras/voo";
 import { MARCA } from "./marca";
 
@@ -33,23 +32,11 @@ const novaAve = (tamanho: number): HTMLElement => {
 /** O bando que cruza o mapa. "ceu" é a caixa por cima da qual ele voa. */
 export function criarRevoada(ceu: HTMLElement) {
   const camada = el("div", { classe: "revoada", "aria-hidden": "true" });
-  const recado = el("p", { classe: "recado", hidden: true });
-  ceu.append(camada, recado);
+  ceu.append(camada);
   let aves: Ave[] = [];
   let visivel = false;
   let espera = 0;
-  let sumir = 0;
   let mouse: [number, number] | null = null;
-  let qual = Math.floor(entre(0, t.andorinhas.length));
-
-  function contar() {
-    recado.textContent = t.andorinhas[qual++ % t.andorinhas.length] ?? "";
-    recado.hidden = false;
-    clearTimeout(sumir);
-    sumir = window.setTimeout(() => {
-      recado.hidden = true;
-    }, 9000);
-  }
 
   function passar() {
     const [l, a] = [ceu.clientWidth, ceu.clientHeight];
@@ -64,7 +51,6 @@ export function criarRevoada(ceu: HTMLElement) {
     const quantas = l < 500 ? 5 : 8;
     aves = Array.from({ length: quantas }, (_, i) => {
       const no = novaAve(i ? entre(20, 27) : 30);
-      no.onclick = contar;
       const fila = Math.ceil(i / 2);
       return {
         no,
@@ -78,8 +64,12 @@ export function criarRevoada(ceu: HTMLElement) {
     camada.replaceChildren(...aves.map(({ no }) => no));
     const duracao = Math.max(9, l / 85);
     const inicio = performance.now();
+    let ultimo = inicio;
     const quadro = (agora: number) => {
       const s = (agora - inicio) / 1000;
+      // Em quadros de 60 por segundo: numa tela de 144 Hz, elas fogem na mesma velocidade.
+      const passo = Math.min(4, Math.max(0, agora - ultimo) / 16.7);
+      ultimo = agora;
       for (const ave of aves) {
         const { x, y, rumo } = ponto(caminho, (s - ave.atraso) / duracao);
         const balanco = Math.sin(s * 1.7 + ave.fase) * 5;
@@ -88,14 +78,13 @@ export function criarRevoada(ceu: HTMLElement) {
         if (mouse) {
           const [fx, fy] = [px + ave.dx - mouse[0], py + ave.dy - mouse[1]];
           const longe = Math.hypot(fx, fy);
-          // Fogem de quem chega perto depressa demais, mas deixam uma beirada para o clique.
-          if (longe < 70 && longe > 14) {
-            ave.dx += (fx / longe) * (70 - longe) * 0.09;
-            ave.dy += (fy / longe) * (70 - longe) * 0.09;
+          if (longe > 0 && longe < 70) {
+            ave.dx += (fx / longe) * (70 - longe) * 0.09 * passo;
+            ave.dy += (fy / longe) * (70 - longe) * 0.09 * passo;
           }
         }
-        ave.dx *= 0.965;
-        ave.dy *= 0.965;
+        ave.dx *= 0.965 ** passo;
+        ave.dy *= 0.965 ** passo;
         ave.no.style.transform = `translate(${px + ave.dx}px, ${py + ave.dy}px) translate(-50%, -50%) rotate(${graus(rumo)}deg)`;
       }
       if (s < duracao + 3 && visivel) return requestAnimationFrame(quadro);

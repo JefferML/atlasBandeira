@@ -61,7 +61,7 @@ npm run dev
 | Modo              | O que fazer                                                               | Peso       |
 | ----------------- | ------------------------------------------------------------------------- | ---------- |
 | Bandeira do dia   | descobrir em 5 palpites; muda à meia-noite de Brasília                    | à parte    |
-| Valendo ranking   | 4 alternativas, 15 segundos por bandeira, conferido pelo servidor         | x1         |
+| Valendo ranking   | 4 alternativas contra o relógio, conferido pelo servidor                  | x1 e x2    |
 | Clássico          | escolher entre 4 nomes                                                    | x1         |
 | Digitar           | escrever o nome                                                           | x2         |
 | Completar         | digitar só as letras que faltam                                           | x1,5       |
@@ -76,6 +76,12 @@ npm run dev
 Nos modos do Clássico à Vexilologia, escolha no alto da tela: **Países**, **Territórios** ou **Tudo**. A bandeira do dia e o ranking ficam só com os 196 países, para a disputa ser igual para todo mundo.
 
 Cada acerto vale 10, 20 ou 30 pontos, conforme a dificuldade, vezes o peso. O primeiro erro encerra a partida.
+
+**Valendo ranking:** começa com 14 segundos por bandeira e perde 1 a cada 3 acertos, até ficar com 6. Da 16ª em diante, a bandeira vem distorcida e vale o dobro.
+
+**Distorção justa:** sem cor, Chade e Romênia são a mesma imagem, e escolher entre as duas seria sorte. Por isso as 253 bandeiras dos jogos foram comparadas duas a duas, pixel a pixel, em cada uma das quatro distorções. As que não dá para separar nunca aparecem juntas.
+
+![Chade e Romênia com cor, sem cor, e Chade ao lado da Mongólia sem cor](docs/distorcao.png)
 
 **Revisão espaçada:** a bandeira que você errou volta em 1, 3, 7, 16 e 35 dias. Cada acerto afasta a próxima vez, e um erro recomeça a conta.
 
@@ -111,9 +117,12 @@ flowchart LR
 | `src/esqueleto.ts` | a página pré-desenhada, que aparece antes de o programa chegar                              |
 | `public/`     | as 254 bandeiras, o ícone, a imagem de prévia, o bule e os cabeçalhos de segurança               |
 | `desenhos/`   | as bandeiras desenhadas ou montadas aqui, como as de Coreia do Norte, Síria, Bonaire e Martinica |
+| `ferramentas/` | mede quais bandeiras ficam iguais em cada distorção e grava em `src/dados/rivais.json`          |
 | `testes/`     | regras e dados (`unidade`), ranking (`servidor`) e o site inteiro (`navegador`)                  |
 
 **Para corrigir um texto:** procure o código do lugar em `src/dados/pt/historias.json` ou `partes.json` e mude também em `en/`. A página atualiza sozinha.
+
+**Para trocar a imagem de uma bandeira:** depois de trocar o arquivo em `public/bandeiras`, rode `npm run rivais`, que compara todas de novo no navegador dos testes, em menos de um minuto. Se você esquecer, um teste avisa.
 
 **Para mudar uma cor:** todas estão no começo de `src/estilo.css`, em pares: `light-dark(de dia, à noite)`.
 

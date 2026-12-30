@@ -44,6 +44,35 @@ test("jogar valendo, entrar no ranking, ser o dono do apelido e apagar tudo", as
   await expect(page.locator(".ranking-lugar")).not.toContainText(apelido);
 });
 
+test("o relógio encurta e a bandeira distorcida chega com aviso", async ({ page }) => {
+  // Chegar à 16ª de verdade levaria meio minuto: aqui o servidor é de mentira. O de verdade é testado em testes/servidor.
+  const imagem = `data:image/webp;base64,${readFileSync("public/bandeiras/br.webp", "base64")}`;
+  const pergunta = { opcoes: ["br", "pt", "jp", "ca"], imagem };
+  await page.route("**/api/partidas", (rota) =>
+    rota.fulfill({ status: 201, json: { ficha: "f".repeat(64), pergunta: { ...pergunta, numero: 15, segundos: 10 } } }),
+  );
+  await page.route("**/api/partidas/resposta", (rota) =>
+    rota.fulfill({
+      json: {
+        certo: true,
+        correta: "br",
+        pontos: 150,
+        acertos: 15,
+        proxima: { ...pergunta, numero: 16, segundos: 9, efeito: "semCor" },
+      },
+    }),
+  );
+  await page.goto("/#/valendo");
+  await expect(page.locator("#valendo .regras")).toContainText("começa com 14 segundos");
+  await page.locator("#valendo-comecar").click();
+  await expect(page.locator("#valendo .conta")).toHaveText("10");
+  await expect(page.locator("#valendo .palco")).toContainText("A próxima já vem distorcida");
+  await page.getByRole("button", { name: "Brasil", exact: true }).click();
+  await expect(page.locator("#valendo .conta")).toHaveText("9");
+  await expect(page.locator("#valendo .palco")).toHaveText("Sem cor");
+  await expect(page.locator("#valendo .moldura img")).toHaveCSS("filter", "grayscale(1)");
+});
+
 test("sem o servidor, o ranking avisa e o resto do jogo segue", async ({ page, vigia }) => {
   await page.route("**/api/**", (rota) => rota.abort());
   await page.goto("/#/ranking");
@@ -51,6 +80,7 @@ test("sem o servidor, o ranking avisa e o resto do jogo segue", async ({ page, v
   await page.locator("[data-modo=valendo]").click();
   await page.locator("#valendo-comecar").click();
   await expect(page.locator("#valendo .recado")).toContainText("fora do ar");
+  await expect(page.locator("#valendo .recado")).toHaveCSS("position", "static"); // embaixo do botão, e não solto na tela
   await page.locator("[data-modo=opcoes]").click();
   await expect(page.locator("#jogo .moldura img")).toBeVisible();
   vigia.length = 0; // o navegador registra o pedido que caiu

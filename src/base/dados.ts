@@ -11,6 +11,7 @@ import mapaBase from "../dados/mapa.json";
 import paisesBase from "../dados/paises.json";
 import proporcoesBase from "../dados/proporcoes.json";
 import territoriosBase from "../dados/territorios.json";
+import type { Rivais } from "../regras/distorcao";
 import type { Contorno, Estrela, Familia, Geografia, Grupo, Pais, Par, Recorte, Textos } from "../tipos";
 import { idioma } from "./idioma";
 
@@ -54,13 +55,17 @@ export const GEOGRAFIA = geografiaBase as Record<string, Geografia>;
 
 /** O contorno de cada parte das bandeiras. */
 export const RECORTES: Record<string, Recorte[]> = {};
+/** Quem pode concorrer com cada bandeira quando ela vem distorcida */
+export const RIVAIS: Rivais = {};
 /** Os contornos e os textos longos são metade do peso do site, e o mapa da tela inicial não usa: chegam depois dele. */
 export async function carregarOResto(): Promise<void> {
-  const [recortes, longos] = await Promise.all([
+  const [recortes, rivais, longos] = await Promise.all([
     import("../dados/recortes.json"),
+    import("../dados/rivais.json"),
     idioma === "en" ? import("../dados/en/longos") : import("../dados/pt/longos"),
   ]);
   Object.assign(RECORTES, recortes.default);
+  Object.assign(RIVAIS, rivais.default.rivais);
   Object.assign(textos, longos.default);
 }
 

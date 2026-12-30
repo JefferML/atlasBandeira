@@ -45,8 +45,8 @@ export function buscaDePais({
 }: Opcoes) {
   const itensDaBusca = soPaises ? SO_PAISES : TODOS_OS_ITENS;
   const lista = el("ul", { classe: "busca-lista", id: `${id}-lista`, role: "listbox", "aria-label": rotulo });
-  const vazia = el("p", { classe: "busca-vazia" }, t.busca.nenhum);
-  const caixa = el("div", { classe: "busca-caixa", hidden: true }, lista, vazia);
+  const nota = el("p", { classe: "busca-vazia" });
+  const caixa = el("div", { classe: "busca-caixa", hidden: true }, nota, lista);
   const aviso = el("span", { classe: "so-leitor", role: "status" });
   const campo = el("input", {
     id,
@@ -104,28 +104,25 @@ export function buscaDePais({
       }),
     );
     lista.hidden = !achados.length;
-    const bebida = achados.length ? undefined : pedidoAoBule(texto);
-    vazia.replaceChildren(
-      bebida ? el("a", { href: `/${bebida}` }, bebida === "cha" ? t.busca.cha : t.busca.cafe) : t.busca.nenhum,
-    );
-    vazia.hidden = Boolean(achados.length);
+    const bebida = pedidoAoBule(texto);
+    nota.replaceChildren(bebida ? el("a", { href: `/${bebida}` }, t.busca[bebida]) : t.busca.nenhum);
+    nota.hidden = achados.length > 0 && !bebida;
     caixa.hidden = false;
     lista.scrollTop = 0;
     marcado = -1;
     // No celular, o teclado cobre metade da tela: o campo sobe até o topo para a lista caber.
     if (noToque()) raiz.scrollIntoView({ block: "start" });
-    aviso.textContent = achados.length ? t.busca.total(achados.length) : t.busca.nenhum;
+    aviso.textContent = [!nota.hidden && nota.textContent, achados.length > 0 && t.busca.total(achados.length)]
+      .filter(Boolean)
+      .join(" ");
     campo.setAttribute("aria-expanded", "true");
     campo.removeAttribute("aria-activedescendant");
   }
 
-  // Um segredo para quem procura bebida no lugar de país. Responde com o endereço do bule, ou nada.
+  // Um segredo para quem procura bebida no lugar de país. A palavra inteira ganha do começo do nome:
+  // "chá" abre o bule, e "chad" já é o Chade.
   const pedidoAoBule = (texto: string) =>
-    comBule
-      ? { cafe: "cafe", coffee: "cafe", 418: "cafe", bule: "cafe", teapot: "cafe", cha: "cha", tea: "cha" }[
-          normalizar(texto)
-        ]
-      : undefined;
+    comBule ? (["cafe", "cha"] as const).find((b) => t.busca.bebidas[b].includes(normalizar(texto))) : undefined;
 
   function escolher(codigo: string) {
     if (valor) valor = codigo;
@@ -176,8 +173,8 @@ export function buscaDePais({
         const exato = achados.find(({ nome }) => normalizar(nome) === normalizar(campo.value));
         const [primeiro] = exato ? [exato] : achados;
         const bebida = pedidoAoBule(campo.value);
-        if (primeiro) escolher(primeiro.codigo);
-        else if (bebida) location.assign(`/${bebida}`);
+        if (bebida) location.assign(`/${bebida}`);
+        else if (primeiro) escolher(primeiro.codigo);
       }
     }
   };

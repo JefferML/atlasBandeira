@@ -1,5 +1,16 @@
-// O combinado entre o site e o servidor do ranking: tempos e formato das mensagens.
-export const SEGUNDOS_POR_BANDEIRA = 15;
+// O combinado entre o site e o servidor do ranking: tempos, distorção e formato das mensagens.
+import type { Efeito } from "./distorcao";
+
+export const TEMPO = { inicial: 14, minimo: 6, encolheACada: 3 };
+/** 14 segundos nas três primeiras, 13 nas três seguintes, e assim até 6, da 25ª em diante. */
+export const segundosDe = (numero: number): number =>
+  Math.max(TEMPO.minimo, TEMPO.inicial - Math.floor((numero - 1) / TEMPO.encolheACada));
+
+export const PRIMEIRA_DISTORCIDA = 16;
+export const vemDistorcida = (numero: number): boolean => numero >= PRIMEIRA_DISTORCIDA;
+/** O mesmo que vale no modo Distorcida */
+export const PESO_DA_DISTORCIDA = 2;
+
 /** Tempo para ver se acertou, antes da próxima. O servidor já conta esse tempo. */
 export const PAUSA_ENTRE = 1200; // ms
 
@@ -9,6 +20,9 @@ export interface PerguntaServida {
   opcoes: string[];
   /** A imagem vem dentro da mensagem, sem nome de arquivo: o endereço entregaria a resposta. */
   imagem: string;
+  segundos: number;
+  /** Só vem nas distorcidas. Quem aplica é a tela. */
+  efeito?: Efeito;
 }
 export interface Abertura {
   ficha: string;

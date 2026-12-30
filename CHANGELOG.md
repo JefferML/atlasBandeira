@@ -1,5 +1,25 @@
 # Histórico de versões
 
+## Versão 15
+
+**Ranking**
+
+- O tempo encurta: 14 segundos nas três primeiras bandeiras, 1 a menos a cada três, até 6. Antes, eram sempre 15.
+- Da 16ª em diante, a bandeira vem espelhada, sem cor, desfocada ou com as cores trocadas, e vale o dobro. A 15ª avisa.
+- No celular, o relógio, a bandeira e as quatro alternativas cabem na tela sem rolar.
+
+**Distorcida**
+
+- As alternativas agora são justas, aqui e no ranking. As 253 bandeiras foram comparadas duas a duas em cada distorção, e as que ficam iguais, como Chade e Romênia sem cor, nunca aparecem juntas.
+- Uma bandeira só recebe a distorção que muda alguma coisa nela sem apagar o desenho. O Japão não vem mais espelhado, nem Bangladesh sem cor.
+- O desfoque acompanha o tamanho da bandeira. No celular, ele era mais forte do que no computador.
+
+**Correções**
+
+- Procurar por "chá" no mapa leva ao bule. Antes, só aparecia o Chade.
+- As andorinhas só passam e fogem do mouse. A curiosidade ao clicar saiu: elas fugiam antes do clique.
+- Os avisos de erro da bandeira do dia e do ranking apareciam soltos no pé da tela, por causa de um estilo da versão 14.
+
 ## Versão 14
 
 **Lugares novos**

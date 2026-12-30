@@ -1,4 +1,5 @@
 import { t } from "../base/idioma";
+import { PESO_DA_DISTORCIDA } from "../regras/ranking";
 import type { Grupo } from "../tipos";
 
 // Os modos que rodam no navegador, com o multiplicador de pontos de cada um.
@@ -6,7 +7,7 @@ export const PESOS = {
   opcoes: 1,
   digitar: 2,
   completar: 1.5,
-  distorcida: 2,
+  distorcida: PESO_DA_DISTORCIDA,
   localizar: 2,
   apontado: 3,
   parte: 2,

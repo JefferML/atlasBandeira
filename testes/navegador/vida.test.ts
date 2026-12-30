@@ -15,13 +15,30 @@ test.describe("com movimento", () => {
     await expect(page.locator(".ave.solta")).toHaveCount(0, { timeout: 10_000 });
   });
 
-  test("um bando cruza o mapa, e quem acerta uma andorinha ganha uma curiosidade", async ({ page }) => {
+  test("um bando cruza o mapa, foge do mouse e não atrapalha o clique no país", async ({ page, isMobile }) => {
+    test.skip(isMobile, "fugir do mouse só existe com mouse");
     await page.goto("/");
-    const aves = page.locator("#inicio .revoada .ave");
-    await expect(aves.first()).toBeAttached({ timeout: 12_000 });
-    await aves.first().dispatchEvent("click");
-    await expect(page.locator("#inicio .recado")).toBeVisible();
-    await expect(page.locator("#inicio .recado")).toContainText(/andorinha/i);
+    const ave = page.locator("#inicio .revoada .ave").first();
+    await expect(ave).toBeAttached({ timeout: 12_000 });
+    await expect(ave).toHaveCSS("pointer-events", "none");
+    const centro = async () => {
+      const r = await ave.boundingBox();
+      return r ? ([r.x + r.width / 2, r.y + r.height / 2] as const) : null;
+    };
+    const naTela = page.locator("#inicio .revoada");
+    const ceu = await naTela.boundingBox();
+    // Espera ela entrar no mapa e põe o mouse em cima dela.
+    await expect.poll(async () => ((await centro())?.[0] ?? 0) - (ceu?.x ?? 0)).toBeGreaterThan(60);
+    let maior = 0;
+    for (let i = 0; i < 12; i++) {
+      const antes = await centro();
+      if (!antes) break;
+      await page.mouse.move(antes[0] + 1, antes[1] + 1);
+      await page.waitForTimeout(120);
+      const depois = await centro();
+      if (depois) maior = Math.max(maior, Math.hypot(depois[0] - antes[0], depois[1] - antes[1]));
+    }
+    expect(maior).toBeGreaterThan(22); // sozinha, anda uns 10 px nesse tempo
   });
 
   test("a bandeira vai ao vento e volta quando a pessoa escolhe uma parte", async ({ page }) => {
