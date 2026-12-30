@@ -168,6 +168,10 @@ window.HISTORIAS = {
   "curiosidade": "Até 1992 a bandeira era quase igual à da Guiné-Bissau. Os dois países lutaram juntos pela independência e planejavam se unir.",
   "detalhes": [
    [
+    "Por que não tem verde",
+    "O arquiteto Pedro Gregório Lopes a desenhou. A ideia era marcar a separação da Guiné-Bissau, que manteve as cores antigas."
+   ],
+   [
     "De onde vem o nome",
     "De uma península do Senegal, o ponto mais a oeste da África. As ilhas em si são secas."
    ],
@@ -562,6 +566,10 @@ window.HISTORIAS = {
   "curiosidade": "A troca de 2006 foi de propósito: saíram as armas e entrou um chapéu.",
   "detalhes": [
    [
+    "O chapéu voltou",
+    "A primeira bandeira, de 1966, já trazia o chapéu, em branco. Ele sumiu em 1987 e voltou em 2006, em preto."
+   ],
+   [
     "De onde vem o nome",
     "Do povo sotho. 'Le-' é singular, e 'Ba-', plural: daí Basutolândia, nome antigo."
    ],
@@ -671,6 +679,10 @@ window.HISTORIAS = {
   "curiosidade": "A figura humana saiu porque parte dos muçulmanos rejeita imagens de pessoas.",
   "detalhes": [
    [
+    "Ideia de um poeta",
+    "Diz-se que a figura do kanaga foi sugestão de Léopold Senghor, poeta e depois presidente do Senegal."
+   ],
+   [
     "De onde vem o nome",
     "Do antigo império."
    ],
@@ -737,6 +749,10 @@ window.HISTORIAS = {
   "simbolos": "O verde e a lua são o islã, o amarelo é o deserto e o vermelho é o sangue.",
   "curiosidade": "O referendo de 2017 mudou a bandeira e também acabou com o Senado.",
   "detalhes": [
+   [
+    "O referendo",
+    "Foi em 5 de agosto de 2017. Segundo o resultado oficial, 86% aprovaram as faixas vermelhas."
+   ],
    [
     "De onde vem o nome",
     "De 'mauri', os mouros do noroeste da África."
@@ -868,6 +884,14 @@ window.HISTORIAS = {
   "curiosidade": "Boganda sonhava com uma federação de toda a África Central, e o desenho seria dela.",
   "detalhes": [
    [
+    "Quatro faixas, quatro terras",
+    "Boganda disse que as cores também eram os quatro territórios da África Equatorial Francesa: Gabão, Congo, Chade e o próprio país."
+   ],
+   [
+    "A federação",
+    "Ela se chamaria Estados Unidos da África Latina. Boganda a propôs em 1957."
+   ],
+   [
     "O fim do autor",
     "Boganda morreu num acidente de avião em 1959, antes de ver o país independente."
    ],
@@ -889,8 +913,8 @@ window.HISTORIAS = {
   "curiosidade": "A bandeira antiga era vermelha, amarela e verde, com um grande R preto. Sem o R, seria igual à da Guiné.",
   "detalhes": [
    [
-    "Nada de vermelho",
-    "A cor ficou de fora de propósito, para não lembrar sangue."
+    "Duas datas",
+    "A lei é de 25 de outubro de 2001, mas o país só a lançou em 31 de dezembro."
    ],
    [
     "A capital",
@@ -1087,8 +1111,12 @@ window.HISTORIAS = {
   "contexto": "A costa era parte da 'Costa dos Escravos'. Foi colônia alemã e, depois de 1914, dividida entre França e Reino Unido. A parte francesa virou o Togo, em 1960.",
   "origem": "Foi adotada em 27 de abril de 1960. O autor é o artista Paul Ahyi.",
   "simbolos": "O verde é a esperança, o amarelo é o trabalho, o vermelho é o amor e a estrela é a paz.",
-  "curiosidade": "Ahyi usou a proporção áurea, a mesma razão estudada na arte e na matemática.",
+  "curiosidade": "Costuma-se dizer que o desenho segue a proporção áurea. A constituição não cita a medida, e os especialistas divergem.",
   "detalhes": [
+   [
+    "O autor",
+    "Paul Ahyi se formou em belas-artes em Paris em 1959. Voltou ao Togo e desenhou a bandeira no ano seguinte."
+   ],
    [
     "De onde vem o nome",
     "Do ewe 'to', água, e 'go', margem."
@@ -2188,10 +2216,14 @@ window.HISTORIAS = {
  "bt": {
   "familia": "Dragão",
   "contexto": "É um reino budista do Himalaia que nunca foi colonizado. A dinastia Wangchuck governa desde 1907. O país mede a 'felicidade interna bruta'.",
-  "origem": "A primeira versão é de 1949, e a atual, de 1969. Era quase quadrada e com dragão verde.",
+  "origem": "Mayum Choying Wangmo Dorji a desenhou em 1947, e ela estreou em 1949. Era quadrada, com dragão verde. A forma atual é de 1969.",
   "simbolos": "O amarelo é o rei, o laranja é o budismo e o dragão é o país.",
-  "curiosidade": "O dragão ficou branco e a bandeira foi alongada depois que viram como a da Índia tremulava melhor.",
+  "curiosidade": "Era quadrada. O rei achou que não tremulava tão bem quanto a da Índia e mandou fazer uma retangular.",
   "detalhes": [
+   [
+    "O dragão trocou de cor",
+    "Ficou branco em 1956, quando fizeram novas bandeiras para uma viagem do rei pelo leste do país."
+   ],
    [
     "De onde vem o nome",
     "Os butaneses dizem Druk Yul, 'terra do dragão'. O trovão seria a voz dele."
@@ -2238,6 +2270,10 @@ window.HISTORIAS = {
   "simbolos": "O branco é a paz, o bordô é o sangue e as pontas são os emirados.",
   "curiosidade": "É a mais comprida do mundo: a largura é mais que o dobro da altura, 11 por 28.",
   "detalhes": [
+   [
+    "Ela tem nome",
+    "Os catarianos a chamam de Al-Adaam."
+   ],
    [
     "Por que não é vermelha",
     "Os panos vermelhos escureciam no sol do deserto. O país adotou de vez o tom escurecido."
@@ -2352,6 +2388,10 @@ window.HISTORIAS = {
   "curiosidade": "O autor só soube que ganhou quando viu a bandeira no mastro. Depois ele virou diplomata.",
   "detalhes": [
    [
+    "Nem ele reconheceu",
+    "Foram cerca de mil propostas. O jornal publicou a vencedora em preto e branco, e o autor não percebeu que era a dele."
+   ],
+   [
     "O verso das cores",
     "Um poema do século XIV diz: branco nos atos, preto nas batalhas, verde nos campos e vermelho nas espadas."
    ],
@@ -2397,6 +2437,10 @@ window.HISTORIAS = {
   "simbolos": "A cruz grande é a de São Jorge, padroeiro. As pequenas a acompanham.",
   "curiosidade": "O desenho aparece num mapa do século XIV. Um partido o usou nos protestos de 2003, e ele virou oficial meses depois.",
   "detalhes": [
+   [
+    "A moeda de Davi",
+    "Em 2021, estudiosos viram as cinco cruzes numa moeda do rei Davi IV, do século XII. O desenho pode ser mais velho que o mapa."
+   ],
    [
     "De onde vem o nome",
     "Os georgianos dizem Sakartvelo. 'Geórgia' vem do persa 'gurz', não de São Jorge."
@@ -2465,6 +2509,14 @@ window.HISTORIAS = {
   "curiosidade": "Parece a de Mônaco, mas é mais comprida (proporção 2:3; a de Mônaco é 4:5). Invertendo as cores, lembra a da Polônia.",
   "detalhes": [
    [
+    "A faixa rasgada",
+    "Em 19 de setembro de 1945, jovens subiram num hotel de Surabaia, arrancaram o azul da bandeira holandesa e hastearam o que sobrou: vermelho e branco."
+   ],
+   [
+    "Mônaco reclamou",
+    "O principado protestou por causa da semelhança. A queixa foi ignorada."
+   ],
+   [
     "De onde vem o nome",
     "É uma palavra criada no século XVIII com duas raízes gregas: 'Indos', Índia, e 'nesoi', ilhas."
    ],
@@ -2510,6 +2562,10 @@ window.HISTORIAS = {
   "simbolos": "O vermelho é a luta, o branco é o futuro, o preto é o passado e o verde é a fé.",
   "curiosidade": "Saddam acrescentou a frase em 1991, com a letra dele. Depois da queda, a letra foi trocada por outra, de estilo antigo.",
   "detalhes": [
+   [
+    "As estrelas",
+    "Eram três, verdes, ligadas a um plano de união com Egito e Síria que nunca aconteceu."
+   ],
    [
     "A que foi rejeitada",
     "Em 2004 propuseram uma branca com faixas azuis. Foi recusada por lembrar a de Israel."
@@ -2665,10 +2721,14 @@ window.HISTORIAS = {
  "my": {
   "familia": "Listras e estrelas",
   "contexto": "O sultanato de Malaca controlou o comércio das especiarias no século XV. Vieram portugueses, holandeses e britânicos. A federação ficou independente em 1957 e cresceu em 1963.",
-  "origem": "Mohamed Hamzah, arquiteto de 29 anos, a desenhou em 1947. A versão com 14 listras é de 16 de setembro de 1963.",
+  "origem": "Mohamed Hamzah, um jovem arquiteto, venceu um concurso de 1949 com 373 propostas. A versão com 14 listras é de 16 de setembro de 1963.",
   "simbolos": "As listras e as pontas são os estados. A lua é o islã.",
-  "curiosidade": "A 14ª listra era de Singapura, que saiu em 1965. Para não mudar a bandeira, ela passou a ser o governo federal.",
+  "curiosidade": "A listra extra veio com os novos estados de 1963, Singapura entre eles. Singapura saiu em 1965, e o desenho não mudou. Hoje essa listra representa os territórios federais.",
   "detalhes": [
+   [
+    "O primeiro desenho",
+    "Tinha listras azuis e brancas e o canto vermelho. As cores mudaram antes de virar oficial."
+   ],
    [
     "O nome dela",
     "Jalur Gemilang, 'listras de glória', escolhido em 1997."
@@ -2870,6 +2930,10 @@ window.HISTORIAS = {
   "simbolos": "O vermelho é a igualdade e o branco é a pureza.",
   "curiosidade": "A ideia era usar três estrelas. Mudaram para cinco para não lembrar o Partido Comunista da Malásia.",
   "detalhes": [
+   [
+    "Por que não só vermelho e branco",
+    "Ficaria igual à da Indonésia. De cabeça para baixo, igual à da Polônia. Por isso entraram a lua e as estrelas."
+   ],
    [
     "De onde vem o nome",
     "'Cidade do leão'. O príncipe da lenda deve ter visto um tigre: nunca houve leões ali."
@@ -4076,6 +4140,10 @@ window.HISTORIAS = {
   "curiosidade": "O símbolo da Cruz Vermelha, criado em 1863 na Suíça, é a bandeira do país com as cores invertidas.",
   "detalhes": [
    [
+    "Já foi tricolor",
+    "Entre 1798 e 1803, Napoleão impôs uma bandeira verde, vermelha e amarela. Caiu junto com o regime."
+   ],
+   [
     "De onde vem o nome",
     "Vem de Schwyz, um dos três cantões fundadores."
    ],
@@ -4165,8 +4233,12 @@ window.HISTORIAS = {
   "contexto": "Melanésios e polinésios povoaram as ilhas há 3 mil anos. O Reino Unido governou de 1874 a 1970. O país teve quatro golpes de Estado desde 1987.",
   "origem": "Foi adotada em 10 de outubro de 1970, dia da independência.",
   "simbolos": "O azul é o Pacífico. O escudo traz os produtos da terra.",
-  "curiosidade": "O governo tentou tirar a Union Jack em 2015. Em 2016, o ouro no rúgbi olímpico fez o povo se apegar à bandeira, e o plano foi largado.",
+  "curiosidade": "O governo anunciou em 2013 que tiraria a Union Jack. Em 2016, o ouro no rúgbi olímpico fez o povo se apegar à bandeira, e o plano foi largado.",
   "detalhes": [
+   [
+    "A autora",
+    "Tessa Mackenzie venceu o concurso para a bandeira da independência."
+   ],
    [
     "O azul claro",
     "Foi escolhido para se diferenciar da Austrália e da Nova Zelândia."
@@ -4379,8 +4451,12 @@ window.HISTORIAS = {
   "contexto": "É o único reino da Oceania e nunca perdeu o governo próprio. O rei George Tupou I se converteu ao cristianismo no século XIX.",
   "origem": "Foi adotada em 4 de novembro de 1875. A constituição diz que ela nunca pode ser mudada.",
   "simbolos": "A cruz é a fé, o vermelho é o sangue de Cristo e o branco é a pureza.",
-  "curiosidade": "A primeira versão era branca com uma cruz vermelha. Era igual à da Cruz Vermelha, e por isso ganhou o campo vermelho.",
+  "curiosidade": "A versão anterior era branca com uma cruz vermelha. Ficou quase igual ao emblema da Cruz Vermelha, e por isso ganhou o campo vermelho.",
   "detalhes": [
+   [
+    "Antes da constituição",
+    "O rei a escolheu em 1866. A constituição de 1875 só a tornou intocável."
+   ],
    [
     "De onde vem o nome",
     "O capitão Cook as chamou de Ilhas Amigáveis. Não sabia que os chefes planejavam atacá-lo."

@@ -1,5 +1,13 @@
 # Histórico de versões
 
+## Versão 8
+- A bandeira abre limpa, sem números. Cada parte é uma área de toque e acende quando escolhida.
+- Contorno real das 733 partes, tirado do desenho de cada bandeira.
+- Nova rodada de conferência: corrigidos Malásia, Butão, Togo, Ruanda, Tonga e Fiji. Mais de 20 países ganharam fontes.
+- 19 curiosidades a mais.
+- A bandeira nova da Síria é desenhada no próprio projeto.
+- Ícone e descrição do site, já pensando em publicar.
+
 ## Versão 7
 - Textos de África, Ásia e Oceania: agora os 196 países têm história e curiosidades.
 - Bandeira por partes: 733 pontos clicáveis explicam cor, estrela, brasão e forma.

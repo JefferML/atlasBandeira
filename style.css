@@ -196,16 +196,21 @@ figure .bandeira { height: 110px; object-fit: contain; outline: 0; }
 .ficha .vizinhos { margin-top: 6px; } .ficha .vizinhos button { background: var(--mar); border-color: transparent; }
 .anatomia { display: grid; gap: 14px; }
 .anatomia-palco { display: grid; place-items: center; padding: 18px; border-radius: 22px; background: var(--mar); }
-.anatomia-pano { position: relative; width: min(100%, calc(var(--proporcao) * min(36dvh, 290px))); }
+.anatomia-pano { position: relative; width: min(100%, calc(var(--proporcao) * min(34dvh, 280px))); }
 .anatomia-pano .bandeira { width: 100%; height: auto; border-radius: 4px; outline: 0; filter: drop-shadow(0 0 1px rgb(20 56 74 / .55)); }
-.ponto-parte { position: absolute; width: 26px; height: 26px; margin: -13px; padding: 0; border-radius: 50%; display: grid; place-items: center; background: #fff; border: 2px solid var(--tinta); font: 800 .85rem/1 var(--texto); }
-.ponto-parte:hover, .ponto-parte[aria-pressed="true"] { background: var(--sol); transform: scale(1.22); z-index: 1; }
+.anatomia-camada svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.veu { fill: var(--mar); fill-opacity: .86; opacity: 0; transition: opacity .18s; pointer-events: none; }
+.contorno { fill: none; stroke: var(--tinta); stroke-width: 1.5; vector-effect: non-scaling-stroke; opacity: 0; pointer-events: none; }
+.acesa .veu, .acesa .contorno { opacity: 1; }
+.zona { fill: transparent; cursor: pointer; vector-effect: non-scaling-stroke; }
+@media (hover: hover) { .zona:hover { stroke: #fff; stroke-width: 2.5; filter: drop-shadow(0 0 1.5px rgb(20 56 74)); } }
 .parte-texto { min-height: 6.6em; font-size: 1.125rem; } .parte-texto h3 { margin-bottom: 4px; font-size: 1.25rem; }
 .nomes-partes, .assuntos { display: flex; flex-wrap: wrap; gap: 6px; }
 .nome-parte, .assunto { padding: 5px 13px; border-radius: 99px; background: var(--mar); font-weight: 600; font-size: .98rem; line-height: 1.4; }
-.nome-parte b { margin-right: 7px; color: var(--verde); }
+.nome-parte i { display: inline-block; width: 14px; height: 14px; margin-right: 8px; border-radius: 50%; vertical-align: -2px; box-shadow: inset 0 0 0 1px rgb(20 56 74 / .28); }
+.nome-parte .figura { box-shadow: inset 0 0 0 3px var(--sol); }
 .nome-parte:hover, .assunto:hover { background: var(--mar-fundo); }
-.nome-parte[aria-pressed="true"], .assunto[aria-pressed="true"] { background: var(--tinta); color: #fff; } .nome-parte[aria-pressed="true"] b { color: var(--sol); }
+.nome-parte[aria-pressed="true"], .assunto[aria-pressed="true"] { background: var(--tinta); color: #fff; } .nome-parte[aria-pressed="true"] i { box-shadow: 0 0 0 1.5px #fff; } .nome-parte[aria-pressed="true"] .figura { box-shadow: inset 0 0 0 3px var(--sol); }
 .leitor { display: grid; gap: 14px; }
 .leitor-texto { min-height: 8.4em; padding: 16px 20px; border-radius: 18px; background: #fdf2d2; } .leitor-texto h3 { margin-bottom: 4px; font-size: 1.25rem; }
 .leitor-passos { display: flex; justify-content: space-between; align-items: center; }
@@ -225,6 +230,8 @@ figure .bandeira { height: 110px; object-fit: contain; outline: 0; }
 .tira-item .bandeira { height: 64px; object-fit: contain; object-position: left; outline: 0; filter: drop-shadow(0 0 1px rgb(20 56 74 / .55)); }
 .tira-item:hover { text-decoration: underline; }
 dialog { border: 0; padding: 0; border-radius: 32px; width: min(1180px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow-x: hidden; color: inherit; }
+/* Presa em cima: se o texto muda de altura, nada anda debaixo do mouse. */
+#janela { margin-top: max(12px, calc((100dvh - 780px) / 2)); }
 dialog::backdrop { background: rgb(20 56 74 / .55); }
 .fechar { position: sticky; top: 12px; margin: 12px 12px -56px auto; z-index: 1; width: 44px; height: 44px; border-radius: 50%; background: var(--mar); display: grid; place-items: center; }
 

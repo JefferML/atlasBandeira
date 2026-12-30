@@ -1,6 +1,8 @@
 // Funções pequenas usadas por todas as telas.
 const $ = (id) => document.getElementById(id);
-const urlBandeira = (codigo) => `https://flagcdn.com/w640/${codigo}.png`;
+// A da Síria mudou em 2025 e é desenhada aqui, para nunca aparecer a antiga.
+const PROPRIAS = { sy: "imagens/sy.svg" };
+const urlBandeira = (codigo) => PROPRIAS[codigo] || `https://flagcdn.com/w640/${codigo}.png`;
 const paisPor = (codigo) => window.PAISES.find((p) => p.codigo === codigo);
 const familiasDe = (codigo) => window.FAMILIAS.filter((f) => f.paises.includes(codigo));
 const sortear = (lista) => lista[Math.floor(Math.random() * lista.length)];

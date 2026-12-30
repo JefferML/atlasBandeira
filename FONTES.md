@@ -11,7 +11,7 @@ Cada ficha do jogo mostra as páginas usadas naquele país. A lista completa fic
 
 ## Conferência automática
 
-- Cada ponto da bandeira por partes foi testado: se o texto fala em "faixa verde", o ponto precisa cair sobre verde. Os que ficam sobre brasões e linhas finas foram vistos um a um.
+- Cada parte da bandeira foi testada: se o texto fala em "faixa verde", o ponto de partida precisa cair sobre verde. O contorno é calculado a partir dele, e os 733 foram vistos em imagem.
 - A fronteira precisa aparecer nos dois países. Se só um lado cita, o teste acusa.
 
 ## Limites

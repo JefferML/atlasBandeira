@@ -6,7 +6,7 @@
 
 ![O atlas em uso: clicar no Brasil, tocar nas partes da bandeira e abrir o céu](docs/atlas.gif)
 
-196 países &nbsp;|&nbsp; 733 partes de bandeira explicadas &nbsp;|&nbsp; 864 curiosidades &nbsp;|&nbsp; 8 modos de jogo
+196 países &nbsp;|&nbsp; 733 partes de bandeira explicadas &nbsp;|&nbsp; 883 curiosidades &nbsp;|&nbsp; 8 modos de jogo
 
 </div>
 
@@ -25,7 +25,7 @@ Não precisa instalar nada. A internet é usada só para as imagens das bandeira
 
 | | |
 | --- | --- |
-| ![Ficha da Coreia do Sul com os pontos numerados](docs/ficha.png) | **Bandeira por partes.** Toque nos números e veja o que cada cor, estrela e brasão quer dizer. Ao lado ficam a história, as curiosidades, o mapa e as fontes. |
+| ![Bandeira da Coreia do Sul com o sinal do céu aceso](docs/ficha.png) | **Bandeira por partes.** A bandeira abre limpa. Toque numa cor, estrela ou brasão: a parte acende, o resto clareia e o texto explica. Ao lado ficam a história, as curiosidades, o mapa e as fontes. |
 | ![Modo Onde fica, com o mapa sem nomes](docs/onde.png) | **Jogos no mapa.** Ache o país pedido, ou diga o nome e a bandeira do que está em verde. |
 | ![Globo do Brasil com a estrela do Pará escolhida](docs/ceu.png) | **O céu do Brasil.** As 27 estrelas são clicáveis e mostram o estado e a constelação. |
 
@@ -76,7 +76,8 @@ flowchart LR
 | `js/app.js` | navegação e tela inicial |
 | `dados/paises.js`, `geografia.js` | nomes, capitais, população, área e vizinhos |
 | `dados/historias.js`, `fontes.js` | textos e páginas consultadas |
-| `dados/partes.js` | posição e explicação de cada parte da bandeira |
+| `dados/partes.js`, `recortes.js` | explicação e contorno de cada parte da bandeira |
+| `imagens/` | ícone do site e a bandeira nova da Síria |
 | `dados/ceu.js` | estrelas, estados e constelações |
 | `dados/familias.js`, `vexilologia.js` | famílias, guia e perguntas |
 | `dados/mapa.js`, `mapa-ajustes.js` | contornos dos países |

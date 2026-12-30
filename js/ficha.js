@@ -39,30 +39,47 @@ function abas(itens, inicial = 0) {
   return el("div", { classe: "abas" }, el("div", { classe: "aba-lista", role: "tablist" }, botoes), painel);
 }
 
-// Bandeira com pontos numerados: tocar em um explica aquela parte.
+// A bandeira aparece limpa. Cada faixa, estrela ou brasão é uma área de toque:
+// a escolhida fica acesa e o resto clareia. A lista embaixo faz o mesmo.
 function anatomia(codigo) {
-  const partes = window.PARTES[codigo];
+  const partes = window.PARTES[codigo], recortes = window.RECORTES[codigo];
   let atual = -1;
+  const area = (d) => { // as menores ficam por cima, para dar para tocar nelas
+    const n = d.match(/\d+/g).map(Number), xs = n.filter((_, i) => i % 2 === 0), ys = n.filter((_, i) => i % 2);
+    return (Math.max(...xs) - Math.min(...xs)) * (Math.max(...ys) - Math.min(...ys));
+  };
+  const zonas = recortes.map(([, d], i) => [i, area(d)]).sort((a, b) => b[1] - a[1])
+    .map(([i]) => `<path class="zona" data-i="${i}" fill-rule="evenodd" d="${recortes[i][1]}"/>`).join("");
+  const camada = svg(`<svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+    <path class="veu" fill-rule="evenodd"/><path class="contorno"/>${zonas}</svg>`, "anatomia-camada");
+  const [veu, contorno] = camada.querySelectorAll(".veu, .contorno");
+
   const texto = el("div", { classe: "parte-texto", "aria-live": "polite" });
-  const botao = (classe, conteudo, i) => el("button", { classe, "aria-label": partes[i][2], title: partes[i][2], onclick: () => mostrar(i === atual ? -1 : i) }, conteudo);
-  const pontos = partes.map(([x, y], i) => {
-    const p = botao("ponto-parte", String(i + 1), i);
-    p.style.left = `${x}%`;
-    p.style.top = `${y}%`;
-    return p;
-  });
-  const nomes = partes.map(([, , nome], i) => botao("nome-parte", [el("b", {}, String(i + 1)), nome], i));
-  function mostrar(i) {
-    atual = i;
-    [pontos, nomes].forEach((lista) => lista.forEach((b, j) => b.setAttribute("aria-pressed", String(j === i))));
-    texto.replaceChildren(...(i < 0
-      ? [el("h3", {}, "O conjunto"), el("p", {}, window.HISTORIAS[codigo].simbolos)]
-      : [el("h3", {}, partes[i][2]), el("p", {}, partes[i][3])]));
+  const botao = (i, cor, nome) => el("button", { classe: "nome-parte", onclick: () => escolher(i), onpointerenter: (e) => e.pointerType === "mouse" && acender(i), onpointerleave: () => acender(atual) },
+    cor !== null && el("i", { classe: cor ? "" : "figura", style: cor ? `background:${cor}` : "" }), nome);
+  const nomes = [botao(-1, null, "Bandeira inteira"), ...partes.map(([nome], i) => botao(i, recortes[i][0], nome))];
+
+  function acender(i) {
+    camada.classList.toggle("acesa", i >= 0);
+    if (i < 0) return;
+    veu.setAttribute("d", `M-6 -6H1006V1006H-6Z${recortes[i][1]}`);
+    contorno.setAttribute("d", recortes[i][1]);
   }
-  mostrar(-1);
-  const pano = el("div", { classe: "anatomia-pano", style: `--proporcao:${window.PROPORCAO[codigo]}` }, bandeira(codigo, "grande"), pontos);
-  return el("div", { classe: "anatomia" }, el("div", { classe: "anatomia-palco" }, pano),
-    texto, el("div", { classe: "nomes-partes" }, nomes));
+  function escolher(i) {
+    atual = i;
+    acender(i);
+    nomes.forEach((b, j) => b.setAttribute("aria-pressed", String(j === i + 1)));
+    texto.replaceChildren(...(i < 0
+      ? [el("p", {}, window.HISTORIAS[codigo].simbolos), el("p", { classe: "apoio" }, "Toque em uma parte da bandeira para saber mais.")]
+      : [el("h3", {}, partes[i][0]), el("p", {}, partes[i][1])]));
+  }
+  camada.onclick = (e) => {
+    const i = Number(e.target.dataset?.i ?? -1);
+    escolher(i === atual ? -1 : i);
+  };
+  escolher(-1);
+  const pano = el("div", { classe: "anatomia-pano", style: `--proporcao:${window.PROPORCAO[codigo]}` }, bandeira(codigo, "grande"), camada);
+  return el("div", { classe: "anatomia" }, el("div", { classe: "anatomia-palco" }, pano), el("div", { classe: "nomes-partes" }, nomes), texto);
 }
 
 // Títulos à vista e um texto por vez, com botão para seguir ao próximo.
